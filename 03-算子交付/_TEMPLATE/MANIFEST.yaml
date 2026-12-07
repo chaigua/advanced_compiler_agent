@@ -1,0 +1,41 @@
+# 算子交付清单（MANIFEST）
+
+# 必填字段说明：
+#   op          算子名（与 TileOPs 库中一致，如 PagedKVCacheWriteFwdOp）
+#   owner       负责人（服务器 team/ 目录拼音 ID，如 lvpanhao）
+#   category    算子类别：sparse_cv（稀疏CV）/ cv（CV）/ other（其余）——决定达标线
+#   source_commit   迁移源的 GPU 参考实现 commit（TileOPs 库）
+#   kernel_commit   950PR kernel 的 commit（TileOPs-ascend950）
+#   correctness     正确性：pass=true/false；cases=用例数；detail=一句话
+#   precision       精度：pass=true/false；metric=cos_sim|rel_err；threshold=阈值；worst=最差值
+#   perf            MFU 与 MBU 为 3 次中位数；target=达标线；met=true/false
+#   verdict         判定路径：direct（直接达标）/ exempt（豁免达标）/ failed（未达标）
+#   reason          未过线时的原因一句话摘要（verdict=direct 时写 "-"）
+#   report          验收报告相对本目录的路径
+
+op: PagedKVCacheWriteFwdOp          # ← 改成你的算子名
+owner: lvpanhao                     # ← 改成你的拼音 ID
+category: other                     # sparse_cv / cv / other
+source_commit: "<TileOPs 库 commit>"   # GPU 参考实现 commit
+kernel_commit: "<TileOPs-ascend950 commit>"  # 950PR kernel commit
+
+correctness:
+  pass: true
+  cases: 15
+  detail: "15/15 pass，与 GPU 参考逐 case 对比通过"
+
+precision:
+  pass: true
+  metric: rel_err        # cos_sim / rel_err
+  threshold: 1e-2        # 待组长确认后填
+  worst: 4.2e-3          # 3 次运行取最差
+
+perf:
+  mfu: 0.91              # 3 次中位数
+  mbu: 0.60              # 3 次中位数（参考列）
+  target: 0.90           # 按 category 对应达标线
+  met: true
+
+verdict: direct           # direct / exempt / failed
+reason: "-"               # verdict != direct 时必填一句话摘要
+report: 验收报告.md
