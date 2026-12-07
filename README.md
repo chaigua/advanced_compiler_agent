@@ -1,92 +1,67 @@
-# lvpanhao_Ops — Ascend 950PR 算子迁移工作区
+# TileOPs × Ascend 950PR 算子迁移 · 验收仓库
 
-把「能重跑的环境」做成仓库：**代码 + 脚本 + 环境清单**入库，环境本体、模型和编译产物按需重建。
-新机器 `git clone` 之后跑一条 `restore.sh` 就能回到可用状态，不用再花半天配环境。
+本仓库一仓两用：**验收方**用编号 `01`–`06` 的验收区；**团队成员**继续使用开发区
+（框架、上游库、环境脚本，全部保留）。
 
-- 硬件：Ascend950PR（`npu-smi` 报 `NPU Name: 9579`，单片 28/56 核）
-- 软件：CANN 9.2.1 / python 3.12 / torch 2.13.0+cpu / torch-npu 2.13.0rc1 / tilelang 0.1.15
-- 完整版本指纹：`env/versions.txt`、`env/env-manifest.json`、`env/requirements-freeze.txt`
+---
 
-## 快速恢复（新机器）
+## 你是验收方？（3 步走完）
 
-```bash
-git clone https://github.com/xiaolv-667/lvpanhao_Ops.git
-cd lvpanhao_Ops
-bash restore.sh            # 装依赖 + 生成本机工具链锁 + 无卡编译冒烟
-```
+1. **看结论** → [01-验收总览/验收总表.md](01-验收总览/验收总表.md)
+   全部算子 × 正确性/精度/性能(MFU) × 判定结论 × 不达标原因，一张表。
+2. **复现**（有 950PR 卡时）→
+   ```bash
+   bash 04-一键验收/check_env.sh      # 环境自检
+   bash 04-一键验收/run_all.sh        # 一键跑正确性/精度/性能并生成报告
+   ```
+3. **查标准与原因** → [02-验收口径](02-验收口径)（判定口径）、
+   [01-验收总览/不达标汇总.md](01-验收总览/不达标汇总.md)（未过线项原因）。
 
-`restore.sh` 依次做：前置检查 → `setup.sh`（创建 venv、装 torch / torch-npu / tilelang、编译冒烟）
-→ `setup-framework.sh`（采集本机指纹、写 `toolchain.lock.json`）→ 与 `env/env-manifest.json` 比对指纹。
+> 没有 NPU 卡也没关系：`05-结果留痕/` 里有历次冻结结果，结论同样可查。
+> 不想用 git？GitHub 页面点 **Code → Download ZIP** 解压即可，效果一样。
 
-- 只检查不装包：`bash restore.sh --no-install`
-- 还想源码编译框架（拉 tvm / AscendNPU-IR）：`bash restore.sh --submodules`
+## 验收判定速览
 
-指纹不一致是**正常**的（换机器必然不同）：kernel 代码与设计结论可复用，但**编译产物和性能数字必须在本机重做**。
-
-## 目录
-
-| 路径 | 作用 |
+| 维度 | 判定 |
 |---|---|
-| `tilelang-mlir-ascend-950/` | 框架本体（conductor + 子代理 + 场景 + 950 知识库 + `examples/TileOPs` 算子实验） |
-| `TileOPs/` | GPU 上的上游算子库，迁移的源（`$GPU_REPO`） |
-| `TileOPs-ascend950/` | 交付目标仓（kernel 落点 + `register_kernel_type` + 验收） |
-| `ascend950-eval/` | 批计划、迁移流程、可行性文档 |
-| `gpu_mirror_950pr/` | 950PR 侧的镜像/工作负载对照 |
-| `wheels/` | `torch_npu-2.13.0rc1` 的 wheel（PyPI 拿不到时用） |
-| `env/` | 环境指纹、依赖锁、版本记录 |
-| `setup.sh` | 装 python 依赖 + 无卡编译冒烟 |
-| `setup-framework.sh` | 生成本站点工具链锁并验证平台 |
-| `env-fingerprint.sh` | 环境指纹采集（判断两台机器是否等价） |
-| `restore.sh` | 上面几步的编排，克隆后一键跑 |
-| `configure-deepseek.sh` | 把本机 atomcode 配成 DeepSeek provider |
-| `compile_smoke_npu.py` | 不占卡的编译冒烟 |
-| `SETUP-ON-NEW-MACHINE.md` | 迁移到新机器的完整说明与差异分析 |
-| `PROJECT-STATUS.md` | 项目全貌与算子状态 |
+| 正确性 | pytest 全用例通过 + 与 GPU 参考逐 case 对比通过（不豁免） |
+| 精度 | 与 GPU 参考误差 ≤ 阈值（不豁免） |
+| 性能 | **MFU**：稀疏 CV >50% ｜ CV >80% ｜ 其余 >90%；未过线走豁免路径：评估分析报告 + 与库上调优算子持平 |
 
-## 哪些东西不在仓库里
+MBU 与所有判定的定义、公式、站点口径见 [02-验收口径](02-验收口径)。
 
-仓库刻意**不存**大件，它们按下面的方式重建或单独同步：
+---
 
-| 内容 | 体积 | 处理方式 |
+## 你是团队成员？
+
+1. **提交算子** → 照 [03-算子交付/_TEMPLATE](03-算子交付/_TEMPLATE) 复制填写，
+   提交前跑 `python 04-一键验收/check_manifest.py <算子名>`；
+   流程细节见 [06-交付说明/团队提交规范.md](06-交付说明/团队提交规范.md)。
+2. **跑框架** →
+   ```bash
+   cd tilelang-mlir-ascend-950
+   source .agents/platforms/toolchains/ascend/env-950pr.sh
+   check_950pr
+   opencode            # 选 tilelang-op-conductor
+   ```
+3. **换新机器** → `bash restore.sh`（环境一键恢复，见 `SETUP-ON-NEW-MACHINE.md`）。
+
+---
+
+## 目录速览
+
+| 路径 | 给谁 | 作用 |
 |---|---|---|
-| `venv-ascend950/` | 1.4G | 不入库，`restore.sh` / `setup.sh` 现场创建 |
-| `/usr/local/Ascend`（CANN 9.2.1） | 13G | 随驱动盘安装，不入库 |
-| `shared_assets/`（模型 + 数据集） | ~6.3T | 不入库，见 [`ASSETS.md`](ASSETS.md) |
-| `**/reports/`、msprof 产物、`kernel_meta/` | 数百 MB | 不入库（生成物，跑一次就有） |
-| `.deepseek.key` / `.env` | 几十字节 | 不入库（密钥）；本机自行放置 |
-| `3rdparty/{tvm,AscendNPU-IR,AscendNPU-IR-Dev}` | — | 空目录，仅源码编译时需要，`restore.sh --submodules` 拉取 |
+| `01-验收总览/` | 验收方 | 验收总表、不达标汇总（**脚本生成，勿手改**） |
+| `02-验收口径/` | 验收方 | MFU/MBU、正确性、精度、性能判定标准 |
+| `03-算子交付/` | 团队 | 每算子一个目录：MANIFEST + kernel + tests + precision + perf + 验收报告 |
+| `04-一键验收/` | 验收方/团队 | 环境自检、一键运行、报告生成、MANIFEST 校验 |
+| `05-结果留痕/` | 验收方 | 历次冻结结果（无卡也能看结论） |
+| `06-交付说明/` | 团队/验收方 | 与开发仓关系、环境要求、团队提交规范 |
+| `tilelang-mlir-ascend-950/` | 团队 | 框架执行环境（conductor + 子代理 + 知识库） |
+| `TileOPs/` | 团队 | GPU 上游库（迁移源，只读参考） |
+| `TileOPs-ascend950/` | 团队 | 交付目标仓（kernel 落点 + 验收原料抽取处） |
+| `gpu_mirror_950pr/` | 团队 | 950PR 镜像/工作负载对照 |
+| `ascend950-eval/`、`env/`、`*.sh` | 团队 | 批计划、可行性文档、环境工程化资产 |
 
-## 真的要用卡
-
-```bash
-export ASCEND_RT_VISIBLE_DEVICES=0          # 选一张空卡，npu-smi info 看占用
-export PYTHONPATH=/workspace/tilelang-mlir-ascend-950/examples/TileOPs:$PYTHONPATH
-/workspace/venv-ascend950/bin/python -m pytest \
-  /workspace/tilelang-mlir-ascend-950/examples/TileOPs/tests/ops/test_paged_kv_cache_write.py -q
-# 期望 15 passed
-```
-
-编译和设计阶段不占卡（`ASCEND_RT_VISIBLE_DEVICES=` 置空即可），只有精度与调优阶段需要独占。
-
-## 启动迁移框架
-
-```bash
-cd tilelang-mlir-ascend-950
-source .agents/platforms/toolchains/ascend/env-950pr.sh
-check_950pr
-opencode            # 选 tilelang-op-conductor
-```
-
-## 常见问题
-
-| 现象 | 处理 |
-|---|---|
-| `fingerprint differs from ...` | 锁不是本机生成的，重跑 `bash setup-framework.sh` |
-| `torch-npu` 装不上 | 确认 `wheels/` 下有 cp312 的 wheel，且用 `--no-index --find-links wheels` |
-| `unrecognized device model` | `npu-smi info -t board -i 0` 看 `NPU Name` 是否为 9579 |
-| `aclrtGetSocName` 失败 | 该驱动特性，型号统一用 `npu-smi -t board` 取 |
-| `Agent not found: "tilelang-op-conductor"` | 必须在 `tilelang-mlir-ascend-950/` 内启动 opencode，中途别换目录 |
-| `CXX: None` 告警 | 编译走 `bishengir`，不经宿主编译器；涉及 host 编译时再设 `CXX` |
-| msprof 报 numpy 版本 | `mindstudio-kl` 要 numpy<=1.26.4，实际 2.5.5，只影响 profiler |
-
-更细的说明见 `SETUP-ON-NEW-MACHINE.md`。
+**改造方案全文**：见 `验收仓库改造方案.md`（吕盼豪，2026-12-07）。
