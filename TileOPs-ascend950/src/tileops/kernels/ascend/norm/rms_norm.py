@@ -7,13 +7,16 @@ from tileops.kernels.kernel_base import Kernel
 from tileops.kernels.norm.call_spec import RMSNormFwdInterface
 import tilelang
 import tilelang.ascend.language as T
+from tilelang.carver.arch.driver import get_num_vector_cores
 
 
 @functools.lru_cache(maxsize=128)
-def build_batched(m,n,dtype,eps,weighted,rows=8,threads=32,max_blocks=64):
+def build_batched(m,n,dtype,eps,weighted,rows=8,threads=32,max_blocks=None):
     width=tilelang.next_power_of_2(n)
     pitch=max(16,(n+15)//16*16)
     groups=(m+rows-1)//rows
+    # One wave on the vector cores; a wider grid just adds a tail wave.
+    max_blocks = max_blocks or get_num_vector_cores()
     blocks=min(max_blocks,groups)
     assert n<=1024 and rows*pitch*8+pitch*2<192*1024
     @T.prim_func
@@ -51,10 +54,10 @@ def build_batched(m,n,dtype,eps,weighted,rows=8,threads=32,max_blocks=64):
 def _build_fallback(m, n, dtype, eps, weighted):
     if 0 < n <= 1024:
         rows = min(32, max(1, 8192 // max(16, (n + 15) // 16 * 16)))
-        return build_batched(m, n, dtype, eps, weighted, rows, 128, 64)
+        return build_batched(m, n, dtype, eps, weighted, rows, 128, None)
     width = min(4096, tilelang.next_power_of_2(n))
     pitch = max(16, min(width, (n + 15) // 16 * 16))
-    blocks = min(64, m)
+    blocks = min(get_num_vector_cores(), m)
 
     @T.prim_func
     def main(X: T.Tensor((m, n), dtype), W: T.Tensor((n,), dtype), Y: T.Tensor((m, n), dtype)):

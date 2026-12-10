@@ -2,6 +2,7 @@
 
 import tilelang
 import tilelang.ascend.language as T
+from tilelang.carver.arch.driver import get_num_cube_cores
 
 # One entry per served shape; every field names a value the schedule fixes per case.
 _CONFIGS = {
@@ -15,14 +16,16 @@ _CONFIGS = {
 }
 
 
-def build(m: int, n: int, k: int, trans_b: bool, dtype: str, tile_m: int, tile_n: int):
+def build(m: int, n: int, k: int, trans_b: bool, dtype: str, tile_m: int, tile_n: int, blocks: int = 32):
     """Build one ``D = A @ B.T`` for shapes that are whole multiples of their tiles.
 
     Tiles are walked in a window of up to four M rows; every other row window
     walks N backwards, so neighbouring cores share the same weight tiles in L2.
     """
     tile_k = 256
-    num_blocks = 32
+    # The persistent walk distributes tiles over this grid; a grid wider than the
+    # device costs a second wave (32 blocks on a 28-core part).
+    num_blocks = blocks
     num_stages = 2
     if not trans_b:
         raise ValueError("this schedule serves trans_b=True only")
@@ -110,7 +113,11 @@ def build(m: int, n: int, k: int, trans_b: bool, dtype: str, tile_m: int, tile_n
 def compile_kernel(m: int, n: int, k: int, trans_b: bool, dtype: str):
     """Compile the schedule configured for ``(m, n, k)``, its layout and dtype."""
     return tilelang.compile(
-        build(m, n, k, trans_b=trans_b, dtype=dtype, **_CONFIGS[m, n, k]),
+        build(
+            m, n, k, trans_b=trans_b, dtype=dtype,
+            blocks=min(32, get_num_cube_cores()),
+            **_CONFIGS[m, n, k],
+        ),
         target="ascend",
         out_idx=-1,
         pass_configs={"tl.enable_fast_math": False},

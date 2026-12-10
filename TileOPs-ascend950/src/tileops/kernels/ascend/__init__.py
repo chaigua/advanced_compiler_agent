@@ -15,6 +15,7 @@ from tileops.kernels.ascend import (
     sampling,
     sequence_modeling,
     spectral,
+    transform,
 )
 
 __all__ = [
@@ -31,4 +32,5 @@ __all__ = [
     "sampling",
     "sequence_modeling",
     "spectral",
+    "transform",
 ]

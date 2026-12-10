@@ -1,6 +1,10 @@
 """Ascend implementations of attention kernel interfaces."""
 
 from tileops.kernels.ascend.attention.dsa_decode import AscendDSADecodeKernel
+from tileops.kernels.ascend.attention.gqa_bwd import (
+    AscendGQABwdKernel,
+    AscendGQAPreprocessKernel,
+)
 from tileops.kernels.ascend.attention.gqa_lse import AscendGQADenseWithLSEKernel
 from tileops.kernels.ascend.attention.nsa_compressed_varlen import (
     AscendNSACompressedFwdVarlenKernel,
@@ -11,7 +15,9 @@ from tileops.kernels.ascend.attention.paged_cache_write import AscendPagedKVCach
 
 __all__ = [
     "AscendDSADecodeKernel",
+    "AscendGQABwdKernel",
     "AscendGQADenseWithLSEKernel",
+    "AscendGQAPreprocessKernel",
     "AscendNSACompressedFwdVarlenKernel",
     "AscendNSAFwdVarlenKernel",
     "AscendNSATopKVarlenKernel",

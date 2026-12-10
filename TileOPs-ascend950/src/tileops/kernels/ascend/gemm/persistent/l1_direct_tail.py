@@ -2,6 +2,7 @@
 
 import tilelang
 import tilelang.ascend.language as T
+from tilelang.carver.arch.driver import get_num_cube_cores
 
 # One entry per served shape; every field names a value the schedule fixes per case.
 _CONFIGS = {
@@ -120,8 +121,12 @@ def compile_kernel(m: int, n: int, k: int, trans_b: bool, dtype: str):
     """Compile the schedule configured for ``(m, n, k)``; it serves BF16 NT."""
     if not trans_b:
         raise ValueError("this schedule serves trans_b=True only")
+    # A grid wider than the device costs a second wave; the config's 32 was tuned
+    # on a 32-core part.
+    config = dict(_CONFIGS[m, n, k])
+    config["blocks"] = min(config.get("blocks", 32), get_num_cube_cores())
     return tilelang.compile(
-        build(m, n, k, trans_b=trans_b, dtype=dtype, **_CONFIGS[m, n, k]),
+        build(m, n, k, trans_b=trans_b, dtype=dtype, **config),
         target="ascend",
         out_idx=-1,
         pass_configs={"tl.enable_fast_math": False},

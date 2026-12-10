@@ -2,13 +2,14 @@
 import functools
 import tilelang
 import tilelang.ascend.language as T
+from tilelang.carver.arch.driver import get_num_vector_cores
 from tileops.kernels.ascend.norm import _rms_resident as narrow
 from tileops.kernels.ascend.norm import _rms_grouped_inverse as grouped
 from tileops.kernels.ascend.norm import _rms_inplace as resident
 @functools.lru_cache(maxsize=128)
-def build_wide(m,n,dtype,eps,weighted):
+def build_wide(m,n,dtype,eps,weighted,max_blocks=None):
     assert dtype in ('float16','bfloat16') and n>=16384 and n%16384==0
-    width=16384;chunks=n//width;blocks=min(64,m)
+    width=16384;chunks=n//width;blocks=min(max_blocks or get_num_vector_cores(),m)
     @T.prim_func
     def main(X:T.Tensor((m,n),dtype),W:T.Tensor((n,),dtype),Y:T.Tensor((m,n),dtype)):
         with T.Kernel(blocks) as bx:

@@ -2,11 +2,14 @@
 import functools
 import tilelang
 import tilelang.ascend.language as T
+from tilelang.carver.arch.driver import get_num_vector_cores
 @functools.lru_cache(maxsize=128)
-def build_batched(m,n,dtype,eps,weighted,rows=32,threads=128,max_blocks=64):
+def build_batched(m,n,dtype,eps,weighted,rows=32,threads=128,max_blocks=None):
     assert dtype in ('float16','bfloat16') and n%128==0 and n<=16384 and m%rows==0
     assert (4*rows+1)*n*2<208*1024
-    groups=m//rows;blocks=min(max_blocks,groups)
+    # One block per vector core; a grid wider than the core count costs a
+    # second (partial) wave, which on 56 cores means ~1.7x the run time.
+    groups=m//rows;blocks=min(max_blocks or get_num_vector_cores(),groups)
     @T.prim_func
     def main(X:T.Tensor((m,n),dtype),W:T.Tensor((n,),dtype),Y:T.Tensor((m,n),dtype)):
         with T.Kernel(blocks) as bx:
@@ -53,5 +56,5 @@ def build_batched(m,n,dtype,eps,weighted,rows=32,threads=128,max_blocks=64):
 def select_build(original,m,n,dtype,eps,weighted):
     if dtype in ('float16','bfloat16') and 0<n<=16384 and n%128==0:
         rows=min(32,max(1,8192//n))
-        if m%rows==0:return build_batched(m,n,dtype,eps,weighted,rows,128,64)
+        if m%rows==0:return build_batched(m,n,dtype,eps,weighted,rows,128,None)
     return original(m,n,dtype,eps,weighted)
