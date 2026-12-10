@@ -1,0 +1,102 @@
+{
+  "snapshot_commit": "29dd6aee1a1c925b2345e80f738db2555f8ea984",
+  "source_commit": "34d165d82822d370f329b82c41bd3d33e7bf10cb",
+  "date": "2026-12-09",
+  "environment": {
+    "cuda": "13.2",
+    "driver": "610.57.04",
+    "gpu": "NVIDIA H200",
+    "image": "ghcr.io/tile-ai/tileops-ci-runner:cuda13.2-torch2.14-tilelang0.1.16",
+    "memory_clock_mhz": 3201.0,
+    "mig": "Disabled",
+    "power_limit_w": 700.0,
+    "repeat_ms": 100.0,
+    "sm_clock_max_mhz": 1980.0,
+    "sm_clock_mhz": 1500.0,
+    "tilelang": "0.1.16",
+    "tileops": "0.1.1.dev432+g34d165d82",
+    "torch": "2.14.0+cu132",
+    "warmup_ms": 25.0
+  },
+  "run_id": "48343486719",
+  "source_url": "https://github.com/tile-ai/TileOPs-nightly/blob/29dd6aee1a1c925b2345e80f738db2555f8ea984/bench_results.xml",
+  "metadata_url": "https://github.com/tile-ai/TileOPs-nightly/blob/29dd6aee1a1c925b2345e80f738db2555f8ea984/meta.json",
+  "source_xml_sha256": "139be4115e1f219f9ba6134b3bcfd9018302b263ae5364f1a9cd9bbe177f4fa0",
+  "comparison_scope": "Published H200 results matched by label, shape and BF16; input tensors are not available; no GPU-NPU precision run. FP16 not published in this snapshot.",
+  "cases": [
+    {
+      "case": "llama-8b-short-bfloat16",
+      "tileops_us": 104.797,
+      "fa3_us": 134.717,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 21474836480.0,
+      "io_bytes": 84148224.0
+    },
+    {
+      "case": "llama-8b-long-bfloat16",
+      "tileops_us": 384.279,
+      "fa3_us": 454.64500000000004,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 171798691840.0,
+      "io_bytes": 168296448.0
+    },
+    {
+      "case": "llama-70b-short-bfloat16",
+      "tileops_us": 106.845,
+      "fa3_us": 127.93299999999999,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 21474836480.0,
+      "io_bytes": 75759616.0
+    },
+    {
+      "case": "llama-70b-long-bfloat16",
+      "tileops_us": 400.262,
+      "fa3_us": 440.213,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 171798691840.0,
+      "io_bytes": 151519232.0
+    },
+    {
+      "case": "llama-8b-short-mha-bfloat16",
+      "tileops_us": 97.933,
+      "fa3_us": 108.253,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0
+    },
+    {
+      "case": "llama-8b-long-mha-bfloat16",
+      "tileops_us": 395.942,
+      "fa3_us": 405.463,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0
+    },
+    {
+      "case": "llama-70b-short-mha-bfloat16",
+      "tileops_us": 98.5735,
+      "fa3_us": 108.702,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0
+    },
+    {
+      "case": "llama-70b-long-mha-bfloat16",
+      "tileops_us": 395.126,
+      "fa3_us": 406.037,
+      "samples": 200,
+      "timing": "cupti",
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0
+    }
+  ],
+  "manifest_url": "https://github.com/tile-ai/TileOPs/blob/34d165d82822d370f329b82c41bd3d33e7bf10cb/src/tileops/manifest/spec/attention.yaml",
+  "manifest_entry_sha256": "408d28260c7b5846cfba235892b54163d5bcc8f938ad2bcc0b70843c9d08d086"
+}

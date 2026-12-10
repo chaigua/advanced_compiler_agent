@@ -1,0 +1,12 @@
+{
+  "metric": "union of raw CANN device intervals; overlaps counted once",
+  "measurement_windows": 288,
+  "clock_readbacks_mhz": [
+    1650
+  ],
+  "all_health_checks_ok": true,
+  "physical_device": 3,
+  "clock_locked": false,
+  "driver_resident_processes": true,
+  "physical_hbm_bytes_collected": false
+}

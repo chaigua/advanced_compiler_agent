@@ -1,0 +1,5 @@
+{
+  "TileOPs-ascend950/src/tileops/ops/attention/gqa/dense_bwd.py": "24c8688d227d5dce5c4788e8b81db643b558d5477dd6fce35db25fe29284f5e3",
+  "TileOPs-ascend950/src/tileops/kernels/ascend/attention/gqa_dense_bwd.py": "7d05ea8873d54d9f3936daaf3f0ed29505fadf340d776ef81b8eca35c2077527",
+  "TileOPs-ascend950/src/tileops/kernels/ascend/attention/gqa_dense_bwd_impl.py": "a8330b660a8ffd50018f15c3eb90a017bcb93c6a34623eb8096c34987b39895e"
+}
