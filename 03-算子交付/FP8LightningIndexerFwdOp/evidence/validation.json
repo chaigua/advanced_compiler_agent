@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "manifest_check": "PASS",
+  "ruff_lint": "PASS",
+  "ruff_format": "PASS; frozen optimized snapshot checked with source pyproject.toml",
+  "shell_syntax": "PASS",
+  "git_diff_check": "PASS",
+  "npu_regressions": 30,
+  "common_cpu_regressions": 2,
+  "benchmark_cases": 18,
+  "implementations_per_case": 2,
+  "raw_samples_per_implementation": 15,
+  "physical_benchmark_device": 3,
+  "gpu_precision": "not_run_user_waived",
+  "formal_clock_lock": false,
+  "core_commit": "ce25c5427f318fb6909c5eca00bb5c724a9c9523"
+}

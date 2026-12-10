@@ -1,0 +1,9 @@
+{
+  "measurement_exit_status": "passed",
+  "measurement_receipt": "receipt.json",
+  "shell_wrapper_exit_code": 127,
+  "shell_error": "00: command not found",
+  "cause": "The wrapper script was edited while its foreground measurement command was running; bash resumed at an outdated file offset after measurement completed.",
+  "final_result_copy": "Completed by package.py after validating 18-case receipt and all samples",
+  "result_sha256": "e9f8ccd017effbaa828abf1a82d849f07a73e9fdc2a38161175d34910c2c7e29"
+}

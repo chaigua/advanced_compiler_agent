@@ -1,0 +1,26 @@
+{
+  "user_authorized_devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "site_guard": "/home/db/tileops-env/bin/npu_guard.py",
+  "site_guard_sha256": "2d0c4f46fb43008ffeb56e984f08aa74bc41a25b2217b22100abc0d29b5a8dd2",
+  "task_guard": "/home/db/fp8-lightning-newrepo-20261210/npu_guard.py",
+  "task_guard_sha256": "1d135fbc8a4c2c3f5736ac914a3013c2f02f2cdda64669d6aa9ccb65bbb57e2a",
+  "change": "Only the settings path points to task-local device.json; it expands allowed_devices to the user-authorized range. Health checks, per-device lock paths and process ownership checks are retained. Shared settings are unchanged.",
+  "settings": {
+    "allowed_devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "allow_shared": true,
+    "clock_policy": "platform-default",
+    "warmup": 3,
+    "repeats": 15,
+    "cache_flush_bytes": 1073741824
+  }
+}

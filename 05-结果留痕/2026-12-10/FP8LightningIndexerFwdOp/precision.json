@@ -1,0 +1,7 @@
+{
+  "status": "not_run_user_waived",
+  "pass": false,
+  "scope": "GPU-NPU same-input precision and correctness comparison",
+  "instruction": "Use official TileOPs H200 published performance; GPU correctness/precision comparison not requested.",
+  "npu_reference_validation": "See tests and correctness evidence; not GPU comparison."
+}

@@ -1,0 +1,401 @@
+{
+  "status": "historical_reference_only",
+  "source_commit": "55b2cf106533b95ba1d8bf8c82426415a918196d",
+  "source_path": "/home/db/tilelang-ascend-npu-ops-fp8-lightning-indexer-liqianrui/examples/TileOPs/tileops/kernels/attention_indexing/fp8_lightning_indexer/fp8_lightning_indexer_kernel/perf_opt/perf_records.jsonl",
+  "source_sha256": "de9ba445216eb6f3648b1436400c1440297c63435b1618e50f272c7d341ede0c",
+  "cases": [
+    {
+      "case": "chunk-prefill-bfloat16",
+      "baseline": {
+        "median_us": 1374.394,
+        "mean_us": 1382.6368,
+        "mfu_median": 0.008466919323631446,
+        "mbu_median": 0.5059523833776923,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 8808431616,
+      "logical_bytes": 1112604672,
+      "optimized": {
+        "median_us": 821.613,
+        "mean_us": 822.7294,
+        "mfu_median": 0.014163460311464298,
+        "mbu_median": 0.84635700749623,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "chunk-prefill-float8_e4m3fn",
+      "baseline": {
+        "median_us": 1351.87,
+        "mean_us": 1416.5522666666666,
+        "mfu_median": 0.00860798976002361,
+        "mbu_median": 0.5056561947524542,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 8808431616,
+      "logical_bytes": 1093730304,
+      "optimized": {
+        "median_us": 793.509,
+        "mean_us": 795.5038,
+        "mfu_median": 0.014665092792751081,
+        "mbu_median": 0.8614665240091794,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "chunk-prefill-kscale-float8_e4m3fn",
+      "baseline": {
+        "median_us": 1292.348,
+        "mean_us": 1298.645,
+        "mfu_median": 0.009004450130215018,
+        "mbu_median": 0.5290087190137641,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 8808431616,
+      "logical_bytes": 1093861376,
+      "optimized": {
+        "median_us": 743.741,
+        "mean_us": 744.0400666666667,
+        "mfu_median": 0.015646418735666204,
+        "mbu_median": 0.9192223636991912,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "short-prefill-bfloat16",
+      "baseline": {
+        "median_us": 527.543,
+        "mean_us": 528.4009333333333,
+        "mfu_median": 0.022026394303156574,
+        "mbu_median": 0.030455451024845367,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 8795553792,
+      "logical_bytes": 25706496,
+      "optimized": {
+        "median_us": 103.563,
+        "mean_us": 103.29873333333333,
+        "mfu_median": 0.11220098036818295,
+        "mbu_median": 0.15513803192259784,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "context-chunk-bfloat16",
+      "baseline": {
+        "median_us": 4173.842,
+        "mean_us": 4181.4906,
+        "mfu_median": 0.027132543122606958,
+        "mbu_median": 0.017177305705390864,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 85721235456,
+      "logical_bytes": 114712576,
+      "optimized": {
+        "median_us": 476.988,
+        "mean_us": 478.5226,
+        "mfu_median": 0.23742095828814994,
+        "mbu_median": 0.15030851929188993,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q2048-ctx4096-float8_e4m3fn",
+      "baseline": {
+        "median_us": 1501.413,
+        "mean_us": 1499.749,
+        "mfu_median": 0.09177819140833982,
+        "mbu_median": 0.021401919391932804,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 104304148480,
+      "logical_bytes": 51412992,
+      "optimized": {
+        "median_us": 226.413,
+        "mean_us": 226.84453333333335,
+        "mfu_median": 0.6086089124607231,
+        "mbu_median": 0.14192259278398325,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q2048-ctx8192-float8_e4m3fn",
+      "baseline": {
+        "median_us": 3354.301,
+        "mean_us": 3360.064066666667,
+        "mfu_median": 0.09584600894086835,
+        "mbu_median": 0.015932547496482877,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 243353714688,
+      "logical_bytes": 85508096,
+      "optimized": {
+        "median_us": 488.26000000000005,
+        "mean_us": 488.7046,
+        "mfu_median": 0.6584532086109115,
+        "mbu_median": 0.10945512636709949,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q2048-ctx16384-float8_e4m3fn",
+      "baseline": {
+        "median_us": 6983.9710000000005,
+        "mean_us": 6991.213466666667,
+        "mfu_median": 0.09863946335332027,
+        "mbu_median": 0.013754558831931003,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 521452847104,
+      "logical_bytes": 153698304,
+      "optimized": {
+        "median_us": 1016.7060000000001,
+        "mean_us": 1020.0102666666667,
+        "mfu_median": 0.6775755739763033,
+        "mbu_median": 0.09448300688694666,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q2048-ctx32768-float8_e4m3fn",
+      "baseline": {
+        "median_us": 14039.180999999999,
+        "mean_us": 14843.273533333333,
+        "mfu_median": 0.10140853140028093,
+        "mbu_median": 0.012913801738149827,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 1077651111936,
+      "logical_bytes": 290078720,
+      "optimized": {
+        "median_us": 2121.6020000000003,
+        "mean_us": 2135.024066666667,
+        "mfu_median": 0.6710460903000314,
+        "mbu_median": 0.0854539164273035,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q2048-ctx65536-float8_e4m3fn",
+      "baseline": {
+        "median_us": 28030.673,
+        "mean_us": 28018.8178,
+        "mfu_median": 0.10321863762557107,
+        "mbu_median": 0.01254963518000442,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 2190047641600,
+      "logical_bytes": 562839552,
+      "optimized": {
+        "median_us": 4754.576,
+        "mean_us": 4736.438733333333,
+        "mfu_median": 0.6085270019425242,
+        "mbu_median": 0.07398655947449362,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q2048-ctx131072-float8_e4m3fn",
+      "baseline": {
+        "median_us": 55907.439,
+        "mean_us": 55877.492066666666,
+        "mfu_median": 0.10432383035499412,
+        "mbu_median": 0.012390582941922988,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 4414840700928,
+      "logical_bytes": 1108361216,
+      "optimized": {
+        "median_us": 9429.93,
+        "mean_us": 9363.997,
+        "mfu_median": 0.6185070495558485,
+        "mbu_median": 0.07346032897380998,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q4096-ctx4096-float8_e4m3fn",
+      "baseline": {
+        "median_us": 2076.121,
+        "mean_us": 2082.5158666666666,
+        "mfu_median": 0.08850362884641233,
+        "mbu_median": 0.030792193711252858,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 139083513856,
+      "logical_bytes": 102285312,
+      "optimized": {
+        "median_us": 316.87399999999997,
+        "mean_us": 320.6091333333333,
+        "mfu_median": 0.5798653168901281,
+        "mbu_median": 0.2017468141911296,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q4096-ctx8192-float8_e4m3fn",
+      "baseline": {
+        "median_us": 5688.9039999999995,
+        "mean_us": 5734.213333333333,
+        "mfu_median": 0.09688035345701569,
+        "mbu_median": 0.01866955040900673,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 417182646272,
+      "logical_bytes": 169934848,
+      "optimized": {
+        "median_us": 841.952,
+        "mean_us": 850.9388,
+        "mfu_median": 0.6546014859552923,
+        "mbu_median": 0.12614647865911596,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q4096-ctx16384-float8_e4m3fn",
+      "baseline": {
+        "median_us": 12827.404,
+        "mean_us": 12839.132733333334,
+        "mfu_median": 0.10024948197317289,
+        "mbu_median": 0.01487215963572988,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 973380911104,
+      "logical_bytes": 305233920,
+      "optimized": {
+        "median_us": 1943.6,
+        "mean_us": 1987.7635333333333,
+        "mfu_median": 0.6616282188004766,
+        "mbu_median": 0.0981535295328257,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q4096-ctx32768-float8_e4m3fn",
+      "baseline": {
+        "median_us": 26852.084000000003,
+        "mean_us": 26848.1724,
+        "mfu_median": 0.10261906515620006,
+        "mbu_median": 0.013402871821792305,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 2085777440768,
+      "logical_bytes": 575832064,
+      "optimized": {
+        "median_us": 4582.593,
+        "mean_us": 4551.7484,
+        "mfu_median": 0.6013049287981189,
+        "mbu_median": 0.0785352397649104,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q4096-ctx65536-float8_e4m3fn",
+      "baseline": {
+        "median_us": 55110.081,
+        "mean_us": 55843.27506666667,
+        "mfu_median": 0.1033336543382337,
+        "mbu_median": 0.012668149045181045,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 4310570500096,
+      "logical_bytes": 1117028352,
+      "optimized": {
+        "median_us": 9239.457,
+        "mean_us": 9206.58,
+        "mfu_median": 0.6163485647052701,
+        "mbu_median": 0.07556101186465829,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "index-q4096-ctx131072-float8_e4m3fn",
+      "baseline": {
+        "median_us": 110765.37700000001,
+        "mean_us": 110903.1714,
+        "mfu_median": 0.10448307025278004,
+        "mbu_median": 0.012410358879562157,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 8760156618752,
+      "logical_bytes": 2199420928,
+      "optimized": {
+        "median_us": 18570.457000000002,
+        "mean_us": 18603.811533333334,
+        "mfu_median": 0.6231998849929576,
+        "mbu_median": 0.07402284607212412,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    },
+    {
+      "case": "ds-v32-decode-b1-float8_e4m3fn",
+      "baseline": {
+        "median_us": 11.753,
+        "mean_us": 12.064866666666667,
+        "mfu_median": 0.030527344404652327,
+        "mbu_median": 0.1189419722624011,
+        "timestamp": "2026-12-01T18:00:46.387180+00:00",
+        "physical_device": 0
+      },
+      "flops": 271581184,
+      "logical_bytes": 2236680,
+      "optimized": {
+        "median_us": 10.984,
+        "mean_us": 11.046533333333333,
+        "mfu_median": 0.03266459202365976,
+        "mbu_median": 0.1272692097596504,
+        "timestamp": "2026-12-02T03:24:50.545843+00:00",
+        "physical_device": 3
+      }
+    }
+  ],
+  "aggregate": {
+    "baseline": {
+      "total_median_ms": 331.86869900000005,
+      "total_mean_ms": 333.6608812,
+      "mfu_median": 0.10094950199498896,
+      "mbu_median": 0.019142522401607992
+    },
+    "optimized": {
+      "total_median_ms": 56.482818,
+      "total_mean_ms": 56.44761173333333,
+      "mfu_median": 0.5931357725773331,
+      "mbu_median": 0.11247321273878368
+    }
+  },
+  "note": "2026-12-02 Asia/Shanghai measurements from the original source framework; not a new-repository performance rerun. Medians recomputed from all 15 raw samples; original report used means."
+}

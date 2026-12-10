@@ -1,0 +1,236 @@
+[
+  {
+    "case": "chunk-prefill-bfloat16",
+    "latency_ms": 0.345407,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.344033,
+    "p90_ms": 0.347071,
+    "flops": 8808431616,
+    "reported_bytes": 1109458944,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 8192, \"scored_keys\": 2101248}"
+    }
+  },
+  {
+    "case": "chunk-prefill-float8_e4m3fn",
+    "latency_ms": 0.333662,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.332063,
+    "p90_ms": 0.335199,
+    "flops": 8808431616,
+    "reported_bytes": 1092157440,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 8192, \"scored_keys\": 2101248}"
+    }
+  },
+  {
+    "case": "chunk-prefill-kscale-float8_e4m3fn",
+    "latency_ms": 0.289103,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.287935,
+    "p90_ms": 0.290591,
+    "flops": 8808431616,
+    "reported_bytes": 1092190208,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 8192, \"scored_keys\": 2101248}"
+    }
+  },
+  {
+    "case": "short-prefill-bfloat16",
+    "latency_ms": 0.052992,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.052379,
+    "p90_ms": 0.053887,
+    "flops": 8795553792,
+    "reported_bytes": 25706496,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 2048, \"scored_keys\": 2098176}"
+    }
+  },
+  {
+    "case": "context-chunk-bfloat16",
+    "latency_ms": 0.20611,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.204737,
+    "p90_ms": 0.207073,
+    "flops": 85721235456,
+    "reported_bytes": 114712576,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 8192, \"scored_keys\": 20448768}"
+    }
+  },
+  {
+    "case": "index-q2048-ctx4096-float8_e4m3fn",
+    "latency_ms": 0.122912,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.122623,
+    "p90_ms": 0.123328,
+    "flops": 104304148480,
+    "reported_bytes": 51412992,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 4096, \"scored_keys\": 6292480}"
+    }
+  },
+  {
+    "case": "index-q2048-ctx8192-float8_e4m3fn",
+    "latency_ms": 0.266383,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.265951,
+    "p90_ms": 0.267327,
+    "flops": 243353714688,
+    "reported_bytes": 85508096,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 8192, \"scored_keys\": 14681088}"
+    }
+  },
+  {
+    "case": "index-q2048-ctx16384-float8_e4m3fn",
+    "latency_ms": 0.551775,
+    "timing": "cupti",
+    "samples": 153,
+    "p10_ms": 0.550463,
+    "p90_ms": 0.55312,
+    "flops": 521452847104,
+    "reported_bytes": 153698304,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 16384, \"scored_keys\": 31458304}"
+    }
+  },
+  {
+    "case": "index-q2048-ctx32768-float8_e4m3fn",
+    "latency_ms": 1.1119,
+    "timing": "cupti",
+    "samples": 80,
+    "p10_ms": 1.11091,
+    "p90_ms": 1.11533,
+    "flops": 1077651111936,
+    "reported_bytes": 290078720,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 32768, \"scored_keys\": 65012736}"
+    }
+  },
+  {
+    "case": "index-q2048-ctx65536-float8_e4m3fn",
+    "latency_ms": 2.2284,
+    "timing": "cupti",
+    "samples": 42,
+    "p10_ms": 2.22662,
+    "p90_ms": 2.23248,
+    "flops": 2190047641600,
+    "reported_bytes": 562839552,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 65536, \"scored_keys\": 132121600}"
+    }
+  },
+  {
+    "case": "index-q2048-ctx131072-float8_e4m3fn",
+    "latency_ms": 4.46275,
+    "timing": "cupti",
+    "samples": 21,
+    "p10_ms": 4.46067,
+    "p90_ms": 4.48441,
+    "flops": 4414840700928,
+    "reported_bytes": 1108361216,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 131072, \"scored_keys\": 266339328}"
+    }
+  },
+  {
+    "case": "index-q4096-ctx4096-float8_e4m3fn",
+    "latency_ms": 0.169728,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.169312,
+    "p90_ms": 0.170688,
+    "flops": 139083513856,
+    "reported_bytes": 102285312,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 4096, \"scored_keys\": 8390656}"
+    }
+  },
+  {
+    "case": "index-q4096-ctx8192-float8_e4m3fn",
+    "latency_ms": 0.455551,
+    "timing": "cupti",
+    "samples": 178,
+    "p10_ms": 0.454496,
+    "p90_ms": 0.456928,
+    "flops": 417182646272,
+    "reported_bytes": 169934848,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 8192, \"scored_keys\": 25167872}"
+    }
+  },
+  {
+    "case": "index-q4096-ctx16384-float8_e4m3fn",
+    "latency_ms": 1.02467,
+    "timing": "cupti",
+    "samples": 88,
+    "p10_ms": 1.0232,
+    "p90_ms": 1.02643,
+    "flops": 973380911104,
+    "reported_bytes": 305233920,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 16384, \"scored_keys\": 58722304}"
+    }
+  },
+  {
+    "case": "index-q4096-ctx32768-float8_e4m3fn",
+    "latency_ms": 2.13216,
+    "timing": "cupti",
+    "samples": 44,
+    "p10_ms": 2.128,
+    "p90_ms": 2.13664,
+    "flops": 2085777440768,
+    "reported_bytes": 575832064,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 32768, \"scored_keys\": 125831168}"
+    }
+  },
+  {
+    "case": "index-q4096-ctx65536-float8_e4m3fn",
+    "latency_ms": 4.34946,
+    "timing": "cupti",
+    "samples": 22,
+    "p10_ms": 4.34102,
+    "p90_ms": 4.35667,
+    "flops": 4310570500096,
+    "reported_bytes": 1117028352,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 65536, \"scored_keys\": 260048896}"
+    }
+  },
+  {
+    "case": "index-q4096-ctx131072-float8_e4m3fn",
+    "latency_ms": 8.76215,
+    "timing": "cupti",
+    "samples": 10,
+    "p10_ms": 8.7458,
+    "p90_ms": 8.77175,
+    "flops": 8760156618752,
+    "reported_bytes": 2199420928,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 131072, \"scored_keys\": 528484352}"
+    }
+  },
+  {
+    "case": "ds-v32-decode-b1-float8_e4m3fn",
+    "latency_ms": 0.005344,
+    "timing": "cupti",
+    "samples": 200,
+    "p10_ms": 0.005279,
+    "p90_ms": 0.005473,
+    "flops": 271581184,
+    "reported_bytes": 2236680,
+    "metadata": {
+      "tileops_roofline_data_terms": "{\"read_keys\": 16384, \"scored_keys\": 16384}"
+    }
+  }
+]
