@@ -7,6 +7,7 @@ import tilelang.ascend.language as T
 import torch
 
 from tileops.backend import register_kernel_type
+from tileops.kernels.ascend.mamba.ssd_chunk_state import _build_m128
 from tileops.kernels.kernel_base import Kernel
 from tileops.kernels.mamba.call_spec import (
     SSDChunkCouplingFwdInterface,
@@ -320,12 +321,26 @@ class AscendSSDChunkStateKernel(Kernel, SSDChunkStateFwdInterface):
         )
         b, c, q, h, p, g, n = self._shape
         dtype = self.dtype_to_str(call.dtype)
+        self._fast = (
+            (q, p, n, g) == (256, 64, 128, 1) and h % 4 == 0 and call.dt_dtype == torch.float32
+        )
+        if self._fast:
+            cores = int(torch.npu.get_device_properties(call.device.index).cube_core_num)
+            self._fused = _build_m128(b, c, q, h, p, g, n, dtype, call.has_seq_idx, cores)
+            return
         self._weight = _weighted_state(
             b, c, q, h, p, dtype, self.dtype_to_str(call.dt_dtype), call.has_seq_idx
         )
         self._dot = _contract(b * c * h, h, g, p, n, q, dtype, "float32", grouped_b=True)
 
     def forward(self, x, Bmat, dt, dA_cumsum, seq_idx):
+        if self._fast:
+            # Contiguous offset views can still violate the DMA alignment requirement.
+            inputs = tuple(
+                value.clone() if value.data_ptr() % 32 else value
+                for value in (x, Bmat, dt, dA_cumsum, seq_idx)
+            )
+            return self._fused(*inputs)
         b, c, q, h, p, g, n = self._shape
         weighted = self._weight(x, dt, dA_cumsum, seq_idx).view(b * c * h, p, q)
         bp = Bmat.view(b, c, q, g, n).permute(0, 1, 3, 4, 2).contiguous().view(b * c * g, n, q)
