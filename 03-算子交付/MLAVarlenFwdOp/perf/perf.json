@@ -1,0 +1,12 @@
+{
+ "op": "MLAVarlenFwdOp",
+ "site": "Ascend950PR_9579 (28 cube / 56 vector)",
+ "protocol": "ascend950-profiler-locked-v1 (3 warmup / 15 samples / 1 GiB evict / union / mean)",
+ "mfu": 0.5723,
+ "mbu": 0.073,
+ "target": 0.9,
+ "met": false,
+ "source": "任务目录 perf_records + 官方口径重测（~/env/runs/official_*）",
+ "status": "official_baseline_in_progress",
+ "note": "3 次中位数待基线完成后回填；GPU 持平对比待 GPU 机器补"
+}

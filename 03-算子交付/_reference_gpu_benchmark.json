@@ -1,0 +1,59 @@
+{
+  "_doc": "上游客服 benchmark 公开数据（TileOPs nightly, NVIDIA H200, commit 6ff7b564, run 2026-12-08）",
+  "_source": "https://tile-ai.github.io/TileOPs.github.io/benchmarks/",
+  "_env": {
+    "gpu": "NVIDIA H200",
+    "driver": "610.57.04",
+    "torch": "2.14.0+cu132",
+    "tilelang": "0.1.16",
+    "timer": "cupti",
+    "metric": "device time (ms), median, L2 cleared between iterations"
+  },
+  "note": "Ratio 列是「最快其它实现 / TileOPs」，本文件只取 TileOPs 的 device time 作为对比基准。",
+  "sampling": {
+    "TopKMaskFwd": {
+      "llama-8b-b1/bf16": 0.0140,
+      "llama-8b-b1/f32": 0.0175,
+      "llama-8b-b64/bf16": 0.0338,
+      "llama-8b-b256/f16": 0.1061,
+      "llama-8b-b256/bf16": 0.1145,
+      "qwen3-235b-b128/bf16": 0.0783,
+      "gpt-oss-120b-b64/bf16": 0.0494,
+      "gpt2-b17-mixed/f16": 0.0222,
+      "deepseek-v3-b17-mixed/bf16": 0.0214
+    },
+    "TopKTopPMaskFwd": {
+      "llama-8b-b1/bf16": 0.0214,
+      "llama-8b-b1/f32": 0.0329,
+      "llama-8b-b64/bf16": 0.1008,
+      "llama-8b-b256/f16": 0.2458,
+      "llama-8b-b256/bf16": 0.3040,
+      "qwen3-235b-b128/bf16": 0.2444,
+      "gpt2-b17-mixed/f16": 0.0608,
+      "deepseek-v3-b100/bf16": 0.1355
+    }
+  },
+  "attention_gqa_dense": {
+    "llama-8b-4k/bf16": 0.1208,
+    "llama-8b-32k/bf16": 0.2378,
+    "llama-70b-4k/bf16": 0.0623,
+    "llama-70b-32k/bf16": 0.1212,
+    "llama-8b-softcap/f16": 0.1212,
+    "qwen3-30b-1k/f16": 0.00442,
+    "qwen3-30b-4k/f16": 0.00691,
+    "qwen3-30b-8k/f16": 0.00922,
+    "qwen3-30b-16k/f16": 0.0128,
+    "qwen3-30b-32k/f16": 0.0204,
+    "qwen3-30b-64k/f16": 0.0352,
+    "qwen3-30b-128k/f16": 0.0662,
+    "qwen3-30b-256k/f16": 0.1238,
+    "falcon-7b-2k/bf16": 0.0145,
+    "starcoder-8k/f16": 0.0207,
+    "starcoderbase-3b-8k/bf16": 0.0201,
+    "gemma-2b-8k-bs1/bf16": 0.00998,
+    "gemma-2b-8k-b16/bf16": 0.0354,
+    "qwen3-8b-chunked-prefill/bf16": 0.0172,
+    "qwen3-8b-chunked-b8/bf16": 0.0606
+  },
+  "pending_pages": ["attention(MLAVarlenFwd)", "moe", "linear-attention", "ssm", "quantization"]
+}
