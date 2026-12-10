@@ -1,0 +1,7 @@
+{
+  "op": "SSDChunkStateFwdOp",
+  "status": "not_run",
+  "pass": false,
+  "cases": 0,
+  "detail": "本次范围未包含数值正确性验证。"
+}

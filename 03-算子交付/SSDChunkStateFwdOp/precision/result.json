@@ -1,0 +1,7 @@
+{
+  "status": "not_run",
+  "metric": null,
+  "threshold": null,
+  "worst": null,
+  "reason": "Numerical precision and GPU-NPU reruns are excluded from this delivery scope."
+}

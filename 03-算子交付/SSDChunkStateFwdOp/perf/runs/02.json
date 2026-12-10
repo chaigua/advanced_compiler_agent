@@ -1,0 +1,3025 @@
+{
+  "environment": {
+    "source_commit": "02b322daf1850bd833c6fe5583bbf47c5aa7f494",
+    "physical_device": 0,
+    "device": "Ascend950PR_9579",
+    "cube_cores": 28,
+    "measured_at": "2026-12-10T09:50:31.922707+00:00",
+    "cann_compiler": "package_name=Ascend-cann-toolkit\nversion=9.2.0\ninnerversion=V100R001C12SPC001B237\ncompatible_version=[V100R001C15],[V100R001C23],[V100R001C10],[V100R001C11],[V100R001C12]\narch=x86_64\nos=linux\npath=/home/l00970450/advanced-compiler/team/lixing/.tools/cann-9.2.0\n",
+    "cann_runtime": "package_name=Ascend-cann-toolkit\nversion=9.1.0\ninnerversion=V100R001C11SPC001B243\ncompatible_version=[V100R001C15],[V100R001C21],[V100R001C23],[V100R001C10]\narch=x86_64\nos=linux\npath=/usr/local/Ascend/cann-9.1.0\n",
+    "driver": "Version=26.2.rc1\nascendhal_version=7.35.23\naicpu_version=1.0\ntdt_version=1.0\nlog_version=1.0\nprof_version=2.0\ndvppkernels_version=1.1\ntsfw_version=1.0\nInnerversion=V100R001C12SPC103B201\ncompatible_version=[V100R001C21],[V100R001C22],[V100R001C23],[V100R001C25],[V100R001C10]\ncompatible_version_fw=[7.0.0,9.9.9]\npackage_version=26.2.rc1\n",
+    "npu_smi": "\tNPU ID                         : 0\n\tMemory Usage Rate(%)           : 0\n\tHBM Usage Rate(%)              : 5\n\tAicore Usage Rate(%)           : 0\n\tAicore Freq(MHZ)               : 1650\n\tAicore curFreq(MHZ)            : 100\n\tAicore Count                   : 28\n\tTemperature(C)                 : 71\n\tNPU Real-time Power(W)         : 249.6\n",
+    "torch": "2.13.0+cpu",
+    "torch_npu": "2.13.0.rc1",
+    "tilelang": "0.1.15",
+    "reservation": {
+      "pid": 2331608,
+      "start_ticks": 19840210,
+      "uid": 0,
+      "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
+      "owner": "liqianrui/ssd-newrepo",
+      "device": 0,
+      "command": "bash",
+      "phase": "running",
+      "allow_shared": true,
+      "requested_at": "2026-12-10T09:46:15.452565+00:00",
+      "acquired_at": "2026-12-10T09:50:17.672974+00:00",
+      "updated_at": "2026-12-10T09:50:22.330206+00:00",
+      "initial_sample": {
+        "time": "2026-12-10T09:50:21.945316+00:00",
+        "device": 0,
+        "errors": [],
+        "utilization": {
+          "aicore": {
+            "rc": 0,
+            "value": 0
+          },
+          "hbm_bw": {
+            "rc": 0,
+            "value": 0
+          },
+          "vector": {
+            "rc": 0,
+            "value": 0
+          },
+          "npu": {
+            "rc": 0,
+            "value": 0
+          },
+          "cube": {
+            "rc": 0,
+            "value": 0
+          }
+        },
+        "pid_query_rc": 0,
+        "pids": [
+          {
+            "pid": 1216658,
+            "start_ticks": null,
+            "uid": null
+          },
+          {
+            "pid": 2950970,
+            "start_ticks": null,
+            "uid": null
+          },
+          {
+            "pid": 1325478,
+            "start_ticks": null,
+            "uid": null
+          },
+          {
+            "pid": 1081287,
+            "start_ticks": null,
+            "uid": null
+          }
+        ],
+        "health": {
+          "rc": 0,
+          "value": 0
+        },
+        "memory": {
+          "rc": 0,
+          "total_mib": 131072.0,
+          "used_mib": 6590.44921875
+        },
+        "core_frequency": [
+          {
+            "rc": 0,
+            "mhz": 1650
+          },
+          {
+            "rc": 0,
+            "mhz": 1650
+          }
+        ],
+        "power": {
+          "rc": 0,
+          "watts": 295.8
+        },
+        "fd_candidates": [],
+        "unreadable_proc_pids": [],
+        "state": "busy",
+        "reasons": [
+          "driver reports NPU processes"
+        ]
+      },
+      "child": {
+        "pid": 2430503,
+        "start_ticks": 19864900,
+        "uid": 0
+      }
+    },
+    "clock_policy": "platform-default-observed-not-locked",
+    "compute_peak_flops_s": 378470400000000.0,
+    "memory_peak_bytes_s": 1600000000000.0,
+    "mfu_source": "repository model FLOPs and measured duration",
+    "mbu_source": "model input/output bytes and measured duration; not physical traffic",
+    "correctness": "not_run",
+    "precision": "not_run",
+    "gpu_rerun": "not_run",
+    "clock_samples": [
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ],
+      [
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        },
+        {
+          "rated_mhz": 1650,
+          "current_mhz": 1650
+        }
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "mamba2-780m-float16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "float16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "float16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "seed": 2959535272,
+      "implementations": {
+        "baseline": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.5539849996566772,
+            0.5513100028038025,
+            0.5522329807281494,
+            0.552295982837677,
+            0.5663160085678101,
+            0.54823899269104,
+            0.5566080212593079,
+            0.551347017288208,
+            0.5512179732322693,
+            0.5519639849662781,
+            0.551921010017395,
+            0.5509889721870422,
+            0.5525739789009094,
+            0.5509030222892761,
+            0.5509679913520813
+          ],
+          "latency_ms": 0.5528580625851949,
+          "median_ms": 0.551921010017395,
+          "min_ms": 0.54823899269104,
+          "max_ms": 0.5663160085678101,
+          "flops": 3234594816,
+          "bytes": 52953088,
+          "mfu": 0.015484993959958409,
+          "mbu": 0.059964522819953736
+        },
+        "optimized": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.03750099986791611,
+            0.037303999066352844,
+            0.03743299841880798,
+            0.036292001605033875,
+            0.03636299818754196,
+            0.036607999354600906,
+            0.0357309989631176,
+            0.03341300040483475,
+            0.034258998930454254,
+            0.03395399823784828,
+            0.03386300057172775,
+            0.033245999366045,
+            0.03604000061750412,
+            0.045155998319387436,
+            0.0338129997253418
+          ],
+          "latency_ms": 0.03606506610910098,
+          "median_ms": 0.03604000061750412,
+          "min_ms": 0.033245999366045,
+          "max_ms": 0.045155998319387436,
+          "flops": 3234594816,
+          "bytes": 52953088,
+          "mfu": 0.23713910544004252,
+          "mbu": 0.9183040908141908
+        }
+      }
+    },
+    {
+      "case_id": "mamba2-780m-bfloat16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "bfloat16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "bfloat16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "seed": 1061691376,
+      "implementations": {
+        "baseline": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.5518850088119507,
+            0.5511119961738586,
+            0.5511019825935364,
+            0.5577099919319153,
+            0.5531529784202576,
+            0.5520579814910889,
+            0.5564150214195251,
+            0.552727997303009,
+            0.5521029829978943,
+            0.5511680245399475,
+            0.551501989364624,
+            0.5592880249023438,
+            0.5512400269508362,
+            0.5516970157623291,
+            0.5543680191040039
+          ],
+          "latency_ms": 0.5531686027844747,
+          "median_ms": 0.5520579814910889,
+          "min_ms": 0.5511019825935364,
+          "max_ms": 0.5592880249023438,
+          "flops": 3234594816,
+          "bytes": 52953088,
+          "mfu": 0.01548115196778739,
+          "mbu": 0.05994964498223492
+        },
+        "optimized": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.035780999809503555,
+            0.0334790013730526,
+            0.03654300048947334,
+            0.033583998680114746,
+            0.03382600098848343,
+            0.03409399837255478,
+            0.03753599897027016,
+            0.03465300053358078,
+            0.03323400020599365,
+            0.03342499956488609,
+            0.03478100150823593,
+            0.0393030010163784,
+            0.03896800056099892,
+            0.035169001668691635,
+            0.03436800092458725
+          ],
+          "latency_ms": 0.03524960031112035,
+          "median_ms": 0.03465300053358078,
+          "min_ms": 0.03323400020599365,
+          "max_ms": 0.0393030010163784,
+          "flops": 3234594816,
+          "bytes": 52953088,
+          "mfu": 0.24663069214486794,
+          "mbu": 0.9550595760943803
+        }
+      }
+    },
+    {
+      "case_id": "mamba2-2p7b-bfloat16-float32",
+      "params": {
+        "x": [
+          [
+            4,
+            2048,
+            80,
+            64
+          ],
+          "bfloat16"
+        ],
+        "Bmat": [
+          [
+            4,
+            2048,
+            1,
+            128
+          ],
+          "bfloat16"
+        ],
+        "dt": [
+          [
+            4,
+            80,
+            8,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            4,
+            80,
+            8,
+            256
+          ],
+          "float32"
+        ],
+        "states": [
+          [
+            4,
+            8,
+            80,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "seed": 154664731,
+      "implementations": {
+        "baseline": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            1.8029530048370361,
+            1.7990310192108154,
+            1.8046870231628418,
+            1.802135944366455,
+            1.8021429777145386,
+            1.8020730018615723,
+            1.8020679950714111,
+            1.7989490032196045,
+            1.8022420406341553,
+            1.80485200881958,
+            1.8004109859466553,
+            1.7987819910049438,
+            1.802515983581543,
+            1.806298017501831,
+            1.7984809875488281
+          ],
+          "latency_ms": 1.8018414656321207,
+          "median_ms": 1.802135944366455,
+          "min_ms": 1.7984809875488281,
+          "max_ms": 1.806298017501831,
+          "flops": 10781982720,
+          "bytes": 175112192,
+          "mfu": 0.01580808139217645,
+          "mbu": 0.06073077913024796
+        },
+        "optimized": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.07530199736356735,
+            0.07468999922275543,
+            0.08198600262403488,
+            0.07641299813985825,
+            0.07389400154352188,
+            0.07426699995994568,
+            0.0782419964671135,
+            0.07678499817848206,
+            0.07690300047397614,
+            0.07700099796056747,
+            0.0749569982290268,
+            0.07696399837732315,
+            0.07533299922943115,
+            0.07556399703025818,
+            0.07441200315952301
+          ],
+          "latency_ms": 0.07618086586395899,
+          "median_ms": 0.07556399703025818,
+          "min_ms": 0.07389400154352188,
+          "max_ms": 0.08198600262403488,
+          "flops": 10781982720,
+          "bytes": 175112192,
+          "mfu": 0.3770090626215032,
+          "mbu": 1.4483765324930438
+        }
+      }
+    },
+    {
+      "case_id": "mamba2-780m-seq-idx-float16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "float16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "float16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "seq_idx": [
+          [
+            1,
+            4096
+          ],
+          "int32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "seed": 4200685295,
+      "implementations": {
+        "baseline": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.6989750266075134,
+            0.6861199736595154,
+            0.6910470128059387,
+            0.6968629956245422,
+            0.687591016292572,
+            0.6901320219039917,
+            0.6871830224990845,
+            0.6870560050010681,
+            0.6891049742698669,
+            0.6878650188446045,
+            0.6891189813613892,
+            0.68886798620224,
+            0.6925100088119507,
+            0.6859819889068604,
+            0.6897349953651428
+          ],
+          "latency_ms": 0.6898767352104187,
+          "median_ms": 0.6891049742698669,
+          "min_ms": 0.6859819889068604,
+          "max_ms": 0.6989750266075134,
+          "flops": 3234594816,
+          "bytes": 52969472,
+          "mfu": 0.01240230998992402,
+          "mbu": 0.048041911227062306
+        },
+        "optimized": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.03524800017476082,
+            0.034683000296354294,
+            0.035319000482559204,
+            0.03531400114297867,
+            0.033904001116752625,
+            0.03358900174498558,
+            0.03409900143742561,
+            0.036065999418497086,
+            0.03438200056552887,
+            0.03743400052189827,
+            0.03410099819302559,
+            0.03529199957847595,
+            0.03282500058412552,
+            0.035245999693870544,
+            0.03344599902629852
+          ],
+          "latency_ms": 0.03472986693183581,
+          "median_ms": 0.034683000296354294,
+          "min_ms": 0.03282500058412552,
+          "max_ms": 0.03743400052189827,
+          "flops": 3234594816,
+          "bytes": 52969472,
+          "mfu": 0.24641736393814437,
+          "mbu": 0.9545287234991584
+        }
+      }
+    },
+    {
+      "case_id": "mamba2-780m-seq-idx-bfloat16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "bfloat16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "bfloat16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "seq_idx": [
+          [
+            1,
+            4096
+          ],
+          "int32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "seed": 793933153,
+      "implementations": {
+        "baseline": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.6826019883155823,
+            0.6862090229988098,
+            0.6848120093345642,
+            0.693123996257782,
+            0.7076249718666077,
+            0.6865249872207642,
+            0.681236982345581,
+            0.679839015007019,
+            0.6828269958496094,
+            0.680670976638794,
+            0.6778029799461365,
+            0.6802539825439453,
+            0.6855769753456116,
+            0.6814410090446472,
+            0.6814410090446472
+          ],
+          "latency_ms": 0.6847991267840068,
+          "median_ms": 0.6826019883155823,
+          "min_ms": 0.6778029799461365,
+          "max_ms": 0.7076249718666077,
+          "flops": 3234594816,
+          "bytes": 52969472,
+          "mfu": 0.012520463832200662,
+          "mbu": 0.04849959503003145
+        },
+        "optimized": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.03144099935889244,
+            0.031470999121665955,
+            0.03313500061631203,
+            0.03052699938416481,
+            0.03015900030732155,
+            0.029781000688672066,
+            0.02680099941790104,
+            0.030565999448299408,
+            0.030330000445246696,
+            0.029506999999284744,
+            0.030287999659776688,
+            0.03040499985218048,
+            0.029694000259041786,
+            0.031282998621463776,
+            0.029340999200940132
+          ],
+          "latency_ms": 0.030315266425410905,
+          "median_ms": 0.030330000445246696,
+          "min_ms": 0.02680099941790104,
+          "max_ms": 0.03313500061631203,
+          "flops": 3234594816,
+          "bytes": 52969472,
+          "mfu": 0.28178349426410604,
+          "mbu": 1.0915238877020308
+        }
+      }
+    },
+    {
+      "case_id": "mamba2-1p3b-float16-float32",
+      "params": {
+        "x": [
+          [
+            2,
+            32768,
+            64,
+            64
+          ],
+          "float16"
+        ],
+        "Bmat": [
+          [
+            2,
+            32768,
+            1,
+            128
+          ],
+          "float16"
+        ],
+        "dt": [
+          [
+            2,
+            64,
+            128,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            2,
+            64,
+            128,
+            256
+          ],
+          "float32"
+        ],
+        "seq_idx": [
+          [
+            2,
+            32768
+          ],
+          "int32"
+        ],
+        "states": [
+          [
+            2,
+            128,
+            64,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "seed": 1358931480,
+      "implementations": {
+        "baseline": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            15.263994216918945,
+            15.26159954071045,
+            15.253849029541016,
+            15.245111465454102,
+            15.245439529418945,
+            15.232705116271973,
+            15.276200294494629,
+            15.235595703125,
+            15.271636962890625,
+            15.274415969848633,
+            15.280016899108887,
+            15.265403747558594,
+            15.262831687927246,
+            15.231813430786133,
+            15.248250007629395
+          ],
+          "latency_ms": 15.256590906778971,
+          "median_ms": 15.26159954071045,
+          "min_ms": 15.231813430786133,
+          "max_ms": 15.280016899108887,
+          "flops": 69004689408,
+          "bytes": 1124335616,
+          "mfu": 0.011946663540662351,
+          "mbu": 0.0460443060457402
+        },
+        "optimized": {
+          "protocol": "ascend950-graph-events-cold-input-observed-clocks",
+          "metric": "complete_op_device_event_latency_ms",
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.700547993183136,
+            0.6970610022544861,
+            0.706367015838623,
+            0.7041670083999634,
+            0.6984540224075317,
+            0.7077019810676575,
+            0.7016559839248657,
+            0.7031790018081665,
+            0.7056440114974976,
+            0.6999599933624268,
+            0.6982539892196655,
+            0.7039080262184143,
+            0.6967499852180481,
+            0.6988909840583801,
+            0.7002540230751038
+          ],
+          "latency_ms": 0.7015196681022644,
+          "median_ms": 0.700547993183136,
+          "min_ms": 0.6967499852180481,
+          "max_ms": 0.7077019810676575,
+          "flops": 69004689408,
+          "bytes": 1124335616,
+          "mfu": 0.26026081950038743,
+          "mbu": 1.003085822581607
+        }
+      }
+    }
+  ]
+}

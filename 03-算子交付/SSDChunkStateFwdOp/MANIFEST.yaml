@@ -1,0 +1,27 @@
+op: SSDChunkStateFwdOp
+owner: liqianrui
+category: other
+source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
+kernel_commit: 02b322daf1850bd833c6fe5583bbf47c5aa7f494
+correctness:
+  pass: false
+  status: not_run
+  cases: 0
+  detail: 本次范围未包含数值正确性验证，现有用例已保留。
+precision:
+  pass: false
+  status: not_run
+  metric: rel_err
+  threshold: null
+  worst: null
+perf:
+  mfu: 0.23713910544004252
+  mbu: 0.9183040908141908
+  target: 0.9
+  met: false
+  aggregation: 逐用例取三轮中位数；总表分别取六个用例的最小 MFU/MBU
+  metric: ascend950-graph-events-cold-input-observed-clocks
+  mbu_basis: 模型输入输出字节数/实测时间/1.6 TB/s
+verdict: failed
+reason: MFU 未达到 other 类 90% 目标；本次未执行正确性、精度和同输入 GPU–NPU 对跑。
+report: 验收报告.md
