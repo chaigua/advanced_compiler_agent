@@ -31,6 +31,8 @@ opencode                    # 选 tilelang-op-conductor
 
 ### 3. 提交算子（一人一目录，5 步）
 
+> **新来的先读 [06-交付说明/组员上手.md](06-交付说明/组员上手.md)**（5 分钟，从 Fork 到 PR 的傻瓜流程）。
+
 ```bash
 git checkout -b feat/op-<算子名>                 # 1. 开分支
 # 2. 拷贝 03-算子交付/_TEMPLATE → 03-算子交付/<算子名>/，填 MANIFEST.yaml 与验收报告
