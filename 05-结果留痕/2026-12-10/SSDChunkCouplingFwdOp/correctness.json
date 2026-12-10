@@ -1,0 +1,6 @@
+{
+  "op": "SSDChunkCouplingFwdOp",
+  "cases": 8,
+  "pass": true,
+  "detail": "8/8 pass；生产报告 20261203_052906_725766_SSDChunkCouplingFwdOp；测试文件 tests/ops/test_mamba.py"
+}

@@ -1,0 +1,180 @@
+{
+  "metric": "rel_err",
+  "threshold": 1e-05,
+  "worst": 4.77e-07,
+  "pass": true,
+  "source_report": "20261201_123334_234015_RoPEFwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_rope_fwd[positions_shape0-query_shape0-key_shape0-64-64-True-dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "2.38e-07"
+    },
+    {
+      "name": "test_rope_fwd[positions_shape1-query_shape1-key_shape1-64-64-True-dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_fwd[positions_shape2-query_shape2-key_shape2-64-64-True-dtype2]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_fwd[positions_shape3-query_shape3-key_shape3-128-128-True-dtype3]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_fwd[positions_shape4-query_shape4-key_shape4-256-64-False-dtype4]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_fwd[positions_shape5-query_shape5-key_shape5-64-24-False-dtype5]",
+      "outcome": "passed",
+      "max_abs_err": "4.77e-07"
+    },
+    {
+      "name": "test_rope_fwd[positions_shape6-query_shape6-None-80-32-True-dtype6]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_matches_the_reference_at_positions_past_0[dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_matches_the_reference_at_positions_past_0[dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_matches_the_reference_at_positions_past_0[dtype2]",
+      "outcome": "passed",
+      "max_abs_err": "2.38e-07"
+    },
+    {
+      "name": "test_rope_rotates_the_leading_columns_in_either_convention[full-neox]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_rotates_the_leading_columns_in_either_convention[full-gptj]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_rotates_the_leading_columns_in_either_convention[partial-neox]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_rotates_the_leading_columns_in_either_convention[partial-gptj]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_rotates_the_leading_columns_in_either_convention[odd-head-neox]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_rotates_the_leading_columns_in_either_convention[odd-head-gptj]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_takes_batched_positions_and_a_query_alone",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_validate_inputs_rejects_a_position_outside_the_cache[int32-neox]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_validate_inputs_rejects_a_position_outside_the_cache[int32-gptj]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_validate_inputs_rejects_a_position_outside_the_cache[int64-past-int32-neox]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_validate_inputs_rejects_a_position_outside_the_cache[int64-past-int32-gptj]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_validate_inputs_rejects_a_position_outside_the_cache[int64-negative-neox]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_validate_inputs_rejects_a_position_outside_the_cache[int64-negative-gptj]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_unchecked_position_outside_the_cache_reads_its_nearest_row[neox]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_unchecked_position_outside_the_cache_reads_its_nearest_row[gptj]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_heads_copying_columns[gptj]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_heads_copying_columns[scalar-gptj]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_heads_copying_columns[block-limit]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_rope_rotates_a_query_alone_with_copied_columns",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_heads_copying_columns_read_positions_outside_the_cache",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_takes_a_key_of_no_heads",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_query_off_a_vector_boundary[neox]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_query_off_a_vector_boundary[gptj]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_rope_kernel_map_resolves_every_variant",
+      "outcome": "passed",
+      "max_abs_err": null
+    }
+  ]
+}

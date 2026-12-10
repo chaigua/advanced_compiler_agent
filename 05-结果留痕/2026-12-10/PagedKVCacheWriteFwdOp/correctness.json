@@ -1,0 +1,6 @@
+{
+  "op": "PagedKVCacheWriteFwdOp",
+  "cases": 15,
+  "pass": true,
+  "detail": "15/15 pass；生产报告 20261203_090318_473756_PagedKVCacheWriteFwdOp；测试文件 tests/ops/test_paged_kv_cache_write.py"
+}

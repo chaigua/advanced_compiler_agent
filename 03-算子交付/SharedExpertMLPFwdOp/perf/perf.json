@@ -1,0 +1,163 @@
+{
+  "source_report": "20261130_065220_980157_SharedExpertMLPFwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "1x7168x18432",
+      "params": {
+        "dtype": "bfloat16",
+        "hidden_states_shape": [
+          1,
+          7168
+        ],
+        "w_down_shape": [
+          7168,
+          18432
+        ],
+        "w_gate_up_shape": [
+          36864,
+          7168
+        ]
+      },
+      "latency_us": 175.647003,
+      "t_op_us": 530.06899,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.003956927515093029,
+      "mbu": 0.9347275342404014,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "512x7168x18432",
+      "params": {
+        "dtype": "bfloat16",
+        "hidden_states_shape": [
+          512,
+          7168
+        ],
+        "w_down_shape": [
+          7168,
+          18432
+        ],
+        "w_gate_up_shape": [
+          36864,
+          7168
+        ]
+      },
+      "latency_us": 769.05603,
+      "t_op_us": 1135.307037,
+      "cls": "compute",
+      "metric": "MFU",
+      "value": 0.9459041348049255,
+      "mbu": 0.44448522166607524,
+      "target_percent": 90.0,
+      "pass": true
+    },
+    {
+      "label": "32x7168x2048",
+      "params": {
+        "dtype": "bfloat16",
+        "hidden_states_shape": [
+          32,
+          7168
+        ],
+        "w_down_shape": [
+          7168,
+          2048
+        ],
+        "w_gate_up_shape": [
+          4096,
+          7168
+        ]
+      },
+      "latency_us": 43.806999,
+      "t_op_us": 64.653999,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.11534600819374992,
+      "mbu": 0.8603285312637816,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "32x7168x2048",
+      "params": {
+        "dtype": "float16",
+        "hidden_states_shape": [
+          32,
+          7168
+        ],
+        "w_down_shape": [
+          7168,
+          2048
+        ],
+        "w_gate_up_shape": [
+          4096,
+          7168
+        ]
+      },
+      "latency_us": 43.787998,
+      "t_op_us": 64.592998,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.11545493984367622,
+      "mbu": 0.8611410171734096,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "4096x7168x2048",
+      "params": {
+        "dtype": "bfloat16",
+        "hidden_states_shape": [
+          4096,
+          7168
+        ],
+        "w_down_shape": [
+          7168,
+          2048
+        ],
+        "w_gate_up_shape": [
+          4096,
+          7168
+        ]
+      },
+      "latency_us": 703.417969,
+      "t_op_us": 1057.540985,
+      "cls": "compute",
+      "metric": "MFU",
+      "value": 0.9026319952950338,
+      "mbu": 0.12146154316657524,
+      "target_percent": 90.0,
+      "pass": true
+    },
+    {
+      "label": "32x5120x1536",
+      "params": {
+        "dtype": "bfloat16",
+        "hidden_states_shape": [
+          32,
+          5120
+        ],
+        "w_down_shape": [
+          5120,
+          1536
+        ],
+        "w_gate_up_shape": [
+          3072,
+          5120
+        ]
+      },
+      "latency_us": 24.32,
+      "t_op_us": 38.266,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.10441006189754427,
+      "mbu": 0.781393404066273,
+      "target_percent": 90.0,
+      "pass": false
+    }
+  ]
+}

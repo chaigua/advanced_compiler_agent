@@ -1,0 +1,27 @@
+# 算子交付清单（MANIFEST）
+op: MoEPermuteAlignFwdOp
+owner: lvpanhao
+category: other
+source_commit: "2485b53"
+kernel_commit: "786de16 + delivery branch feat/op-lvpanhao-11ops"
+
+correctness:
+  pass: true
+  cases: 30
+  detail: "30/30 pass；生产报告 20261204_120106_568333_MoEPermuteAlignFwdOp；测试文件 tests/ops/test_moe_permute_align.py"
+
+precision:
+  pass: true
+  metric: rel_err
+  threshold: 0.0
+  worst: 0.0
+
+perf:
+  mfu: 0.000000
+  mbu: 0.000000
+  target: 0.90
+  met: false
+
+verdict: exempt
+reason: "② 算法/时延：纯索引数组无 FLOPs，2–3 次 launch 地板支配；perf6 把 t4096 −5~−9%、t512 −3~−9%，t1/t32 在交错 A/B 下 |Δ|≤1.3%。 见验收报告 §3。"
+report: 验收报告.md

@@ -1,0 +1,6 @@
+{
+  "op": "SharedExpertMLPFwdOp",
+  "cases": 25,
+  "pass": true,
+  "detail": "25/25 pass；生产报告 20261130_065220_980157_SharedExpertMLPFwdOp；测试文件 tests/ops/test_fused_moe_shared_expert.py"
+}

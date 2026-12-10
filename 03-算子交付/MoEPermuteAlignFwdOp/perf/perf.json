@@ -1,0 +1,295 @@
+{
+  "source_report": "20261204_120106_568333_MoEPermuteAlignFwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "kimi-k2-t1",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 384
+        },
+        "shape": [
+          1,
+          8
+        ],
+        "tokens": 1,
+        "top_k": 8
+      },
+      "latency_us": 3.948,
+      "t_op_us": 3.948,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.03948,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "kimi-k2-t32",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 384
+        },
+        "shape": [
+          32,
+          8
+        ],
+        "tokens": 32,
+        "top_k": 8
+      },
+      "latency_us": 5.24,
+      "t_op_us": 5.24,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.0524,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "kimi-k2-t512",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 384
+        },
+        "shape": [
+          512,
+          8
+        ],
+        "tokens": 512,
+        "top_k": 8
+      },
+      "latency_us": 6.737,
+      "t_op_us": 9.691,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.09691000000000001,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "kimi-k2-t4096",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 384
+        },
+        "shape": [
+          4096,
+          8
+        ],
+        "tokens": 4096,
+        "top_k": 8
+      },
+      "latency_us": 12.318,
+      "t_op_us": 16.584,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.16584,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "ds-v3-t1",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 256
+        },
+        "shape": [
+          1,
+          8
+        ],
+        "tokens": 1,
+        "top_k": 8
+      },
+      "latency_us": 3.4,
+      "t_op_us": 3.4,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.034,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "ds-v3-t32",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 256
+        },
+        "shape": [
+          32,
+          8
+        ],
+        "tokens": 32,
+        "top_k": 8
+      },
+      "latency_us": 4.908,
+      "t_op_us": 4.908,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.049080000000000006,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "ds-v3-t512",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 256
+        },
+        "shape": [
+          512,
+          8
+        ],
+        "tokens": 512,
+        "top_k": 8
+      },
+      "latency_us": 6.657,
+      "t_op_us": 9.391,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.09391,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "ds-v3-t4096",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 256
+        },
+        "shape": [
+          4096,
+          8
+        ],
+        "tokens": 4096,
+        "top_k": 8
+      },
+      "latency_us": 11.844,
+      "t_op_us": 16.051,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.16050999999999999,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "qwen3-235b-t1",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 128
+        },
+        "shape": [
+          1,
+          8
+        ],
+        "tokens": 1,
+        "top_k": 8
+      },
+      "latency_us": 3.086,
+      "t_op_us": 3.086,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.03086,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "qwen3-235b-t32",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 128
+        },
+        "shape": [
+          32,
+          8
+        ],
+        "tokens": 32,
+        "top_k": 8
+      },
+      "latency_us": 4.339,
+      "t_op_us": 4.339,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.043390000000000005,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "qwen3-235b-t512",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 128
+        },
+        "shape": [
+          512,
+          8
+        ],
+        "tokens": 512,
+        "top_k": 8
+      },
+      "latency_us": 7.133,
+      "t_op_us": 9.83,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.0983,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "qwen3-235b-t4096",
+      "params": {
+        "dtype": "int32",
+        "op_params": {
+          "block_size": 64,
+          "num_experts": 128
+        },
+        "shape": [
+          4096,
+          8
+        ],
+        "tokens": 4096,
+        "top_k": 8
+      },
+      "latency_us": 11.153,
+      "t_op_us": 15.762,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.15762,
+      "mbu": null,
+      "target_percent": null,
+      "pass": null
+    }
+  ]
+}

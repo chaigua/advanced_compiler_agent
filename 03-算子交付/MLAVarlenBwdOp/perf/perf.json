@@ -1,0 +1,151 @@
+{
+  "source_report": "20261209_091450_634275_MLAVarlenBwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "ds-v3-8x4k",
+      "params": {
+        "dim_qk": 192,
+        "dim_v": 128,
+        "dtype": "bfloat16",
+        "heads": 128,
+        "is_causal": true,
+        "kv_lens": [
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096
+        ],
+        "q_lens": [
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096
+        ],
+        "sm_scale": null
+      },
+      "latency_us": 22431.771484,
+      "t_op_us": 96319.50610299999,
+      "cls": "compute",
+      "metric": "MFU",
+      "value": 0.3938933784354867,
+      "mbu": 0.06978204599401133,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "ds-v3-8x4k",
+      "params": {
+        "dim_qk": 192,
+        "dim_v": 128,
+        "dtype": "float16",
+        "heads": 128,
+        "is_causal": true,
+        "kv_lens": [
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096
+        ],
+        "q_lens": [
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096
+        ],
+        "sm_scale": null
+      },
+      "latency_us": 22438.839844,
+      "t_op_us": 96350.099244,
+      "cls": "compute",
+      "metric": "MFU",
+      "value": 0.3937683091749462,
+      "mbu": 0.06975988875713131,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "ds-v3-mixed",
+      "params": {
+        "dim_qk": 192,
+        "dim_v": 128,
+        "dtype": "bfloat16",
+        "heads": 128,
+        "is_causal": true,
+        "kv_lens": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "q_lens": [
+          512,
+          1024,
+          2048,
+          4096,
+          8192,
+          16384
+        ],
+        "sm_scale": null
+      },
+      "latency_us": 52517.960938,
+      "t_op_us": 216595.068359,
+      "cls": "compute",
+      "metric": "MFU",
+      "value": 0.4668954870423411,
+      "mbu": 0.03054709788698232,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "kimi-k2-4x8k",
+      "params": {
+        "dim_qk": 192,
+        "dim_v": 128,
+        "dtype": "bfloat16",
+        "heads": 64,
+        "is_causal": true,
+        "kv_lens": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "q_lens": [
+          8192,
+          8192,
+          8192,
+          8192
+        ],
+        "sm_scale": null
+      },
+      "latency_us": 1602.364014,
+      "t_op_us": 83921.37927199999,
+      "cls": "compute",
+      "metric": "MFU",
+      "value": 0.4520131327694367,
+      "mbu": 0.04004564908433623,
+      "target_percent": 90.0,
+      "pass": false
+    }
+  ]
+}

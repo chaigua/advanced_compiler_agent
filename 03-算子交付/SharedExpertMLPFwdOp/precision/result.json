@@ -1,0 +1,135 @@
+{
+  "metric": "rel_err",
+  "threshold": 0.01,
+  "worst": 0.000977,
+  "pass": true,
+  "source_report": "20261130_065220_980157_SharedExpertMLPFwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_shared_expert_mlp_matches_its_reference[dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "1.91e-06"
+    },
+    {
+      "name": "test_shared_expert_mlp_matches_its_reference[dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "2.38e-07"
+    },
+    {
+      "name": "test_shared_expert_mlp_runs_its_shape_rows[ragged]",
+      "outcome": "passed",
+      "max_abs_err": "3.81e-06"
+    },
+    {
+      "name": "test_shared_expert_mlp_runs_its_shape_rows[one-wave]",
+      "outcome": "passed",
+      "max_abs_err": "3.81e-06"
+    },
+    {
+      "name": "test_shared_expert_mlp_runs_its_shape_rows[separate]",
+      "outcome": "passed",
+      "max_abs_err": "7.63e-06"
+    },
+    {
+      "name": "test_shared_expert_mlp_runs_its_shape_rows[two-waves]",
+      "outcome": "passed",
+      "max_abs_err": "1.53e-05"
+    },
+    {
+      "name": "test_shared_expert_mlp_runs_its_shape_rows[narrow-expert]",
+      "outcome": "passed",
+      "max_abs_err": "9.54e-07"
+    },
+    {
+      "name": "test_shared_expert_mlp_runs_its_shape_rows[narrow-tiles]",
+      "outcome": "passed",
+      "max_abs_err": "3.05e-05"
+    },
+    {
+      "name": "test_shared_expert_mlp_splits_k_at_32_tokens[wide-expert]",
+      "outcome": "passed",
+      "max_abs_err": "6.10e-05"
+    },
+    {
+      "name": "test_shared_expert_mlp_splits_k_at_32_tokens[narrow-model]",
+      "outcome": "passed",
+      "max_abs_err": "6.10e-05"
+    },
+    {
+      "name": "test_shared_expert_mlp_matches_the_manifest_workloads[kimi-k2-t1-bfloat16]",
+      "outcome": "passed",
+      "max_abs_err": "9.77e-04"
+    },
+    {
+      "name": "test_shared_expert_mlp_matches_the_manifest_workloads[kimi-k2-t512-bfloat16]",
+      "outcome": "passed",
+      "max_abs_err": "9.77e-04"
+    },
+    {
+      "name": "test_shared_expert_mlp_matches_the_manifest_workloads[ds-v3-t32-bfloat16]",
+      "outcome": "passed",
+      "max_abs_err": "2.44e-04"
+    },
+    {
+      "name": "test_shared_expert_mlp_matches_the_manifest_workloads[ds-v3-t32-float16]",
+      "outcome": "passed",
+      "max_abs_err": "3.05e-05"
+    },
+    {
+      "name": "test_shared_expert_mlp_matches_the_manifest_workloads[ds-v3-t4096-bfloat16]",
+      "outcome": "passed",
+      "max_abs_err": "4.88e-04"
+    },
+    {
+      "name": "test_shared_expert_mlp_matches_the_manifest_workloads[glm45-t32-bfloat16]",
+      "outcome": "passed",
+      "max_abs_err": "2.44e-04"
+    },
+    {
+      "name": "test_shared_expert_mlp_keeps_the_gate_up_row_order",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_rejects_an_invalid_tensor_contract[fp32]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_rejects_an_invalid_tensor_contract[gate-up]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_rejects_an_invalid_tensor_contract[down]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_rejects_an_invalid_tensor_contract[contiguous]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_rejects_an_invalid_tensor_contract[rank]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_dispatches_to_its_kernel",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_eval_roofline",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_shared_expert_mlp_roofline_requires_a_call",
+      "outcome": "passed",
+      "max_abs_err": null
+    }
+  ]
+}

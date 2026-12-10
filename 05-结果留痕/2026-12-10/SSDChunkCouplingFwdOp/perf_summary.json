@@ -1,0 +1,11 @@
+{
+  "op": "SSDChunkCouplingFwdOp",
+  "verdict": "exempt",
+  "mfu": 0.153287,
+  "mbu": 1.131693,
+  "target": 0.9,
+  "met": false,
+  "source_report": "20261203_052906_725766_SSDChunkCouplingFwdOp",
+  "case_count": 3,
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。"
+}

@@ -1,0 +1,203 @@
+{
+  "source_report": "20261203_101746_464199_EngramGateConvBwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "train-s64",
+      "params": {
+        "M": 2,
+        "d": 512,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "seq_len": 64
+      },
+      "latency_us": 6.398,
+      "t_op_us": 6.398,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.006285368432954447,
+      "mbu": 0.06482025633010316,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "train-s128",
+      "params": {
+        "M": 1,
+        "d": 256,
+        "dtype": "bfloat16",
+        "eps": 1e-06,
+        "seq_len": 128
+      },
+      "latency_us": 5.702,
+      "t_op_us": 5.702,
+      "cls": "latency",
+      "metric": "MFU",
+      "value": 0.0035410942036015734,
+      "mbu": 0.0364784286215363,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "train-s96",
+      "params": {
+        "M": 3,
+        "d": 768,
+        "dtype": "bfloat16",
+        "eps": 1e-06,
+        "seq_len": 96
+      },
+      "latency_us": 8.132,
+      "t_op_us": 8.132,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.01672070412659208,
+      "mbu": 0.17105755041810133,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "train-s64",
+      "params": {
+        "M": 2,
+        "d": 512,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "seq_len": 64
+      },
+      "latency_us": 5.979,
+      "t_op_us": 8.519,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.011204991096247938,
+      "mbu": 0.0784317408146496,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "train-s128",
+      "params": {
+        "M": 1,
+        "d": 256,
+        "dtype": "bfloat16",
+        "eps": 1e-06,
+        "seq_len": 128
+      },
+      "latency_us": 5.159,
+      "t_op_us": 7.508,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.006384837733368095,
+      "mbu": 0.044581779435269045,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "train-s96",
+      "params": {
+        "M": 3,
+        "d": 768,
+        "dtype": "bfloat16",
+        "eps": 1e-06,
+        "seq_len": 96
+      },
+      "latency_us": 10.256,
+      "t_op_us": 13.195,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.024479988390186485,
+      "mbu": 0.1691549829480864,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "serving-b1",
+      "params": {
+        "batch": 1,
+        "conv_kernel_size": 4,
+        "conv_len": 12,
+        "d": 256,
+        "d_mem": 512,
+        "dilation": 3,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "max_conv_len": 12
+      },
+      "latency_us": 3.133,
+      "t_op_us": 6.141,
+      "cls": "latency",
+      "metric": "MFU",
+      "value": 0.0018378460781562364,
+      "mbu": 0.05513108614232209,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "serving-b4",
+      "params": {
+        "batch": 4,
+        "conv_kernel_size": 4,
+        "conv_len": 20,
+        "d": 512,
+        "d_mem": 1024,
+        "dilation": 5,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "max_conv_len": 20
+      },
+      "latency_us": 4.816,
+      "t_op_us": 8.161,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.02199834709451022,
+      "mbu": 0.17488052934689383,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "serving-b8",
+      "params": {
+        "batch": 8,
+        "conv_kernel_size": 4,
+        "conv_len": 18,
+        "d": 256,
+        "d_mem": 512,
+        "dilation": 3,
+        "dtype": "bfloat16",
+        "eps": 1e-06,
+        "max_conv_len": 18
+      },
+      "latency_us": 3.295,
+      "t_op_us": 6.573,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.013736452476442961,
+      "mbu": 0.06572341396622546,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "decode-partial-cache",
+      "params": {
+        "batch": 2,
+        "conv_kernel_size": 4,
+        "conv_len": 5,
+        "d": 256,
+        "d_mem": 512,
+        "dilation": 3,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "max_conv_len": 12
+      },
+      "latency_us": 3.134,
+      "t_op_us": 9.357,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.00241235711573313,
+      "mbu": 0.03666132307363471,
+      "target_percent": 90.0,
+      "pass": false
+    }
+  ]
+}

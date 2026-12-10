@@ -1,0 +1,27 @@
+# 算子交付清单（MANIFEST）
+op: RoPEFwdOp
+owner: lvpanhao
+category: other
+source_commit: "2485b53"
+kernel_commit: "786de16 + delivery branch feat/op-lvpanhao-11ops"
+
+correctness:
+  pass: true
+  cases: 34
+  detail: "34/34 pass；生产报告 20261201_123334_234015_RoPEFwdOp；测试文件 tests/ops/test_rope.py"
+
+precision:
+  pass: true
+  metric: rel_err
+  threshold: 1e-05
+  worst: 4.77e-07
+
+perf:
+  mfu: 0.023989
+  mbu: 0.919765
+  target: 0.90
+  met: false
+
+verdict: exempt
+reason: "② 算法/形态：4 个 case MBU 90.6–92.6% 已达标；phi 88.2% 差 0.13 µs 到 90%（gather 0.57 + rotate 曝光 0.33）；decode 14–18% 受 launch 地板；perf10 5 候选+4 方向未过噪声门槛（plateau）。 见验收报告 §3。"
+report: 验收报告.md

@@ -1,0 +1,64 @@
+{
+  "source_report": "20261203_052906_725766_SSDChunkCouplingFwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "mamba2-780m",
+      "params": {
+        "batch": 1,
+        "chunk_len": 256,
+        "d_state": 128,
+        "dtype": "float16",
+        "n_groups": 1,
+        "num_chunks": 16
+      },
+      "latency_us": 5.636,
+      "t_op_us": 5.636,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.06300095005275985,
+      "mbu": 0.46512420156139106,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "mamba2-2p7b",
+      "params": {
+        "batch": 4,
+        "chunk_len": 256,
+        "d_state": 128,
+        "dtype": "bfloat16",
+        "n_groups": 1,
+        "num_chunks": 8
+      },
+      "latency_us": 7.42,
+      "t_op_us": 7.42,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.09570710363810095,
+      "mbu": 0.7065876010781672,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "mamba2-grouped-prefill",
+      "params": {
+        "batch": 3,
+        "chunk_len": 256,
+        "d_state": 128,
+        "dtype": "float16",
+        "n_groups": 8,
+        "num_chunks": 12
+      },
+      "latency_us": 41.695,
+      "t_op_us": 41.695,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.15328745367435861,
+      "mbu": 1.1316925290802256,
+      "target_percent": 90.0,
+      "pass": false
+    }
+  ]
+}

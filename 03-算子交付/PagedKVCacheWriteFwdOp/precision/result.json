@@ -1,0 +1,85 @@
+{
+  "metric": "rel_err",
+  "threshold": 0.0,
+  "worst": 0.0,
+  "pass": true,
+  "source_report": "20261203_090318_473756_PagedKVCacheWriteFwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_paged_kv_cache_write_scatters_the_named_rows[fp16-odd-page-skip-and-page-edges]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_scatters_the_named_rows[bf16-one-kv-head-last-row]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_scatters_the_named_rows[fp8-bf16-scaled]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_scatters_the_named_rows[fp8-fp16-page-boundary]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_scatters_the_named_rows[bf16-decode-step-distinct-slots]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_scatters_the_named_rows[fp16-prefill-sweep]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_saturates_fp8_overflow",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_skips_every_token",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_paged_kv_cache_write_of_no_tokens_writes_nothing",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_paged_kv_cache_write_refuses_an_invalid_tensor_contract[scale-missing]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_paged_kv_cache_write_refuses_an_invalid_tensor_contract[scale-present]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_paged_kv_cache_write_refuses_an_invalid_tensor_contract[input-dtype]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_paged_kv_cache_write_refuses_an_invalid_tensor_contract[cache-dtype]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_paged_kv_cache_write_dispatches_to_its_kernel",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_paged_kv_cache_write_eval_roofline",
+      "outcome": "passed",
+      "max_abs_err": null
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "op": "ChainSpeculativeSamplingFwdOp",
+  "cases": 9,
+  "pass": true,
+  "detail": "9/9 pass；生产报告 20261203_052641_339231_ChainSpeculativeSamplingFwdOp；测试文件 tests/ops/test_sampling.py"
+}

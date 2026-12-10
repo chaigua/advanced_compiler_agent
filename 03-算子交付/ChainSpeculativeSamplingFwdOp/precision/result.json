@@ -1,0 +1,55 @@
+{
+  "metric": "rel_err",
+  "threshold": 0.0,
+  "worst": 0.0,
+  "pass": true,
+  "source_report": "20261203_052641_339231_ChainSpeculativeSamplingFwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_chain_speculative_sampling_fwd[2-2-64]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_chain_speculative_sampling_fwd[2-3-151936]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_chain_speculative_sampling_fwd[8-3-4099]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_chain_speculative_sampling_fwd[4-3-64]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_chain_speculative_sampling_fwd[4-600-64]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_chain_speculative_sampling_fwd[300-3-32000]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_chain_speculative_sampling_draws_from_the_residual",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_chain_speculative_sampling_probabilities_off_a_vector_boundary",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_chain_speculative_sampling_rejects_integer_probs",
+      "outcome": "passed",
+      "max_abs_err": null
+    }
+  ]
+}

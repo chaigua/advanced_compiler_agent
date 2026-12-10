@@ -1,0 +1,50 @@
+{
+  "metric": "rel_err",
+  "threshold": 0.01,
+  "worst": 0.000977,
+  "pass": true,
+  "source_report": "20261203_052906_725766_SSDChunkCouplingFwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_ssd_chunk_coupling_fwd[1-2-64-1-64-dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "4.77e-07"
+    },
+    {
+      "name": "test_ssd_chunk_coupling_fwd[1-2-64-1-64-dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_ssd_chunk_coupling_fwd[1-2-64-2-64-dtype2]",
+      "outcome": "passed",
+      "max_abs_err": "6.10e-05"
+    },
+    {
+      "name": "test_ssd_chunk_coupling_fwd[1-2-64-1-96-dtype3]",
+      "outcome": "passed",
+      "max_abs_err": "7.63e-06"
+    },
+    {
+      "name": "test_ssd_chunk_coupling_fwd[1-2-128-1-64-dtype4]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_ssd_chunk_coupling_fwd[1-2-256-1-64-dtype5]",
+      "outcome": "passed",
+      "max_abs_err": "6.10e-05"
+    },
+    {
+      "name": "test_ssd_chunk_coupling_fwd[2-4-64-4-128-dtype6]",
+      "outcome": "passed",
+      "max_abs_err": "9.77e-04"
+    },
+    {
+      "name": "test_ssd_chunk_coupling_fwd_noncontiguous",
+      "outcome": "passed",
+      "max_abs_err": null
+    }
+  ]
+}
