@@ -1,0 +1,15 @@
+{
+  "base_commit": "7431a58ecb83f3101344b8627e7d99bb70cca160",
+  "optimized_source_commit": "408d28eda21195fe2123553392826c7652a9ecc7",
+  "optimized_source_path": "examples/TileOPs/tileops/kernels/mamba/ssd_chunk_cumsum/ssd_chunk_cumsum_kernel/perf_opt/_ssd_chunk_cumsum_fwd_kernel.py",
+  "optimized_source_sha256": "89bbd82d32c8466fe382aac6293b666a2588250d44897ee3089ee436045faf21",
+  "baseline_source_path": "TileOPs-ascend950/src/tileops/kernels/ascend/mamba/scans.py",
+  "baseline_source_sha256": "e3dd654049eba7130af876d3988644df8e1e788cb2b48dc84d15d17b5ac4d0c9",
+  "unrelated_scans_definitions_unchanged": true,
+  "kernel_commit": "d617c29ae9517c86c65c038794adf5ab2ed66013",
+  "delivery_files_sha256": {
+    "ssd_chunk_cumsum.py": "89bbd82d32c8466fe382aac6293b666a2588250d44897ee3089ee436045faf21",
+    "scans.py": "b3f170146906683b3864e199898d669fcf16f1e49ee4ecdcd3d7ce19aff451e3",
+    "baseline.py": "539b41689648d449bc1cc012017845e9001fa5bc746443d3ed64118f17f73d89"
+  }
+}

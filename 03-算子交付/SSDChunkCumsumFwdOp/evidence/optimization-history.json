@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "kind": "historical profiling and tuning, not current Event measurement",
+  "vector_blocks": 56,
+  "cube_utilization_percent": 0,
+  "vector_pipeline_percent": 88.2,
+  "mte2_percent": 71.9,
+  "mte3_percent": 70.5,
+  "interpretation": "Overlapping pipeline occupancy, not MFU or measured HBM utilization.",
+  "files": {
+    "/home/db/ssd-chunk-cumsum-kda-20261207/docs/round2-final.md": "8f34d73c30d20c1a2cbb901aab9cea020cda31daac5ff8821fea620519f6dd6f",
+    "/home/db/ssd-chunk-cumsum-kda-20261207/round2-screens.csv": "5183ce89f70ce781888751c69e7cdb36e5c5a830f0d406a548b318c2bd44c485",
+    "/home/db/ssd-chunk-cumsum-kda-20261207/round2-decisions.jsonl": "85e608d8310459e1092e875cc14f9f07c886e654baeec3ae3998b7a953c515f5"
+  },
+  "profile_directory": "/home/db/ssd-chunk-cumsum-kda-20261207/profile/r2-final-bench-export"
+}

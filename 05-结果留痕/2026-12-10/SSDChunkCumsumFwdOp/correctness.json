@@ -1,0 +1,82 @@
+{
+  "status": "npu_benchmark_reference_passed",
+  "cases": 5,
+  "implementations": [
+    "baseline",
+    "optimized"
+  ],
+  "checks": {
+    "mamba2-780m-float16": {
+      "baseline": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 6.103515625e-05,
+        "unchecked_reason": null
+      },
+      "optimized": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 0.000152587890625,
+        "unchecked_reason": null
+      }
+    },
+    "mamba2-1p3b-bfloat16": {
+      "baseline": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 6.103515625e-05,
+        "unchecked_reason": null
+      },
+      "optimized": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 0.000244140625,
+        "unchecked_reason": null
+      }
+    },
+    "mamba2-780m-dt-bias-float16": {
+      "baseline": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 6.103515625e-05,
+        "unchecked_reason": null
+      },
+      "optimized": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 0.00018310546875,
+        "unchecked_reason": null
+      }
+    },
+    "mamba2-1p3b-dt-bias-bfloat16": {
+      "baseline": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 6.103515625e-05,
+        "unchecked_reason": null
+      },
+      "optimized": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 0.000244140625,
+        "unchecked_reason": null
+      }
+    },
+    "mamba2-2p7b-float16": {
+      "baseline": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 6.103515625e-05,
+        "unchecked_reason": null
+      },
+      "optimized": {
+        "checked_outputs": 2,
+        "total_outputs": 2,
+        "max_abs_err": 0.00030517578125,
+        "unchecked_reason": null
+      }
+    }
+  },
+  "pytest": "not_run_by_request",
+  "gpu_npu_comparison": "not_run_by_request"
+}

@@ -1,0 +1,9 @@
+{
+  "TileOPs-ascend950/src/tileops/kernels/ascend/mamba/scans.py": "b3f170146906683b3864e199898d669fcf16f1e49ee4ecdcd3d7ce19aff451e3",
+  "TileOPs-ascend950/src/tileops/kernels/ascend/mamba/ssd_chunk_cumsum.py": "89bbd82d32c8466fe382aac6293b666a2588250d44897ee3089ee436045faf21",
+  "TileOPs-ascend950/src/tileops/ops/mamba/ssd_chunk_cumsum.py": "7a5e5fb1cba85fa09e4a49f282ba527a8751b751b420aeb0eaa22bb2230ec3f2",
+  "TileOPs-ascend950/src/tileops/manifest/spec/mamba.yaml": "2fb1150cae372139453ff151201bba3f3196a0e93a99338e0710255a76c47035",
+  "03-算子交付/SSDChunkCumsumFwdOp/kernel/baseline.py": "539b41689648d449bc1cc012017845e9001fa5bc746443d3ed64118f17f73d89",
+  "03-算子交付/SSDChunkCumsumFwdOp/cumsum_delivery.py": "ed711071a5e974519135cbe8ab0ef67ba4c35bbc089fdaf177cfcee765cd7ce7",
+  "03-算子交付/SSDChunkCumsumFwdOp/perf/run.py": "fa2d15adc396fb00c6fcf4bb2fea3861f478b0c45cf391e862ef21d6e509ae3e"
+}

@@ -1,0 +1,2225 @@
+[
+  {
+    "case": "mamba2-780m-float16",
+    "seed": 1608656690,
+    "params": {
+      "dt": [
+        [
+          1,
+          4096,
+          48
+        ],
+        "float32"
+      ],
+      "A": [
+        [
+          48
+        ],
+        "float32"
+      ],
+      "dt_out": [
+        [
+          1,
+          48,
+          16,
+          256
+        ],
+        "float16"
+      ],
+      "dA_cumsum": [
+        [
+          1,
+          48,
+          16,
+          256
+        ],
+        "float32"
+      ],
+      "chunk_len": 256,
+      "out_dtype": "float16",
+      "dt_softplus": true,
+      "dt_min": 0.0,
+      "dt_max": Infinity
+    },
+    "flops": 1376256,
+    "bytes": 1966272,
+    "compute_peak_flops": 23000000000000.0,
+    "bandwidth_reference_bytes_s": 1600000000000.0,
+    "implementations": {
+      "baseline": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 6.103515625e-05,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.08618000149726868,
+            0.12682299315929413,
+            0.17143499851226807,
+            0.21852099895477295,
+            0.12223300337791443,
+            0.115726999938488,
+            0.11108600348234177,
+            0.1050729975104332,
+            0.10863400250673294,
+            0.10330600291490555,
+            0.10112699866294861,
+            0.10196200013160706,
+            0.10227300226688385,
+            0.09842800348997116,
+            0.10246799886226654
+          ],
+          "median_ms": 0.1050729975104332,
+          "latency_ms": 0.1183517336845398,
+          "min_ms": 0.08618000149726868,
+          "max_ms": 0.21852099895477295,
+          "stdev_ms": 0.03380982875574391,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.0005694823485488061,
+        "mbu": 0.011695868863719955,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      },
+      "optimized": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 0.000152587890625,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.07995499670505524,
+            0.1775130033493042,
+            0.12793700397014618,
+            0.1142989993095398,
+            0.11303199827671051,
+            0.11387699842453003,
+            0.10995399951934814,
+            0.10421600192785263,
+            0.10541900247335434,
+            0.12396799772977829,
+            0.10748299956321716,
+            0.17300599813461304,
+            0.1538580060005188,
+            0.11875999718904495,
+            0.11001700162887573
+          ],
+          "median_ms": 0.11387699842453003,
+          "latency_ms": 0.12221960028012593,
+          "min_ms": 0.07995499670505524,
+          "max_ms": 0.1775130033493042,
+          "stdev_ms": 0.026472723005975578,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.0005254548172075365,
+        "mbu": 0.010791643764780515,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      }
+    }
+  },
+  {
+    "case": "mamba2-1p3b-bfloat16",
+    "seed": 2917848841,
+    "params": {
+      "dt": [
+        [
+          8,
+          2048,
+          64
+        ],
+        "float32"
+      ],
+      "A": [
+        [
+          64
+        ],
+        "float32"
+      ],
+      "dt_out": [
+        [
+          8,
+          64,
+          8,
+          256
+        ],
+        "bfloat16"
+      ],
+      "dA_cumsum": [
+        [
+          8,
+          64,
+          8,
+          256
+        ],
+        "float32"
+      ],
+      "chunk_len": 256,
+      "out_dtype": "bfloat16",
+      "dt_softplus": true,
+      "dt_min": 0.0,
+      "dt_max": Infinity
+    },
+    "flops": 7340032,
+    "bytes": 10486016,
+    "compute_peak_flops": 23000000000000.0,
+    "bandwidth_reference_bytes_s": 1600000000000.0,
+    "implementations": {
+      "baseline": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 6.103515625e-05,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.07899600267410278,
+            0.143546000123024,
+            0.1201459988951683,
+            0.11031100153923035,
+            0.1084510013461113,
+            0.10507799685001373,
+            0.10105299949645996,
+            0.10027600079774857,
+            0.1721539944410324,
+            0.12491799890995026,
+            0.12011700123548508,
+            0.12274999916553497,
+            0.10436400026082993,
+            0.10774900019168854,
+            0.10383699834346771
+          ],
+          "median_ms": 0.1084510013461113,
+          "latency_ms": 0.11491639961798986,
+          "min_ms": 0.07899600267410278,
+          "max_ms": 0.1721539944410324,
+          "stdev_ms": 0.021470381083254133,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.0029426360487763217,
+        "mbu": 0.06043060846514716,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      },
+      "optimized": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 0.000244140625,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.07873500138521194,
+            0.11201400309801102,
+            0.10709600150585175,
+            0.10163000226020813,
+            0.10997100174427032,
+            0.16520999372005463,
+            0.1190589964389801,
+            0.11137299984693527,
+            0.1289529949426651,
+            0.11412899941205978,
+            0.10889799892902374,
+            0.10050799697637558,
+            0.10034800320863724,
+            0.10536699742078781,
+            0.09717299789190292
+          ],
+          "median_ms": 0.10889799892902374,
+          "latency_ms": 0.11069759925206503,
+          "min_ms": 0.07873500138521194,
+          "max_ms": 0.16520999372005463,
+          "stdev_ms": 0.0187684698693311,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.00293055730339872,
+        "mbu": 0.0601825567453405,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      }
+    }
+  },
+  {
+    "case": "mamba2-780m-dt-bias-float16",
+    "seed": 2912582549,
+    "params": {
+      "dt": [
+        [
+          1,
+          4096,
+          48
+        ],
+        "float32"
+      ],
+      "A": [
+        [
+          48
+        ],
+        "float32"
+      ],
+      "dt_bias": [
+        [
+          48
+        ],
+        "float32"
+      ],
+      "dt_out": [
+        [
+          1,
+          48,
+          16,
+          256
+        ],
+        "float16"
+      ],
+      "dA_cumsum": [
+        [
+          1,
+          48,
+          16,
+          256
+        ],
+        "float32"
+      ],
+      "chunk_len": 256,
+      "out_dtype": "float16",
+      "dt_softplus": true,
+      "dt_min": 0.0,
+      "dt_max": Infinity
+    },
+    "flops": 1572864,
+    "bytes": 1966464,
+    "compute_peak_flops": 23000000000000.0,
+    "bandwidth_reference_bytes_s": 1600000000000.0,
+    "implementations": {
+      "baseline": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 6.103515625e-05,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.0803930014371872,
+            0.11530900001525879,
+            0.13210099935531616,
+            0.11411000043153763,
+            0.10227599740028381,
+            0.10700400173664093,
+            0.13536900281906128,
+            0.1113860011100769,
+            0.11119800060987473,
+            0.16644099354743958,
+            0.12129099667072296,
+            0.11293599754571915,
+            0.10914299637079239,
+            0.10313300043344498,
+            0.10060799866914749
+          ],
+          "median_ms": 0.1113860011100769,
+          "latency_ms": 0.11484653254350026,
+          "min_ms": 0.0803930014371872,
+          "max_ms": 0.16644099354743958,
+          "stdev_ms": 0.01933010966140053,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.0006139496042843495,
+        "mbu": 0.011034061621310964,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      },
+      "optimized": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 0.00018310546875,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.07920099794864655,
+            0.1612129956483841,
+            0.12472400069236755,
+            0.10902199894189835,
+            0.10681899636983871,
+            0.09920299798250198,
+            0.15638700127601624,
+            0.1584160029888153,
+            0.1111840009689331,
+            0.10503099858760834,
+            0.1006689965724945,
+            0.16819000244140625,
+            0.12544399499893188,
+            0.11613599956035614,
+            0.11068599671125412
+          ],
+          "median_ms": 0.1111840009689331,
+          "latency_ms": 0.12215499877929688,
+          "min_ms": 0.07920099794864655,
+          "max_ms": 0.16819000244140625,
+          "stdev_ms": 0.02668784418142589,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.0006150650337134027,
+        "mbu": 0.01105410840848781,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      }
+    }
+  },
+  {
+    "case": "mamba2-1p3b-dt-bias-bfloat16",
+    "seed": 1367485225,
+    "params": {
+      "dt": [
+        [
+          8,
+          2048,
+          64
+        ],
+        "float32"
+      ],
+      "A": [
+        [
+          64
+        ],
+        "float32"
+      ],
+      "dt_bias": [
+        [
+          64
+        ],
+        "float32"
+      ],
+      "dt_out": [
+        [
+          8,
+          64,
+          8,
+          256
+        ],
+        "bfloat16"
+      ],
+      "dA_cumsum": [
+        [
+          8,
+          64,
+          8,
+          256
+        ],
+        "float32"
+      ],
+      "chunk_len": 256,
+      "out_dtype": "bfloat16",
+      "dt_softplus": true,
+      "dt_min": 0.0,
+      "dt_max": Infinity
+    },
+    "flops": 8388608,
+    "bytes": 10486272,
+    "compute_peak_flops": 23000000000000.0,
+    "bandwidth_reference_bytes_s": 1600000000000.0,
+    "implementations": {
+      "baseline": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 6.103515625e-05,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.08523499965667725,
+            0.11357499659061432,
+            0.11294300109148026,
+            0.10666699707508087,
+            0.10319899767637253,
+            0.09478200227022171,
+            0.16154800355434418,
+            0.12400899827480316,
+            0.11587599664926529,
+            0.10713999718427658,
+            0.11079999804496765,
+            0.10783399641513824,
+            0.10244700312614441,
+            0.10183999687433243,
+            0.1036200001835823
+          ],
+          "median_ms": 0.10713999718427658,
+          "latency_ms": 0.11010099897782008,
+          "min_ms": 0.08523499965667725,
+          "max_ms": 0.16154800355434418,
+          "stdev_ms": 0.0168806083100298,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.003404163678754015,
+        "mbu": 0.061171552849002934,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      },
+      "optimized": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 0.000244140625,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.08085200190544128,
+            0.11096499860286713,
+            0.1804009974002838,
+            0.12339700013399124,
+            0.11250799894332886,
+            0.10836300253868103,
+            0.11080200225114822,
+            0.1071460023522377,
+            0.099371999502182,
+            0.09893999993801117,
+            0.10152900218963623,
+            0.0970430001616478,
+            0.20865899324417114,
+            0.10825800150632858,
+            0.10369200259447098
+          ],
+          "median_ms": 0.10825800150632858,
+          "latency_ms": 0.11679513355096181,
+          "min_ms": 0.08085200190544128,
+          "max_ms": 0.20865899324417114,
+          "stdev_ms": 0.03334110480574855,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.0033690081276366505,
+        "mbu": 0.060539820695072306,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      }
+    }
+  },
+  {
+    "case": "mamba2-2p7b-float16",
+    "seed": 3478748277,
+    "params": {
+      "dt": [
+        [
+          2,
+          32768,
+          80
+        ],
+        "float32"
+      ],
+      "A": [
+        [
+          80
+        ],
+        "float32"
+      ],
+      "dt_bias": [
+        [
+          80
+        ],
+        "float32"
+      ],
+      "dt_out": [
+        [
+          2,
+          80,
+          128,
+          256
+        ],
+        "float16"
+      ],
+      "dA_cumsum": [
+        [
+          2,
+          80,
+          128,
+          256
+        ],
+        "float32"
+      ],
+      "chunk_len": 256,
+      "out_dtype": "float16",
+      "dt_softplus": true,
+      "dt_min": 0.0,
+      "dt_max": Infinity
+    },
+    "flops": 41943040,
+    "bytes": 52429440,
+    "compute_peak_flops": 23000000000000.0,
+    "bandwidth_reference_bytes_s": 1600000000000.0,
+    "implementations": {
+      "baseline": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 6.103515625e-05,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.2719149887561798,
+            0.30013999342918396,
+            0.29726800322532654,
+            0.3150539994239807,
+            0.3236069977283478,
+            0.30265000462532043,
+            0.2934739887714386,
+            0.293487012386322,
+            0.29267600178718567,
+            0.28147000074386597,
+            0.32034000754356384,
+            0.3008889853954315,
+            0.30983200669288635,
+            0.3197619915008545,
+            0.3038780093193054
+          ],
+          "median_ms": 0.3008889853954315,
+          "latency_ms": 0.3017627994219462,
+          "min_ms": 0.2719149887561798,
+          "max_ms": 0.3236069977283478,
+          "stdev_ms": 0.014489736696143157,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.006060741746282272,
+        "mbu": 0.1089052826474702,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      },
+      "optimized": {
+        "correctness": {
+          "checked_outputs": 2,
+          "total_outputs": 2,
+          "max_abs_err": 0.00030517578125,
+          "unchecked_reason": null
+        },
+        "measurement": {
+          "protocol": "cumsum-npu-event-platform-clock-v1",
+          "timer": "torch.npu.Event",
+          "metric": "median_device_elapsed_ms",
+          "clock_policy": "platform-default",
+          "formal_locked_protocol": false,
+          "warmup": 3,
+          "repeats": 15,
+          "flush_bytes": 1073741824,
+          "samples_ms": [
+            0.11994300037622452,
+            0.11296000331640244,
+            0.10480699688196182,
+            0.10519599914550781,
+            0.10271800309419632,
+            0.10471700131893158,
+            0.12027899920940399,
+            0.099371999502182,
+            0.1010650023818016,
+            0.09852900356054306,
+            0.09951599687337875,
+            0.1082720011472702,
+            0.09599799662828445,
+            0.09697200357913971,
+            0.09697400033473969
+          ],
+          "median_ms": 0.10271800309419632,
+          "latency_ms": 0.10448786715666453,
+          "min_ms": 0.09599799662828445,
+          "max_ms": 0.12027899920940399,
+          "stdev_ms": 0.007843313474304755,
+          "clock_readbacks": [
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ],
+            [
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              },
+              {
+                "rated_mhz": 1650,
+                "current_mhz": 1650
+              }
+            ]
+          ],
+          "scope": "full public Op between NPU Events, including launch gaps and device ramp-up"
+        },
+        "mfu": 0.01775356198377697,
+        "mbu": 0.3190132110526928,
+        "mbu_basis": "semantic input/output bytes, not measured physical memory traffic"
+      }
+    }
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "status": "not_run_by_request",
+  "pass": false,
+  "gpu_npu_same_input_comparison": false,
+  "reason": "本次交付使用官方 H200 已发布性能数据，不开展 GPU–NPU 精度复测。",
+  "npu_reference_checks": "See perf/raw_samples.json: benchmark built-in output verification."
+}

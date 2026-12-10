@@ -1,0 +1,17 @@
+{
+  "attempts": [
+    {
+      "run": "/home/db/cumsum-newrepo-20261210/run-01",
+      "status": "failed_before_operator_measurement",
+      "error": "CANN profiling HDC channel connection ret=35; no FFTS records"
+    },
+    {
+      "run": "/home/db/cumsum-newrepo-20261210/run-02",
+      "status": "failed_before_operator_measurement",
+      "error": "CANN profiling HDC channel connection ret=35; no FFTS records"
+    }
+  ],
+  "decision": "Use explicitly labeled NPU Event elapsed-time measurements; retain profiler mode for a working profiling service.",
+  "driver_error_excerpt": "Failed to connect the prof session. (ret=35, dev_id=0, chan_id=0)",
+  "event_vs_h200": "NPU Event elapsed time and H200 CUPTI kernel busy time have different scopes; comparison is indicative."
+}

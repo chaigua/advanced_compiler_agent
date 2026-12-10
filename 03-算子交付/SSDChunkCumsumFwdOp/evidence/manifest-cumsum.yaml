@@ -1,0 +1,36 @@
+SSDChunkCumsumFwdOp:
+  # dt preprocessing (optional per-head bias, optional softplus, clamp) and the
+  # chunk-local inclusive prefix sum of dA = dt * A. dA_cumsum is computed from
+  # the float32 dt before dt_out is cast to out_dtype.
+  family: mamba
+  status: implemented
+  ref_api: workloads.mamba.ssd_chunk_cumsum_fwd_ref
+  signature:
+    forall: {B: Dim, S: Dim, H: Dim}
+    params:
+      chunk_size: {type: int}
+      out_dtype: {type: "float16 | bfloat16 | float32", default: float32}
+      dt_softplus: {type: bool, default: false}
+      dt_min: {type: float, default: 0.0}
+      dt_max: {type: float, default: .inf}
+    inputs:
+      dt: {dtype: float32, shape: "[B, S, H]"}
+      A: {dtype: float32, shape: "[H]"}
+      dt_bias: {dtype: float32, shape: "[H]", type: "Tensor | None", default: null}
+    outputs:
+      dt_out: {dtype: out_dtype, shape: "[B, H, NC, chunk_size]"}
+      dA_cumsum: {dtype: float32, shape: "[B, H, NC, chunk_size]"}
+    let: {NC: "S // chunk_size"}
+    shape_rules:
+    - "B > 0 and S > 0 and H > 0"
+    - "chunk_size > 0 and S % chunk_size == 0"
+  workloads:
+  - {B: 1, S: 4096, H: 48, chunk_size: 256, out_dtype: float16, dt_softplus: true, label: mamba2-780m}
+  - {B: 8, S: 2048, H: 64, chunk_size: 256, out_dtype: bfloat16, dt_softplus: true, label: mamba2-1p3b}
+  - {B: 1, S: 4096, H: 48, chunk_size: 256, out_dtype: float16, dt_softplus: true, some: [dt_bias], label: mamba2-780m-dt-bias}
+  - {B: 8, S: 2048, H: 64, chunk_size: 256, out_dtype: bfloat16, dt_softplus: true, some: [dt_bias], label: mamba2-1p3b-dt-bias}
+  - {B: 2, S: 32768, H: 80, chunk_size: 256, out_dtype: float16, dt_softplus: true, some: [dt_bias], label: mamba2-2p7b}
+  roofline:
+    # clamp, dt * A and the cumsum add per token; the bias add and softplus
+    # (4 flops) when present.
+    flops: "(3 + (1 if present(dt_bias) else 0) + (4 if dt_softplus else 0)) * B * S * H"
