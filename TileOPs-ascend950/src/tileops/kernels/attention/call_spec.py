@@ -20,6 +20,7 @@ __all__ = [
     "DSAPagedCall",
     "DSAPagedFwdInterface",
     "GQABwdInterface",
+    "GQADenseBwdInterface",
     "GQADenseFwdInterface",
     "GQADenseWithLSEFwdInterface",
     "GQAPagedFwdInterface",
@@ -1002,3 +1003,25 @@ class MLAKVCacheWriteFwdInterface(KernelInterface):
         Returns:
             ``None``; the cache is mutated and no other tensor is touched.
         """
+
+
+class GQADenseBwdInterface(KernelInterface):
+    """Square dense attention backward, including row statistics and gradient initialization.
+
+    Inputs use BSHD layout except natural-log float32 LSE, which uses BHS.
+    A row whose LSE is negative infinity contributes zero gradients.
+    """
+
+    request = AttentionCall
+
+    @abstractmethod
+    def forward(
+        self,
+        do: torch.Tensor,
+        q: torch.Tensor,
+        k: torch.Tensor,
+        v: torch.Tensor,
+        o: torch.Tensor,
+        lse: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Return dQ, dK and dV in the shapes and dtypes of Q, K and V."""

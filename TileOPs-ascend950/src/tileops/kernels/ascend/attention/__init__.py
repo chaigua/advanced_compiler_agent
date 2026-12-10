@@ -5,6 +5,7 @@ from tileops.kernels.ascend.attention.gqa_bwd import (
     AscendGQABwdKernel,
     AscendGQAPreprocessKernel,
 )
+from tileops.kernels.ascend.attention.gqa_dense_bwd import AscendGQADenseBwdKernel
 from tileops.kernels.ascend.attention.gqa_lse import AscendGQADenseWithLSEKernel
 from tileops.kernels.ascend.attention.nsa_compressed_varlen import (
     AscendNSACompressedFwdVarlenKernel,
@@ -16,6 +17,7 @@ from tileops.kernels.ascend.attention.paged_cache_write import AscendPagedKVCach
 __all__ = [
     "AscendDSADecodeKernel",
     "AscendGQABwdKernel",
+    "AscendGQADenseBwdKernel",
     "AscendGQADenseWithLSEKernel",
     "AscendGQAPreprocessKernel",
     "AscendNSACompressedFwdVarlenKernel",
