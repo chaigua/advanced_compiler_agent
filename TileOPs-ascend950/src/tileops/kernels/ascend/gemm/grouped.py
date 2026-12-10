@@ -60,6 +60,7 @@ def _m_grouped_program(
     tile_k: int,
     stages: int,
     blocks: int,
+    cd_dtype: Optional[str] = None,
 ):
     """Build the m-grouped walk: groups split the rows of ``a`` and ``d``.
 
@@ -85,7 +86,11 @@ def _m_grouped_program(
         B: T.Tensor(b_shape, dtype),
         Sizes: T.Tensor((experts,), "int32"),
         Offsets: T.Tensor((experts,), "int32"),
-        D: T.Tensor((numel, n), dtype),
+        # ``cd_dtype`` keeps the fp32 accumulator in fp32 when the caller applies a
+        # fused activation (or asks for an fp32 result) after the GEMM: rounding to
+        # the operand dtype first loses mantissa bits at the activation's
+        # cancellation points (found on swigluoai, 2026-11-20).
+        D: T.Tensor((numel, n), cd_dtype or dtype),
     ):
         T.func_attr({"tilelang_callee_allocated_outputs": 0})
         with T.Kernel(blocks) as bx:
@@ -156,6 +161,120 @@ def _m_grouped_program(
                             clear_accum=ki == 0 and m_slice == 0,
                         )
                 T.copy(acc[0:rows, 0:cols], D[row : row + rows, n_start : n_start + cols])
+                tile = tile + blocks
+
+    return main
+
+
+def _m_grouped_program_bias_full(
+    numel: int,
+    experts: int,
+    n: int,
+    k: int,
+    trans_b: bool,
+    dtype: str,
+    tile_m: int,
+    tile_n: int,
+    tile_k: int,
+    stages: int,
+    blocks: int,
+    cd_dtype: Optional[str] = None,
+):
+    """M-grouped walk with the expert bias added before the output store.
+
+    This variant is selected only when every group holds exactly ``tile_m`` rows,
+    so the M-split dual copy can move a whole tile and no row tail is possible.
+    The FP32 accumulator is copied to UB, bias is added in FP32, and the result
+    is cast and stored by the same kernel.
+    """
+    mad_k = 64
+    n_tiles = -(-n // tile_n)
+    k_tiles = -(-k // tile_k)
+    b_shape = (experts, n, k) if trans_b else (experts, k, n)
+    out_dtype = cd_dtype or dtype
+    if k % tile_k or tile_k % mad_k:
+        raise ValueError(f"this schedule requires whole K tiles and MAD slices, got k={k}")
+    if 2 * (tile_m + tile_n) * tile_k * stages > 512 * 1024:
+        raise ValueError("L1 operand versions exceed the 512 KiB capacity")
+    if 4 * tile_m * tile_n > 256 * 1024:
+        raise ValueError("FP32 accumulator exceeds the 256 KiB L0C capacity")
+
+    @T.prim_func
+    def main(
+        A: T.Tensor((numel, k), dtype),
+        B: T.Tensor(b_shape, dtype),
+        Sizes: T.Tensor((experts,), "int32"),
+        Offsets: T.Tensor((experts,), "int32"),
+        Bias: T.Tensor((experts, n), dtype),
+        D: T.Tensor((numel, n), out_dtype),
+    ):
+        T.func_attr({"tilelang_callee_allocated_outputs": 0})
+        with T.Kernel(blocks) as bx:
+            a_l1 = T.alloc_l1((tile_m, tile_k), dtype)
+            b_l1 = T.alloc_l1((tile_n, tile_k), dtype)
+            a_l0 = T.alloc_l0a((tile_m, mad_k), dtype)
+            b_l0 = T.alloc_l0b((tile_n, mad_k), dtype)
+            acc = T.alloc_l0c((tile_m, tile_n), "float32")
+            c_ub = T.alloc_shared((tile_m // 2, tile_n), "float32")
+            d_ub = T.alloc_shared((tile_m // 2, tile_n), out_dtype)
+            bias_ub = T.alloc_shared((tile_n,), dtype)
+            T.annotate_buffer_versions({a_l1: stages, b_l1: stages, a_l0: 2, b_l0: 2})
+            total = T.alloc_var("int32", init=0)
+            tile = T.alloc_var("int32", init=bx)
+            group = T.alloc_var("int32")
+            rem = T.alloc_var("int32")
+            found = T.alloc_var("int32")
+            for g in range(experts):
+                total = total + T.ceildiv(Sizes[g], tile_m)
+            total = total * n_tiles
+            while tile < total:
+                group = 0
+                rem = tile
+                found = 0
+                for g in range(experts):
+                    if found == 0:
+                        if rem >= T.ceildiv(Sizes[g], tile_m) * n_tiles:
+                            rem = rem - T.ceildiv(Sizes[g], tile_m) * n_tiles
+                            group = group + 1
+                        else:
+                            found = 1
+                m_tile = rem // n_tiles
+                n_tile = rem % n_tiles
+                row = Offsets[group] + m_tile * tile_m
+                n_start = n_tile * tile_n
+                T.assume(group >= 0 and group < experts)
+                T.assume(row >= 0 and row + tile_m <= numel)
+                T.assume(n_start >= 0 and n_start + tile_n <= n)
+                for ki in T.Pipelined(k_tiles, num_stages=stages):
+                    start = ki * tile_k
+                    T.copy(A[row : row + tile_m, start : start + tile_k], a_l1)
+                    if trans_b:
+                        T.copy(B[group, n_start : n_start + tile_n, start : start + tile_k], b_l1)
+                    else:
+                        T.copy(
+                            B[group, start : start + tile_k, n_start : n_start + tile_n],
+                            b_l1,
+                            transpose=True,
+                        )
+                    for m_slice in range(tile_k // mad_k):
+                        k_slice = m_slice * mad_k
+                        T.copy(a_l1[0:tile_m, k_slice : k_slice + mad_k], a_l0)
+                        T.copy(b_l1[0:tile_n, k_slice : k_slice + mad_k], b_l0)
+                        T.gemm(
+                            a_l0,
+                            b_l0,
+                            acc,
+                            transpose_B=True,
+                            clear_accum=ki == 0 and m_slice == 0,
+                        )
+                T.dual_copy(acc, c_ub)
+                T.copy(Bias[group, n_start : n_start + tile_n], bias_ub)
+                with T.SimtVF(threads=128):
+                    for i, j in T.Parallel(tile_m // 2, tile_n):
+                        d_ub[i, j] = T.cast(
+                            c_ub[i, j] + T.cast(bias_ub[j], "float32"), out_dtype
+                        )
+                T.dual_copy(d_ub, D[row : row + tile_m, n_start : n_start + tile_n])
                 tile = tile + blocks
 
     return main

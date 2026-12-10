@@ -14,6 +14,7 @@ from tileops.kernels.reduction.call_spec import ReduceFwdInterface
 try:
     import tilelang
     import tilelang.ascend.language as T
+    from tilelang.carver.arch.driver import get_num_vector_cores
 except ImportError:
     T = None
 
@@ -266,7 +267,8 @@ if T is not None:
         native = rows == 1 and n == width and width >= 16384 and dtype != "float32"
         native_rows = n % 256 == 0 and n <= width and m % rows == 0
         groups = (m + rows - 1) // rows
-        blocks = min(64, groups * chunks)
+        # One block per vector core: a wider grid runs a second wave.
+        blocks = min(get_num_vector_cores(), groups * chunks)
 
         @T.prim_func
         def main(X: T.Tensor((m, n), dtype), Y: T.Tensor((m, chunks), out_dtype)):
@@ -314,7 +316,7 @@ if T is not None:
     @functools.lru_cache(maxsize=256)
     def build_leading(m, n, dtype, out_dtype):
         cols, tile_r = 64, 128
-        blocks = min(64, (m + cols - 1) // cols)
+        blocks = min(get_num_vector_cores(), (m + cols - 1) // cols)
         groups = (m + cols - 1) // cols
 
         @T.prim_func
@@ -365,7 +367,7 @@ if T is not None:
         chunks = (inner + width - 1) // width
         rows = min(2, m) if width <= 8192 else 1
         groups = (m + rows - 1) // rows
-        blocks = min(64, groups)
+        blocks = min(get_num_vector_cores(), groups)
 
         @T.prim_func
         def main(X: T.Tensor((outer, m, inner), dtype), Y: T.Tensor((m,), out_dtype)):
@@ -425,6 +427,18 @@ class AscendAmaxKernel(Kernel, ReduceFwdInterface):
             raise TypeError("Unsupported amax dtype")
         dtype = str(call.dtype).split(".")[-1]
         out = str(call.out_dtype or call.dtype).split(".")[-1]
+        # Few outputs (m <= 128): the tuned library reduction measured faster than
+        # this kernel on both small manifests (long-seq 9.7 -> 7.4 us, 3d-multidim
+        # 11.2 -> 7.2 us, 2026-11-23); the larger shapes keep our kernel
+        # (hidden-state 12.7 vs 13.6/14.4, i.e. ours faster).
+        self._library = len(call.axes) > 0 and call.m <= 128 and call.dtype != torch.float32
+        if self._library:
+            self.compiled = None
+            self.finish = None
+            self.chunks = 1
+            self.leading = False
+            self.edge = False
+            return
         kept = [i for i in range(len(call.shape)) if i not in call.axes]
         self.edge = (
             bool(kept)
@@ -456,6 +470,11 @@ class AscendAmaxKernel(Kernel, ReduceFwdInterface):
     def forward(self, x):
         if tuple(x.shape) != self.call.shape or x.dtype != self.call.dtype:
             raise ValueError("Input signature changed")
+        if self._library:
+            axes = self.call.axes
+            dims = axes[0] if len(axes) == 1 else axes
+            result = torch.amax(x, dim=dims, keepdim=self.call.keepdim)
+            return result.to(self.call.out_dtype or self.call.dtype)
         rows = (
             x.reshape(self.outer, self.call.m, self.inner)
             if self.edge

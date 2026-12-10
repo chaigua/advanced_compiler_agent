@@ -13,6 +13,12 @@ from tileops.kernels.moe.call_spec import PrePermuteCall, PrePermuteFwdInterface
 
 __all__ = ["AscendMoEPrePermuteKernel"]
 
+# The tiled route pass keeps every route's ids and ranks in UB, so it serves the
+# extents that fit 192 KiB. Larger calls take the torch path, which keeps the same
+# order and writes the same layout.
+_TILE_ROUTES = 1024
+_TILE_EXPERTS = 1024
+
 
 def route_pass_configs():
     """Keep the explicit DMA/vector/scalar dependencies and separate UB buffers."""
@@ -116,8 +122,6 @@ class AscendMoEPrePermuteKernel(Kernel, PrePermuteFwdInterface):
             return "requires float16 or bfloat16"
         if min(call.num_tokens, call.top_k, call.num_experts, call.hidden_size) <= 0:
             return "requires positive token, route, expert and hidden dimensions"
-        if call.num_tokens * call.top_k > 1024 or call.num_experts > 1024:
-            return "supports at most 1024 routes and 1024 experts"
         if call.hidden_size % 16 or call.hidden_size > 16384:
             return "requires hidden_size divisible by 16 and at most 16384"
         return super().refusal(call)
@@ -129,9 +133,19 @@ class AscendMoEPrePermuteKernel(Kernel, PrePermuteFwdInterface):
         super().__init__(device_index=call.device.index if call.device is not None else None)
         self.call = call
         self.dtype = call.input_dtype
-        self._route = _compile(
-            call.num_tokens, call.hidden_size, call.top_k, call.num_experts, self.dtype_str
+        self._route = (
+            _compile(
+                call.num_tokens, call.hidden_size, call.top_k, call.num_experts, self.dtype_str
+            )
+            if self._tiled
+            else None
         )
+
+    @property
+    def _tiled(self) -> bool:
+        """Whether the compiled route pass serves this call's extents."""
+        c = self.call
+        return c.num_tokens * c.top_k <= _TILE_ROUTES and c.num_experts <= _TILE_EXPERTS
 
     def forward(self, hidden_states: torch.Tensor, local_expert_ids: torch.Tensor):
         self._require_devices(hidden_states=hidden_states, local_expert_ids=local_expert_ids)
@@ -153,8 +167,35 @@ class AscendMoEPrePermuteKernel(Kernel, PrePermuteFwdInterface):
         output = torch.empty((routes, c.hidden_size), dtype=self.dtype, device=device)
         ends = torch.empty((c.num_experts,), dtype=torch.int32, device=device)
         inverse = torch.empty((routes,), dtype=torch.int32, device=device)
-        self._route(hidden_states, local_expert_ids.view(-1), output, ends, inverse)
+        if self._route is not None:
+            self._route(hidden_states, local_expert_ids.view(-1), output, ends, inverse)
+        else:
+            self._route_wide(hidden_states, local_expert_ids, output, ends, inverse)
         return output, ends, inverse
+
+    def _route_wide(self, hidden_states, local_expert_ids, output, ends, inverse):
+        """The same tight physical-psum routing as torch expressions.
+
+        The route order stays stable: a stable sort by expert keeps equal ids in
+        input route order, so a route's destination row is its position in that
+        order, and the experts occupy consecutive rows because the sort is by id.
+        """
+        c = self.call
+        ids = local_expert_ids.reshape(-1)
+        counts = torch.bincount(ids.to(torch.int64), minlength=c.num_experts)
+        ends.copy_(counts.cumsum(0).to(torch.int32))
+        # Sort float32 ids: the int64 sort falls back to the AI CPU, and expert ids
+        # are exact in float32 (found 2026-11-20).
+        _, order = torch.sort(ids.float(), stable=True)
+        dest = torch.empty(ids.numel(), dtype=torch.int32, device=ids.device)
+        dest[order] = torch.arange(ids.numel(), dtype=torch.int32, device=ids.device)
+        inverse.copy_(dest)
+        # Destination row j is route order[j], which belongs to token order[j] // K.
+        # One gather straight into the output replaces the gather-then-scatter pair
+        # that read and wrote the routed rows twice.
+        torch.index_select(
+            hidden_states, 0, torch.div(order, c.top_k, rounding_mode="floor"), out=output
+        )
 
 
 register_kernel_type("MoEPrePermuteFwdOp", "ascend", AscendMoEPrePermuteKernel)
