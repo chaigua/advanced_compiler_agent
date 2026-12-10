@@ -1,67 +1,109 @@
-# TileOPs × Ascend 950PR 算子迁移 · 验收仓库
+# advanced_compiler_agent — 950PR 算子迁移团队协作仓
 
-本仓库一仓两用：**验收方**用编号 `01`–`06` 的验收区；**团队成员**继续使用开发区
-（框架、上游库、环境脚本，全部保留）。
+把 TileOPs 的 LLM 算子从 GPU 迁移到华为昇腾 **Ascend 950PR**，并在 950PR 上做正确性验证与性能优化。
+
+**本仓是团队内部协作仓**：各算子负责人在这里迁移、调优自己负责的算子；验收区（01-06 编号目录）暂缓启用。
+
+- 硬件：Ascend950PR（`npu-smi` 报 `NPU Name: 9579`，28 cube / 56 vector）
+- 软件：CANN 9.2.x / python 3.12 / torch 2.13.0+cpu / torch-npu 2.13.0rc1 / tilelang 0.1.15
+- 环境指纹：`env/versions.txt`、`env/env-manifest.json`、`env/requirements-freeze.txt`
 
 ---
 
-## 你是验收方？（3 步走完）
+## 你是团队成员？（照这里干活）
 
-1. **看结论** → [01-验收总览/验收总表.md](01-验收总览/验收总表.md)
-   全部算子 × 正确性/精度/性能(MFU) × 判定结论 × 不达标原因，一张表。
-2. **复现**（有 950PR 卡时）→
-   ```bash
-   bash 04-一键验收/check_env.sh      # 环境自检
-   bash 04-一键验收/run_all.sh        # 一键跑正确性/精度/性能并生成报告
-   ```
-3. **查标准与原因** → [02-验收口径](02-验收口径)（判定口径）、
-   [01-验收总览/不达标汇总.md](01-验收总览/不达标汇总.md)（未过线项原因）。
+### 1. 新机器就位（clone 后跑一条命令）
 
-> 没有 NPU 卡也没关系：`05-结果留痕/` 里有历次冻结结果，结论同样可查。
-> 不想用 git？GitHub 页面点 **Code → Download ZIP** 解压即可，效果一样。
+```bash
+git clone git@github.com:xiaolv-667/advanced_compiler_agent.git
+cd advanced_compiler_agent
+bash restore.sh            # 装依赖 + 生成本机工具链锁 + 无卡编译冒烟
+```
 
-## 验收判定速览
+### 2. 启动迁移框架（Agent 流水线）
 
-| 维度 | 判定 |
+```bash
+cd tilelang-mlir-ascend-950
+source .agents/platforms/toolchains/ascend/env-950pr.sh
+check_950pr                 # 四项自检
+opencode                    # 选 tilelang-op-conductor
+```
+
+### 3. 提交算子（一人一目录，5 步）
+
+```bash
+git checkout -b feat/op-<算子名>                 # 1. 开分支
+# 2. 拷贝 03-算子交付/_TEMPLATE → 03-算子交付/<算子名>/，填 MANIFEST.yaml 与验收报告
+python 04-一键验收/check_manifest.py <算子名>    # 3. 本地校验
+python 04-一键验收/generate_report.py            # 4. 重建总表（确认自己的行进去了）
+git push && 提 PR                                # 5. 提交，维护者合并
+```
+
+详细规范见 [06-交付说明/团队提交规范.md](06-交付说明/团队提交规范.md)。
+
+## 协作规则（必读）
+
+| 规则 | 内容 |
 |---|---|
-| 正确性 | pytest 全用例通过 + 与 GPU 参考逐 case 对比通过（不豁免） |
-| 精度 | 与 GPU 参考误差 ≤ 阈值（不豁免） |
-| 性能 | **MFU**：稀疏 CV >50% ｜ CV >80% ｜ 其余 >90%；未过线走豁免路径：评估分析报告 + 与库上调优算子持平 |
+| 一人一目录 | 只动 `03-算子交付/<自己的算子>/`，不碰别人的目录 |
+| 分支 + PR | 每人开 `feat/op-*` 分支，提 PR；**main 由维护者（吕盼豪）统一合并** |
+| 总表不手改 | `01-验收总览/` 下的表由 `generate_report.py` 生成，防多人冲突 |
+| 结果留痕隔离 | 结果写 `05-结果留痕/<日期>/<自己的算子>/` |
+| 卡位 | 用卡前先 `npu-smi info` 确认空卡；同一时间只允许一人跑 benchmark |
 
-MBU 与所有判定的定义、公式、站点口径见 [02-验收口径](02-验收口径)。
+## 目录速览（团队视角）
 
----
+| 路径 | 作用 |
+|---|---|
+| `tilelang-mlir-ascend-950/` | 框架执行环境（conductor + 子代理 + 知识库 + 算子实验） |
+| `TileOPs-ascend950/` | 交付目标仓（kernel 落点 + tests + benchmarks） |
+| `TileOPs/` | GPU 上游算子库，迁移源（`$GPU_REPO`，只读） |
+| `03-算子交付/` | 每算子一个目录：MANIFEST + kernel + tests + precision + perf |
+| `04-一键验收/` | 自测脚本：环境自检 / 一键跑 / 报告生成 |
+| `01-验收总览/`、`02-验收口径/`、`05-结果留痕/`、`06-交付说明/` | 验收相关（**暂缓启用**，2/11 验收前启用） |
+| `gpu_mirror_950pr/` | 950PR 镜像/工作负载对照 |
+| `ascend950-eval/` | 可行性/迁移流程文档 |
+| `env/` | 环境指纹、依赖锁、版本记录 |
+| `团队算子优化经验-总汇.md` | 团队踩坑与优化经验（持续积累） |
+| `wheels/` | torch-npu 等 PyPI 拿不到时的本地 wheel |
 
-## 你是团队成员？
+## 哪些东西不在仓库里
 
-1. **提交算子** → 照 [03-算子交付/_TEMPLATE](03-算子交付/_TEMPLATE) 复制填写，
-   提交前跑 `python 04-一键验收/check_manifest.py <算子名>`；
-   流程细节见 [06-交付说明/团队提交规范.md](06-交付说明/团队提交规范.md)。
-2. **跑框架** →
-   ```bash
-   cd tilelang-mlir-ascend-950
-   source .agents/platforms/toolchains/ascend/env-950pr.sh
-   check_950pr
-   opencode            # 选 tilelang-op-conductor
-   ```
-3. **换新机器** → `bash restore.sh`（环境一键恢复，见 `SETUP-ON-NEW-MACHINE.md`）。
+仓库刻意**不存**大件，按需重建或单独同步：
 
----
-
-## 目录速览
-
-| 路径 | 给谁 | 作用 |
+| 内容 | 体积 | 处理方式 |
 |---|---|---|
-| `01-验收总览/` | 验收方 | 验收总表、不达标汇总（**脚本生成，勿手改**） |
-| `02-验收口径/` | 验收方 | MFU/MBU、正确性、精度、性能判定标准 |
-| `03-算子交付/` | 团队 | 每算子一个目录：MANIFEST + kernel + tests + precision + perf + 验收报告 |
-| `04-一键验收/` | 验收方/团队 | 环境自检、一键运行、报告生成、MANIFEST 校验 |
-| `05-结果留痕/` | 验收方 | 历次冻结结果（无卡也能看结论） |
-| `06-交付说明/` | 团队/验收方 | 与开发仓关系、环境要求、团队提交规范 |
-| `tilelang-mlir-ascend-950/` | 团队 | 框架执行环境（conductor + 子代理 + 知识库） |
-| `TileOPs/` | 团队 | GPU 上游库（迁移源，只读参考） |
-| `TileOPs-ascend950/` | 团队 | 交付目标仓（kernel 落点 + 验收原料抽取处） |
-| `gpu_mirror_950pr/` | 团队 | 950PR 镜像/工作负载对照 |
-| `ascend950-eval/`、`env/`、`*.sh` | 团队 | 批计划、可行性文档、环境工程化资产 |
+| `venv-ascend950/` | 1.4G | 不入库，`restore.sh` / `setup.sh` 现场创建 |
+| `/usr/local/Ascend`（CANN） | 13G | 随驱动盘安装，不入库 |
+| `shared_assets/`（模型 + 数据集） | ~6.3T | 不入库，见 [ASSETS.md](ASSETS.md) |
+| `**/reports/`、msprof 产物、`kernel_meta/` | 数百 MB | 不入库（生成物，跑一次就有） |
+| `.deepseek.key` / `.env` | 几十字节 | 不入库（密钥）；本机自行放置 |
 
-**改造方案全文**：见 `验收仓库改造方案.md`（吕盼豪，2026-12-07）。
+## 真的要用卡
+
+```bash
+export ASCEND_RT_VISIBLE_DEVICES=0          # 先 npu-smi info 选一张空卡
+export PYTHONPATH=$PWD/tilelang-mlir-ascend-950/examples/TileOPs:$PYTHONPATH
+python -m pytest tilelang-mlir-ascend-950/examples/TileOPs/tests/ops/<你的算子测试> -q
+```
+
+编译和设计阶段不占卡（`ASCEND_RT_VISIBLE_DEVICES=` 置空即可），只有精度与调优阶段需要独占卡。
+
+## 常见问题
+
+| 现象 | 处理 |
+|---|---|
+| `fingerprint differs from ...` | 锁不是本机生成的，重跑 `bash setup-framework.sh` |
+| `torch-npu` 装不上 | 确认 `wheels/` 下有 cp312 的 wheel，且用 `--no-index --find-links wheels` |
+| `unrecognized device model` | `npu-smi info -t board -i 0` 看 `NPU Name` 是否为 9579 |
+| `aclrtGetSocName` 失败 | 该驱动特性，型号统一用 `npu-smi info -t board` 取 |
+| `Agent not found: "tilelang-op-conductor"` | 必须在 `tilelang-mlir-ascend-950/` 内启动 opencode，中途别换目录 |
+| `CXX: None` 告警 | 编译走 `bishengir`，不经宿主编译器；涉及 host 编译时再设 `CXX` |
+
+## 验收区说明（暂缓）
+
+01-06 编号区为 **2/11 一阶段验收** 准备，目前不启用；启用步骤见
+[验收仓库改造方案.md](验收仓库改造方案.md)（P2 样板：把各算子产物按模板填入并跑
+`generate_report.py` 生成总表）。
+
+改造全貌与两仓关系见 [06-交付说明/与开发仓关系.md](06-交付说明/与开发仓关系.md)。
