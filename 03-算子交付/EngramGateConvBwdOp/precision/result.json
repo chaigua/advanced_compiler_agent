@@ -1,0 +1,240 @@
+{
+  "metric": "rel_err",
+  "threshold": 0.05,
+  "worst": 0.0106,
+  "pass": true,
+  "source_report": "20261203_101746_464199_EngramGateConvBwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_engram_gate_conv_fwd[1-32-256-dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "1.83e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_fwd[1-32-256-dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "1.90e-03"
+    },
+    {
+      "name": "test_engram_gate_conv_fwd[2-64-512-dtype2]",
+      "outcome": "passed",
+      "max_abs_err": "2.44e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_fwd[2-16-256-dtype3]",
+      "outcome": "passed",
+      "max_abs_err": "1.90e-03"
+    },
+    {
+      "name": "test_engram_gate_conv_fwd[1-128-256-dtype4]",
+      "outcome": "passed",
+      "max_abs_err": "1.95e-03"
+    },
+    {
+      "name": "test_engram_gate_conv_fwd[3-96-768-dtype5]",
+      "outcome": "passed",
+      "max_abs_err": "9.77e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_fwd_outputs_are_fresh",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_fwd_matches_each_output",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_fwd_noncontiguous",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_fwd_rejects_unsupported_dtype",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_fwd_rejects_wide_d",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_fwd_roofline[dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "1.83e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_fwd_roofline[dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "1.90e-03"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[1-32-256-dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "4.39e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[1-32-256-dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "1.95e-03"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[2-64-512-dtype2]",
+      "outcome": "passed",
+      "max_abs_err": "8.95e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[2-16-256-dtype3]",
+      "outcome": "passed",
+      "max_abs_err": "1.95e-03"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[2-512-256-dtype4]",
+      "outcome": "passed",
+      "max_abs_err": "1.79e-03"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[3-401-256-dtype5]",
+      "outcome": "passed",
+      "max_abs_err": "1.06e-02"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[1-8-256-dtype6]",
+      "outcome": "passed",
+      "max_abs_err": "3.16e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd[2-1-256-dtype7]",
+      "outcome": "passed",
+      "max_abs_err": "1.22e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_dconv_w_keeps_nonfinite_like_torch[inf]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_dconv_w_keeps_nonfinite_like_torch[-inf]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_matches_each_output",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_weight_grads_are_fp32",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_noncontiguous",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_rejects_unsupported_dtype",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_rejects_non_fp32_saved_scalars",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_roofline[dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "4.39e-04"
+    },
+    {
+      "name": "test_engram_gate_conv_bwd_roofline[dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "1.95e-03"
+    },
+    {
+      "name": "test_engram_decode[1-512-256-12-4-3-dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_engram_decode[1-512-256-12-4-3-dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_engram_decode[17-519-256-12-4-3-dtype2]",
+      "outcome": "passed",
+      "max_abs_err": "1.22e-04"
+    },
+    {
+      "name": "test_engram_decode[1-512-256-1-1-1-dtype3]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_engram_decode[4-1024-512-20-4-5-dtype4]",
+      "outcome": "passed",
+      "max_abs_err": "1.22e-04"
+    },
+    {
+      "name": "test_engram_decode[8-512-256-18-4-3-dtype5]",
+      "outcome": "passed",
+      "max_abs_err": "6.10e-05"
+    },
+    {
+      "name": "test_engram_decode_matches_each_output",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_new_conv_state_history",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_partial_cache",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_multi_step",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_noncontiguous",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_rejects_unsupported_dtype",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_rejects_too_small_cache",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_rejects_overlong_conv_state",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_engram_decode_roofline[dtype0]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_engram_decode_roofline[dtype1]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    }
+  ]
+}

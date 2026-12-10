@@ -1,0 +1,60 @@
+{
+  "metric": "rel_err",
+  "threshold": 0.05,
+  "worst": 0.0312,
+  "pass": true,
+  "source_report": "20261201_035414_450141_MLADenseBwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_mla_dense_bwd_op[smoke-bwd-bf16]",
+      "outcome": "passed",
+      "max_abs_err": "3.12e-02"
+    },
+    {
+      "name": "test_mla_dense_bwd_op[smoke-bwd-fp16]",
+      "outcome": "passed",
+      "max_abs_err": "3.91e-03"
+    },
+    {
+      "name": "test_mla_dense_bwd_op[full-bwd-s200]",
+      "outcome": "passed",
+      "max_abs_err": "1.56e-02"
+    },
+    {
+      "name": "test_mla_dense_bwd_op[full-bwd-q128-kv320]",
+      "outcome": "passed",
+      "max_abs_err": "3.91e-03"
+    },
+    {
+      "name": "test_mla_dense_bwd_op[full-bwd-q320-kv128]",
+      "outcome": "passed",
+      "max_abs_err": "1.56e-02"
+    },
+    {
+      "name": "test_mla_dense_bwd_op[full-bwd-noncausal]",
+      "outcome": "passed",
+      "max_abs_err": "3.91e-03"
+    },
+    {
+      "name": "test_mla_dense_bwd_op[full-bwd-sm-scale]",
+      "outcome": "passed",
+      "max_abs_err": "1.56e-02"
+    },
+    {
+      "name": "test_mla_dense_bwd_general_kernel",
+      "outcome": "passed",
+      "max_abs_err": "1.56e-02"
+    },
+    {
+      "name": "test_mla_dense_bwd_rejects_a_token_major_lse",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_mla_dense_bwd_eval_roofline",
+      "outcome": "passed",
+      "max_abs_err": null
+    }
+  ]
+}

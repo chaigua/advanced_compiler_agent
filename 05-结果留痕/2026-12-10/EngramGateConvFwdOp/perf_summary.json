@@ -1,0 +1,11 @@
+{
+  "op": "EngramGateConvFwdOp",
+  "verdict": "exempt",
+  "mfu": 0.016841,
+  "mbu": 0.172286,
+  "target": 0.8,
+  "met": false,
+  "source_report": "20261203_101050_000063_EngramGateConvFwdOp",
+  "case_count": 10,
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。"
+}

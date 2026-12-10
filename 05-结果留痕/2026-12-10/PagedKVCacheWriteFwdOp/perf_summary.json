@@ -1,0 +1,11 @@
+{
+  "op": "PagedKVCacheWriteFwdOp",
+  "verdict": "exempt",
+  "mfu": 0.0,
+  "mbu": 1.299653,
+  "target": 0.9,
+  "met": false,
+  "source_report": "20261203_090318_473756_PagedKVCacheWriteFwdOp",
+  "case_count": 7,
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。"
+}

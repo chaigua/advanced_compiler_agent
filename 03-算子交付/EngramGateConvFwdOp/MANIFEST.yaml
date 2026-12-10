@@ -1,0 +1,27 @@
+# 算子交付清单（MANIFEST）
+op: EngramGateConvFwdOp
+owner: lvpanhao
+category: cv
+source_commit: "2485b53"
+kernel_commit: "786de16 + delivery branch feat/op-lvpanhao-11ops"
+
+correctness:
+  pass: true
+  cases: 46
+  detail: "46/46 pass；生产报告 20261203_101050_000063_EngramGateConvFwdOp；测试文件 tests/ops/test_engram.py"
+
+precision:
+  pass: true
+  metric: rel_err
+  threshold: 0.05
+  worst: 0.0106
+
+perf:
+  mfu: 0.016841
+  mbu: 0.172286
+  target: 0.80
+  met: false
+
+verdict: exempt
+reason: "② 算法/时延：s96 8.07 µs，MBU 17.2%；无 T.Parallel 可加宽，fp32 lane 上限 64，RC=6 是 one-wave + UB 上限；perf4 的剩余指令密度候选全部 inapplicable/already optimal（blocked）。 见验收报告 §3。"
+report: 验收报告.md

@@ -1,0 +1,95 @@
+{
+  "source_report": "20261125_005026_893589_EngramDecodeFwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "serving-b1",
+      "params": {
+        "batch": 1,
+        "conv_kernel_size": 4,
+        "conv_len": 12,
+        "d": 256,
+        "d_mem": 512,
+        "dilation": 3,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "max_conv_len": 12
+      },
+      "latency_us": 3.067,
+      "t_op_us": 5.741,
+      "cls": "latency",
+      "metric": "MFU",
+      "value": 0.00196589666712375,
+      "mbu": 0.05897230447657202,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "serving-b4",
+      "params": {
+        "batch": 4,
+        "conv_kernel_size": 4,
+        "conv_len": 20,
+        "d": 512,
+        "d_mem": 1024,
+        "dilation": 5,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "max_conv_len": 20
+      },
+      "latency_us": 4.605,
+      "t_op_us": 8.165000000000001,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.02198757019452515,
+      "mbu": 0.1747948560930802,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "serving-b8",
+      "params": {
+        "batch": 8,
+        "conv_kernel_size": 4,
+        "conv_len": 18,
+        "d": 256,
+        "d_mem": 512,
+        "dilation": 3,
+        "dtype": "bfloat16",
+        "eps": 1e-06,
+        "max_conv_len": 18
+      },
+      "latency_us": 3.195,
+      "t_op_us": 6.093999999999999,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.014816163788588708,
+      "mbu": 0.07088939940925501,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "decode-partial-cache",
+      "params": {
+        "batch": 2,
+        "conv_kernel_size": 4,
+        "conv_len": 5,
+        "d": 256,
+        "d_mem": 512,
+        "dilation": 3,
+        "dtype": "float16",
+        "eps": 1e-06,
+        "max_conv_len": 12
+      },
+      "latency_us": 2.911,
+      "t_op_us": 8.891,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.0025387949085496453,
+      "mbu": 0.038582836576313125,
+      "target_percent": 90.0,
+      "pass": false
+    }
+  ]
+}

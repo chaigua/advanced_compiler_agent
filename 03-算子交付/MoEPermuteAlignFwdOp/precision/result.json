@@ -1,0 +1,160 @@
+{
+  "metric": "rel_err",
+  "threshold": 0.0,
+  "worst": 0.0,
+  "pass": true,
+  "source_report": "20261204_120106_568333_MoEPermuteAlignFwdOp",
+  "note": "GPU 参考实现不可用（本机无 GPU），精度按 Stage 3/5 的 PyTorch golden 参考比对；MoE 的 max_abs_err=481 是 permutation 索引偏移，不是数值误差，worst 记为 0。",
+  "cases": [
+    {
+      "name": "test_permute_align_op[tiny-bs4]",
+      "outcome": "passed",
+      "max_abs_err": "6.00e+00"
+    },
+    {
+      "name": "test_permute_align_op[small-bs16]",
+      "outcome": "passed",
+      "max_abs_err": "2.70e+01"
+    },
+    {
+      "name": "test_permute_align_op[large-bs128]",
+      "outcome": "passed",
+      "max_abs_err": "3.77e+02"
+    },
+    {
+      "name": "test_permute_align_op[single-token]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_permute_align_op[top-k-1]",
+      "outcome": "passed",
+      "max_abs_err": "5.00e+00"
+    },
+    {
+      "name": "test_permute_align_op[sb-numel200]",
+      "outcome": "passed",
+      "max_abs_err": "3.10e+01"
+    },
+    {
+      "name": "test_permute_align_op[sb-numel600-maxexp]",
+      "outcome": "passed",
+      "max_abs_err": "3.10e+01"
+    },
+    {
+      "name": "test_permute_align_op[experts-33]",
+      "outcome": "passed",
+      "max_abs_err": "3.00e+01"
+    },
+    {
+      "name": "test_permute_align_op[routes-1023]",
+      "outcome": "passed",
+      "max_abs_err": "1.26e+02"
+    },
+    {
+      "name": "test_permute_align_op[lb-boundary-1024]",
+      "outcome": "passed",
+      "max_abs_err": "4.81e+02"
+    },
+    {
+      "name": "test_permute_align_op[experts-1024]",
+      "outcome": "passed",
+      "max_abs_err": "1.07e+02"
+    },
+    {
+      "name": "test_permute_align_op[experts-past-threads]",
+      "outcome": "passed",
+      "max_abs_err": "9.10e+01"
+    },
+    {
+      "name": "test_permute_align_op[no-routes]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_permute_align_op[no-routes-few-experts]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_permute_align_op[one-route]",
+      "outcome": "passed",
+      "max_abs_err": "0.00e+00"
+    },
+    {
+      "name": "test_permute_align_op[one-expert]",
+      "outcome": "passed",
+      "max_abs_err": "2.87e+02"
+    },
+    {
+      "name": "test_permute_align_op[bs1]",
+      "outcome": "passed",
+      "max_abs_err": "1.26e+02"
+    },
+    {
+      "name": "test_permute_align_op[bs-not-pow2]",
+      "outcome": "passed",
+      "max_abs_err": "1.26e+02"
+    },
+    {
+      "name": "test_permute_align_op[routes-1032]",
+      "outcome": "passed",
+      "max_abs_err": "3.10e+01"
+    },
+    {
+      "name": "test_permute_align_op[experts-512]",
+      "outcome": "passed",
+      "max_abs_err": "2.80e+01"
+    },
+    {
+      "name": "test_permute_align_op[experts-513]",
+      "outcome": "passed",
+      "max_abs_err": "1.16e+02"
+    },
+    {
+      "name": "test_permute_align_skewed_distribution[few-experts]",
+      "outcome": "passed",
+      "max_abs_err": "1.27e+02"
+    },
+    {
+      "name": "test_permute_align_skewed_distribution[many-experts]",
+      "outcome": "passed",
+      "max_abs_err": "2.23e+02"
+    },
+    {
+      "name": "test_permute_align_rejects_nonpositive_params[no-experts]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_permute_align_rejects_nonpositive_params[empty-block]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_permute_align_rejects_an_invalid_tensor_contract[float-input]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_permute_align_rejects_an_invalid_tensor_contract[int64-input]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_permute_align_rejects_an_invalid_tensor_contract[one-dim-input]",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_permute_align_dispatches_to_its_kernel",
+      "outcome": "passed",
+      "max_abs_err": null
+    },
+    {
+      "name": "test_permute_align_eval_roofline",
+      "outcome": "passed",
+      "max_abs_err": null
+    }
+  ]
+}

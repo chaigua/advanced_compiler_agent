@@ -1,0 +1,6 @@
+{
+  "op": "MLADenseBwdOp",
+  "cases": 10,
+  "pass": true,
+  "detail": "10/10 pass；生产报告 20261201_035414_450141_MLADenseBwdOp；测试文件 tests/ops/test_mla_dense_bwd.py"
+}

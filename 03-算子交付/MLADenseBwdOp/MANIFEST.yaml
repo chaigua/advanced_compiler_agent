@@ -1,0 +1,27 @@
+# 算子交付清单（MANIFEST）
+op: MLADenseBwdOp
+owner: lvpanhao
+category: other
+source_commit: "2485b53"
+kernel_commit: "786de16 + delivery branch feat/op-lvpanhao-11ops"
+
+correctness:
+  pass: true
+  cases: 10
+  detail: "10/10 pass；生产报告 20261201_035414_450141_MLADenseBwdOp；测试文件 tests/ops/test_mla_dense_bwd.py"
+
+precision:
+  pass: true
+  metric: rel_err
+  threshold: 0.05
+  worst: 0.0312
+
+perf:
+  mfu: 0.509581
+  mbu: 0.045146
+  target: 0.90
+  met: false
+
+verdict: failed
+reason: "① 硬件/容量限制：L0B 单版本 36,864 B，双缓冲 73,728 B > 65,536 B；每块固定开销 ~5.2 µs；perf9 参数/tiling 两轮无改进。 见验收报告 §3。"
+report: 验收报告.md

@@ -1,0 +1,6 @@
+{
+  "op": "MLAVarlenBwdOp",
+  "cases": 12,
+  "pass": true,
+  "detail": "12/12 pass；生产报告 20261209_091450_634275_MLAVarlenBwdOp；测试文件 tests/ops/test_mla_varlen_bwd.py"
+}

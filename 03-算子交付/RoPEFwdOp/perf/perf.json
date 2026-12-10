@@ -1,0 +1,224 @@
+{
+  "source_report": "20261201_123334_234015_RoPEFwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "llama3-8b-decode-b64",
+      "params": {
+        "base": 500000.0,
+        "dtype": "bfloat16",
+        "head_size": 128,
+        "is_neox_style": true,
+        "key_shape": [
+          64,
+          1024
+        ],
+        "max_position_embeddings": 8192,
+        "position_dtype": "int64",
+        "positions_shape": [
+          64
+        ],
+        "query_shape": [
+          64,
+          4096
+        ],
+        "rotary_dim": 128
+      },
+      "latency_us": 5.686,
+      "t_op_us": 5.686,
+      "cls": "latency",
+      "metric": "MFU",
+      "value": 0.003678463714535889,
+      "mbu": 0.14412944073162154,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "llama3-8b-prefill-4k",
+      "params": {
+        "base": 500000.0,
+        "dtype": "bfloat16",
+        "head_size": 128,
+        "is_neox_style": true,
+        "key_shape": [
+          4096,
+          1024
+        ],
+        "max_position_embeddings": 8192,
+        "position_dtype": "int64",
+        "positions_shape": [
+          4096
+        ],
+        "query_shape": [
+          4096,
+          4096
+        ],
+        "rotary_dim": 128
+      },
+      "latency_us": 57.877998,
+      "t_op_us": 57.877998,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.023128091949111095,
+      "mbu": 0.9062041157677915,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "llama3-8b-prefill-4k",
+      "params": {
+        "base": 500000.0,
+        "dtype": "float16",
+        "head_size": 128,
+        "is_neox_style": true,
+        "key_shape": [
+          4096,
+          1024
+        ],
+        "max_position_embeddings": 8192,
+        "position_dtype": "int64",
+        "positions_shape": [
+          4096
+        ],
+        "query_shape": [
+          4096,
+          4096
+        ],
+        "rotary_dim": 128
+      },
+      "latency_us": 56.848,
+      "t_op_us": 56.848,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.023547137270870887,
+      "mbu": 0.9226231353785533,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "llama3-8b-b2-2k",
+      "params": {
+        "base": 500000.0,
+        "dtype": "float32",
+        "head_size": 128,
+        "is_neox_style": true,
+        "key_shape": [
+          2,
+          2048,
+          1024
+        ],
+        "max_position_embeddings": 8192,
+        "position_dtype": "int64",
+        "positions_shape": [
+          2,
+          2048
+        ],
+        "query_shape": [
+          2,
+          2048,
+          4096
+        ],
+        "rotary_dim": 128
+      },
+      "latency_us": 114.027,
+      "t_op_us": 114.027,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.02398919249102329,
+      "mbu": 0.9197653187402982,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "gptj-6b-prefill",
+      "params": {
+        "base": 10000.0,
+        "dtype": "float16",
+        "head_size": 256,
+        "is_neox_style": false,
+        "key_shape": [
+          2048,
+          4096
+        ],
+        "max_position_embeddings": 2048,
+        "position_dtype": "int64",
+        "positions_shape": [
+          2048
+        ],
+        "query_shape": [
+          2048,
+          4096
+        ],
+        "rotary_dim": 64
+      },
+      "latency_us": 45.306999,
+      "t_op_us": 45.306999,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.00590905462343453,
+      "mbu": 0.9259779046500078,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "gptj-6b-decode-b32",
+      "params": {
+        "base": 10000.0,
+        "dtype": "float16",
+        "head_size": 256,
+        "is_neox_style": false,
+        "key_shape": [
+          32,
+          4096
+        ],
+        "max_position_embeddings": 2048,
+        "position_dtype": "int64",
+        "positions_shape": [
+          32
+        ],
+        "query_shape": [
+          32,
+          4096
+        ],
+        "rotary_dim": 64
+      },
+      "latency_us": 3.555,
+      "t_op_us": 3.555,
+      "cls": "latency",
+      "metric": "MFU",
+      "value": 0.0011766944968129996,
+      "mbu": 0.18439381153305207,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "phi-2-query-only",
+      "params": {
+        "base": 10000.0,
+        "dtype": "bfloat16",
+        "head_size": 80,
+        "is_neox_style": true,
+        "key_shape": null,
+        "max_position_embeddings": 2048,
+        "position_dtype": "int32",
+        "positions_shape": [
+          1000
+        ],
+        "query_shape": [
+          1000,
+          2560
+        ],
+        "rotary_dim": 32
+      },
+      "latency_us": 7.257,
+      "t_op_us": 7.257,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.009006711055210084,
+      "mbu": 0.8822516191263606,
+      "target_percent": 90.0,
+      "pass": false
+    }
+  ]
+}

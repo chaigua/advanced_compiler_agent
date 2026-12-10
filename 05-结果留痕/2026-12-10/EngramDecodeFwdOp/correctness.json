@@ -1,0 +1,6 @@
+{
+  "op": "EngramDecodeFwdOp",
+  "cases": 16,
+  "pass": true,
+  "detail": "16/16 pass；生产报告 20261125_005026_893589_EngramDecodeFwdOp；测试文件 tests/ops/test_engram.py"
+}

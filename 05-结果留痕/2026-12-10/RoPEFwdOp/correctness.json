@@ -1,0 +1,6 @@
+{
+  "op": "RoPEFwdOp",
+  "cases": 34,
+  "pass": true,
+  "detail": "34/34 pass；生产报告 20261201_123334_234015_RoPEFwdOp；测试文件 tests/ops/test_rope.py"
+}

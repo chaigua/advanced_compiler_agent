@@ -1,0 +1,6 @@
+{
+  "op": "MoEPermuteAlignFwdOp",
+  "cases": 30,
+  "pass": true,
+  "detail": "30/30 pass；生产报告 20261204_120106_568333_MoEPermuteAlignFwdOp；测试文件 tests/ops/test_moe_permute_align.py"
+}

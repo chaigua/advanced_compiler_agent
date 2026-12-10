@@ -1,0 +1,27 @@
+# 算子交付清单（MANIFEST）
+op: EngramDecodeFwdOp
+owner: lvpanhao
+category: other
+source_commit: "2485b53"
+kernel_commit: "786de16 + delivery branch feat/op-lvpanhao-11ops"
+
+correctness:
+  pass: true
+  cases: 16
+  detail: "16/16 pass；生产报告 20261125_005026_893589_EngramDecodeFwdOp；测试文件 tests/ops/test_engram.py"
+
+precision:
+  pass: true
+  metric: rel_err
+  threshold: 0.01
+  worst: 0.000122
+
+perf:
+  mfu: 0.021988
+  mbu: 0.174795
+  target: 0.90
+  met: false
+
+verdict: exempt
+reason: "② 时延：T_op 5.7–8.9 µs，1–2 次 launch；同码重测即可漂移 ±7%，单臂 3 次中位仍会给出 2–4% 假差异；1 轮无收益。 见验收报告 §3。"
+report: 验收报告.md

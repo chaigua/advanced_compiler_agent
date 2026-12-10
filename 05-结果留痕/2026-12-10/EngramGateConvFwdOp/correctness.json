@@ -1,0 +1,6 @@
+{
+  "op": "EngramGateConvFwdOp",
+  "cases": 46,
+  "pass": true,
+  "detail": "46/46 pass；生产报告 20261203_101050_000063_EngramGateConvFwdOp；测试文件 tests/ops/test_engram.py"
+}

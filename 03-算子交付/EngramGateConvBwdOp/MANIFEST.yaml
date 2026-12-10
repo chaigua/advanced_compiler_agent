@@ -1,0 +1,27 @@
+# 算子交付清单（MANIFEST）
+op: EngramGateConvBwdOp
+owner: lvpanhao
+category: cv
+source_commit: "2485b53"
+kernel_commit: "786de16 + delivery branch feat/op-lvpanhao-11ops"
+
+correctness:
+  pass: true
+  cases: 46
+  detail: "46/46 pass；生产报告 20261203_101746_464199_EngramGateConvBwdOp；测试文件 tests/ops/test_engram.py"
+
+precision:
+  pass: true
+  metric: rel_err
+  threshold: 0.05
+  worst: 0.0106
+
+perf:
+  mfu: 0.024480
+  mbu: 0.169155
+  target: 0.80
+  met: false
+
+verdict: exempt
+reason: "② 算法/容量：s96 13.2 µs，目标 11.8 差 9%；L1 10.4 µs 中 vec 6.23 µs = 12 行 × 0.52 µs；RC=6 是 one-wave 最优且 RC=8 需 250,368×1.1 > 253,952 B 被 UB 拒；无 T.Parallel 可加宽；剩余 1.2 µs 需减少每元素指令或去掉一次 launch（跨块归约未认证）。 见验收报告 §3。"
+report: 验收报告.md

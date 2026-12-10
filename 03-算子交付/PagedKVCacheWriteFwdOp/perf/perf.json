@@ -1,0 +1,224 @@
+{
+  "source_report": "20261203_090318_473756_PagedKVCacheWriteFwdOp",
+  "prof_mode": "msprof",
+  "note": "单次生产报告；仓规要求 3 次中位，本次按用户确认使用现有单次报告并在 MANIFEST/报告标注。",
+  "cases": [
+    {
+      "label": "llama-8b-decode-bfloat16",
+      "params": {
+        "cache_dtype": "bfloat16",
+        "cache_shape": [
+          4096,
+          16,
+          8,
+          128
+        ],
+        "dim": 128,
+        "dtype": "bfloat16",
+        "heads_kv": 8,
+        "k_shape": [
+          64,
+          8,
+          128
+        ],
+        "num_pages": 4096,
+        "page_size": 16,
+        "tokens": 64
+      },
+      "latency_us": 2.381,
+      "t_op_us": 2.381,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.023809999999999998,
+      "mbu": 0.1377572448551029,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "llama-8b-decode-float16",
+      "params": {
+        "cache_dtype": "float16",
+        "cache_shape": [
+          4096,
+          16,
+          8,
+          128
+        ],
+        "dim": 128,
+        "dtype": "float16",
+        "heads_kv": 8,
+        "k_shape": [
+          64,
+          8,
+          128
+        ],
+        "num_pages": 4096,
+        "page_size": 16,
+        "tokens": 64
+      },
+      "latency_us": 2.509,
+      "t_op_us": 2.509,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.025089999999999998,
+      "mbu": 0.13072937425269032,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "llama-8b-prefill-bfloat16",
+      "params": {
+        "cache_dtype": "bfloat16",
+        "cache_shape": [
+          4096,
+          16,
+          8,
+          128
+        ],
+        "dim": 128,
+        "dtype": "bfloat16",
+        "heads_kv": 8,
+        "k_shape": [
+          8192,
+          8,
+          128
+        ],
+        "num_pages": 4096,
+        "page_size": 16,
+        "tokens": 8192
+      },
+      "latency_us": 32.304001,
+      "t_op_us": 32.304001,
+      "cls": "memory",
+      "metric": null,
+      "value": null,
+      "mbu": 1.2996532534777967,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "qwen3-235b-fp8-bfloat16-float8_e4m3fn",
+      "params": {
+        "cache_dtype": "float8_e4m3fn",
+        "cache_shape": [
+          4096,
+          16,
+          4,
+          128
+        ],
+        "dim": 128,
+        "dtype": "bfloat16",
+        "heads_kv": 4,
+        "k_shape": [
+          4096,
+          4,
+          128
+        ],
+        "num_pages": 4096,
+        "page_size": 16,
+        "tokens": 4096
+      },
+      "latency_us": 14.506,
+      "t_op_us": 14.506,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.012303944662663433,
+      "mbu": 0.5435547359713222,
+      "target_percent": 90.0,
+      "pass": false
+    },
+    {
+      "label": "gpt-oss-120b-bfloat16",
+      "params": {
+        "cache_dtype": "bfloat16",
+        "cache_shape": [
+          4096,
+          16,
+          8,
+          64
+        ],
+        "dim": 64,
+        "dtype": "bfloat16",
+        "heads_kv": 8,
+        "k_shape": [
+          256,
+          8,
+          64
+        ],
+        "num_pages": 4096,
+        "page_size": 16,
+        "tokens": 256
+      },
+      "latency_us": 2.749,
+      "t_op_us": 2.749,
+      "cls": "memory",
+      "metric": null,
+      "value": null,
+      "mbu": 0.23886504183339394,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "odd-tokens-and-page-float16",
+      "params": {
+        "cache_dtype": "float16",
+        "cache_shape": [
+          5,
+          7,
+          2,
+          64
+        ],
+        "dim": 64,
+        "dtype": "float16",
+        "heads_kv": 2,
+        "k_shape": [
+          7,
+          2,
+          64
+        ],
+        "num_pages": 5,
+        "page_size": 7,
+        "tokens": 7
+      },
+      "latency_us": 2.063,
+      "t_op_us": 2.063,
+      "cls": "latency",
+      "metric": "latency",
+      "value": 0.020630000000000003,
+      "mbu": 0.0021885603490063013,
+      "target_percent": null,
+      "pass": null
+    },
+    {
+      "label": "qwen3-235b-fp8-fp16-float16-float8_e4m3fn",
+      "params": {
+        "cache_dtype": "float8_e4m3fn",
+        "cache_shape": [
+          512,
+          32,
+          4,
+          128
+        ],
+        "dim": 128,
+        "dtype": "float16",
+        "heads_kv": 4,
+        "k_shape": [
+          1024,
+          4,
+          128
+        ],
+        "num_pages": 512,
+        "page_size": 32,
+        "tokens": 1024
+      },
+      "latency_us": 5.376,
+      "t_op_us": 5.376,
+      "cls": "memory",
+      "metric": "MFU",
+      "value": 0.008299898682877407,
+      "mbu": 0.3666675967261904,
+      "target_percent": 90.0,
+      "pass": false
+    }
+  ]
+}
