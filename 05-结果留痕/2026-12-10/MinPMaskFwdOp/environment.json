@@ -1,0 +1,136 @@
+{
+  "reservation": {
+    "pid": 2286486,
+    "start_ticks": 19819515,
+    "uid": 0,
+    "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
+    "owner": "liqianrui/min-p-delivery",
+    "device": 3,
+    "command": "python",
+    "phase": "running",
+    "allow_shared": true,
+    "requested_at": "2026-12-10T09:42:48.496092+00:00",
+    "acquired_at": "2026-12-10T09:42:48.496109+00:00",
+    "updated_at": "2026-12-10T09:42:53.213167+00:00",
+    "initial_sample": {
+      "time": "2026-12-10T09:42:52.812410+00:00",
+      "device": 3,
+      "errors": [],
+      "utilization": {
+        "aicore": {
+          "rc": 0,
+          "value": 0
+        },
+        "hbm_bw": {
+          "rc": 0,
+          "value": 0
+        },
+        "vector": {
+          "rc": 0,
+          "value": 0
+        },
+        "npu": {
+          "rc": 0,
+          "value": 0
+        },
+        "cube": {
+          "rc": 0,
+          "value": 0
+        }
+      },
+      "pid_query_rc": 0,
+      "pids": [
+        {
+          "pid": 3591058,
+          "start_ticks": null,
+          "uid": null
+        },
+        {
+          "pid": 3597507,
+          "start_ticks": null,
+          "uid": null
+        },
+        {
+          "pid": 504646,
+          "start_ticks": null,
+          "uid": null
+        },
+        {
+          "pid": 711393,
+          "start_ticks": null,
+          "uid": null
+        }
+      ],
+      "health": {
+        "rc": 0,
+        "value": 0
+      },
+      "memory": {
+        "rc": 0,
+        "total_mib": 131072.0,
+        "used_mib": 8709.69140625
+      },
+      "core_frequency": [
+        {
+          "rc": 0,
+          "mhz": 100
+        },
+        {
+          "rc": 0,
+          "mhz": 100
+        }
+      ],
+      "power": {
+        "rc": 0,
+        "watts": 222.6
+      },
+      "fd_candidates": [],
+      "unreadable_proc_pids": [],
+      "state": "busy",
+      "reasons": [
+        "driver reports NPU processes"
+      ]
+    },
+    "child": {
+      "pid": 2286913,
+      "start_ticks": 19819989,
+      "uid": 0
+    }
+  },
+  "python": "3.12.15 (main, Nov  2 2026, 09:47:44) [GCC 13.3.0]",
+  "packages": {
+    "torch": "2.13.0+cpu",
+    "torch-npu": "2.13.0rc1",
+    "tilelang": "0.1.15"
+  },
+  "cann_components": {
+    "CANN": "9.2.0",
+    "RUNTIME": "9.2.0",
+    "COMPILER": "9.2.0",
+    "DRIVER": "26.2.rc1",
+    "TOOLKIT": "9.2.0",
+    "OPP": ""
+  },
+  "device": "Ascend950PR_9579",
+  "physical_device": 3,
+  "clock_policy": "platform-default",
+  "formal_locked_protocol": false,
+  "source_sha256": {
+    "TileOPs-ascend950/src/tileops/kernels/ascend/sampling/min_p.py": "c3303e154da35ce3d1b43eed98981655ce6a4fd0cbf24b8340227f69bce263fc",
+    "TileOPs-ascend950/src/tileops/manifest/spec/sampling.yaml": "e90ffa8d488333fca4470c601d374a330577e544dcdea519bea0a48fbbe5f566",
+    "TileOPs-ascend950/benchmarks/ascend/profile_parser.py": "f68c6dea22a4bb1b2c6998ee960edae244b1abc19dfa621f65be0206a83ba1a6",
+    "03-算子交付/MinPMaskFwdOp/kernel/baseline.py": "dae45ada7fe92e33842796b2257b103ae427403bf03ee069902a02e388e8ffd5",
+    "03-算子交付/MinPMaskFwdOp/min_p_delivery.py": "2d0a5ddbf8a000163845af82168b1cdda32facf13c11f4e6fcf9d2a571c769f4",
+    "03-算子交付/MinPMaskFwdOp/perf/run.py": "ca38ac70b130ab80fe833130dd9ddc7043cc569bdecbc1f5e4b59881f1e01b88"
+  },
+  "npu_smi_before": {
+    "returncode": 0,
+    "stdout": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.2.rc1                                 Version: 26.2.rc1                                               |\n+--------+------------------+---------------+----------------------------------------------------------------------+\n| NPU ID | Name             | Health        | Power(W)              Temp(C)                  Hugepages-Usage(page) |\n|        |                  | Bus-Id        | NPU Util(%)           Memory-Usage(MB)         HBM-Usage(MB)         |\n+========+==================+===============+======================================================================+\n| 0      | Ascend950PR      | OK            | 233.2                 63                       0     / 0             |\n|        |                  | 0000:0D:00.0  | 0                     0     / 0                6573  / 131072        |\n+===========================+===============+======================================================================+\n| 1      | Ascend950PR      | OK            | 233.8                 67                       0     / 0             |\n|        |                  | 0000:0E:00.0  | 0                     0     / 0                5526  / 131072        |\n+===========================+===============+======================================================================+\n| 2      | Ascend950PR      | Alarm         | 220.3                 61                       0     / 0             |\n|        |                  | 0000:57:00.0  | 100                   0     / 0                5663  / 131072        |\n+===========================+===============+======================================================================+\n| 3      | Ascend950PR      | OK            | 282.6                 64                       0     / 0             |\n|        |                  | 0000:55:00.0  | 0                     0     / 0                8548  / 131072        |\n+===========================+===============+======================================================================+\n| 4      | Ascend950PR      | Alarm         | 225.0                 64                       0     / 0             |\n|        |                  | 0000:D4:00.0  | 0                     0     / 0                5237  / 131072        |\n+===========================+===============+======================================================================+\n| 5      | Ascend950PR      | Alarm         | 225.0                 60                       0     / 0             |\n|        |                  | 0000:8C:00.0  | 0                     0     / 0                5239  / 131072        |\n+===========================+===============+======================================================================+\n| 6      | Ascend950PR      | Alarm         | 226.7                 62                       0     / 0             |\n|        |                  | 0000:8B:00.0  | 0                     0     / 0                5245  / 131072        |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU ID                    | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| 0                         | 1216658       | <INVALID>          | 388                   | 1216658                 |\n| 0                         | 2950970       | python             | 65                    | 2038721                 |\n| 0                         | 1325478       | python             | 308                   | 1713002                 |\n| 0                         | 718655        | python             | 286                   | 2284799                 |\n+===========================+===============+======================================================================+\n| 1                         | 731613        | python             | 299                   | 1810292                 |\n+===========================+===============+======================================================================+\n| 2                         | 1662572       | pytest             | 288                   | 61621                   |\n+===========================+===============+======================================================================+\n| 3                         | 3591058       | <INVALID>          | 828                   | 3591058                 |\n| 3                         | 3597507       | <INVALID>          | 828                   | 3597507                 |\n| 3                         | 730362        | python             | 269                   | 2286913                 |\n| 3                         | 504646        | <INVALID>          | 1136                  | 504646                  |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 4                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 5                                                                              |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 6                                                                              |\n+===========================+===============+======================================================================+\n",
+    "stderr": ""
+  },
+  "frequency_before": {
+    "returncode": 215,
+    "stdout": "Error parameter of -t\nUsage: npu-smi info <watch|proc|-h|-m|-l|-t type> [Options...]\n\nCommands:\n       watch          Show all device's status in scrolling format\n       proc           Show device's matrix process status in scrolling format\n       -h, --help     Show this help text and exit\n       -m             Show all device's mapping information\n       -l             Show all device's topology information\n       -t type        Show information for type\n                      type: board, common, flash, memory, usages, temp, power, volt, health,\n                            current-fault-event, ecc, ecc-enable, sensors, sys-time, key-manage,\n                            device-share, device-share-cfg-recover, proc-mem, phyid-remap, topo, \n                            spod-info, sio-info, sys-log-info, tls-csr-get, tls-cert, pcie-err, \n                            tls-cert-period, op-timeout, custom-op-secverify-enable,\n                            custom-op-secverify-mode, qos-master-config, qos-mata-config, \n                            swplugin-policy.\n\nOptions:\n       -i %d          NPU ID\n       -p %d          Chip Physical ID\n",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source_commit": "0f1f14771c1de4f61192efff8de1e9463ebbb890",
+  "source_sha256": "f517db45b8ae13644d3810d5af9bf1abc91c061c361e83799828bbcf096bcc97",
+  "integrated_sha256": "c3303e154da35ce3d1b43eed98981655ce6a4fd0cbf24b8340227f69bce263fc",
+  "identical_function_asts": [
+    "_maximum_tile",
+    "_mask_tile",
+    "_maximum",
+    "_mask",
+    "_row_maximum_f32",
+    "_row_maximum_tile",
+    "_row_stream",
+    "_fresh_maximum_f32",
+    "_pair_maximum",
+    "_row_pair",
+    "_global_retained",
+    "_single_low",
+    "_single_row",
+    "_row_prefetch",
+    "build"
+  ],
+  "baseline_commit": "7431a58ecb83f3101344b8627e7d99bb70cca160",
+  "wrapper_change": "Registered AscendMinPMaskKernel delegates to the verified shape dispatcher.",
+  "dispatcher_class_ast_identical": true
+}

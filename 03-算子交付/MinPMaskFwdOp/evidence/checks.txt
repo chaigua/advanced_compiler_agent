@@ -1,0 +1,18 @@
+COMMAND: python 04-一键验收/check_manifest.py MinPMaskFwdOp
+[PASS] MinPMaskFwdOp MANIFEST 与文件齐全，可提 PR。
+EXIT: 0
+
+COMMAND: python 04-一键验收/generate_report.py
+[SKIP] LANDING_POINTS.md 无 MANIFEST.yaml
+[SKIP] README.md 无 MANIFEST.yaml
+完成：共聚合 12 个算子 → 01-验收总览/ 已更新。
+EXIT: 0
+
+COMMAND: python -m ruff check TileOPs-ascend950/src/tileops/kernels/ascend/sampling/min_p.py 03-算子交付/MinPMaskFwdOp --output-format concise
+All checks passed!
+EXIT: 0
+
+COMMAND: git diff --cached --check
+EXIT: 0
+
+AUDIT: active kernel and snapshot byte-identical; baseline snapshot matches 7431a58; 15 function ASTs and dispatcher AST match optimized source; 8 cases and 240 samples verified.

@@ -1,0 +1,34 @@
+op: MinPMaskFwdOp
+owner: liqianrui
+category: other
+source_commit: "34d165d82822d370f329b82c41bd3d33e7bf10cb"
+kernel_commit: "b502eca2fce6b63ddfe3a21d894c08ffc003c1d1"
+correctness:
+  pass: true
+  cases: 29
+  detail: "29/29 NPU 本地参考测试通过；另有八例 baseline/optimized benchmark 验证。GPU 对比按用户要求不执行。"
+  scope: npu_reference_only
+precision:
+  pass: false
+  metric: rel_err
+  threshold: null
+  worst: null
+  status: not_requested
+  detail: "GPU–NPU 精度比较按用户要求未执行；false 表示未取得该项证据，不表示发现 NPU 数值错误。"
+perf:
+  mfu: 0.04932371823373108
+  mbu: 1.4602934979283195
+  target: 0.90
+  met: false
+  statistic: sum_of_case_medians
+  mfu_basis: semantic_ops_over_fp32_vector_peak
+  mbu_basis: interface_bytes_estimate
+  protocol: minp-site-paired-ffts-platform-clock-v1
+  formal_locked_protocol: false
+verdict: failed
+reason: "MFU 未达到 90%；H200 公开参考仅 3/7 项 NPU 不慢于 GPU，未满足整体性能豁免。GPU–NPU 精度按用户要求未执行。"
+report: 验收报告.md
+scope:
+  user_gpu_comparison_policy: official_h200_reference_only
+  fresh_gpu_npu_precision: not_requested
+  submission: push_branch_without_pr
