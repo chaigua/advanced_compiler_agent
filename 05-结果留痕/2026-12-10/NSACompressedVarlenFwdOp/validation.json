@@ -1,0 +1,25 @@
+{
+  "manifest_structure": "passed",
+  "npu_correctness": "passed",
+  "gpu_same_input_correctness": "unavailable",
+  "gpu_precision": "unavailable",
+  "performance_target": "not_met",
+  "ruff_changed_kernel": "passed",
+  "kernel_local_lint": [
+    "tilelang_idioms",
+    "interface_names",
+    "module_constant",
+    "comment_narration",
+    "comment_code_ref",
+    "shipped_refs"
+  ],
+  "delivery_python_ruff": "passed (E,F; E402 ignored for explicit path setup)",
+  "python_ast": "passed",
+  "bash_syntax": "passed",
+  "kernel_snapshot_identical": true,
+  "performance_samples": 270,
+  "observed_sample_clocks_mhz": [
+    1650
+  ],
+  "full_repository_precommit_executed": false
+}

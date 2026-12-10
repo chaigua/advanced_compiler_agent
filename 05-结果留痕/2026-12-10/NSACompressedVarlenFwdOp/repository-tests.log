@@ -1,0 +1,5 @@
+[npu-guard] device busy: driver reports NPU processes
+[npu-guard] device busy: driver reports NPU processes; driver reports positive utilization
+[npu-guard] acquired device 0 for liqianrui/nsa-newrepo-correctness; allow_shared=True
+.......                                                                  [100%]
+7 passed, 24 deselected in 92.78s (0:01:32)

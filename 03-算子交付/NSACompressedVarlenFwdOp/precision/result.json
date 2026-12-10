@@ -1,0 +1,179 @@
+{
+  "npu_reference_pass": true,
+  "gpu_cross_device_pass": false,
+  "gpu_cross_device_reason": "Upstream summaries publish no input/output tensors for an identical-input comparison.",
+  "repeats_per_case": 3,
+  "records": [
+    {
+      "case": "prefill-8x1k-float16",
+      "repeat": 0,
+      "seed": 1729924513,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 0.00030800386971827044,
+          "cosine_similarity": 0.9999999525683638
+        },
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 4.434758166627881e-06,
+          "cosine_similarity": 0.9999999999901666
+        }
+      ]
+    },
+    {
+      "case": "prefill-8x1k-float16",
+      "repeat": 1,
+      "seed": 2177952290,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 0.00030672956593203284,
+          "cosine_similarity": 0.9999999529599211
+        },
+        {
+          "max_abs_error": 0.00390625,
+          "relative_l2_error": 4.938475291185621e-06,
+          "cosine_similarity": 0.9999999999878059
+        }
+      ]
+    },
+    {
+      "case": "prefill-8x1k-float16",
+      "repeat": 2,
+      "seed": 3125364109,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 0.00030676578680029,
+          "cosine_similarity": 0.9999999529488174
+        },
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 4.968481945599877e-06,
+          "cosine_similarity": 0.9999999999876573
+        }
+      ]
+    },
+    {
+      "case": "prefill-4x1k-float16",
+      "repeat": 0,
+      "seed": 3158586717,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 0.0003095700131052678,
+          "cosine_similarity": 0.99999995208429
+        },
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 5.1621219426616906e-06,
+          "cosine_similarity": 0.9999999999866764
+        }
+      ]
+    },
+    {
+      "case": "prefill-4x1k-float16",
+      "repeat": 1,
+      "seed": 2996652999,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 0.00030652449310986037,
+          "cosine_similarity": 0.9999999530223225
+        },
+        {
+          "max_abs_error": 0.00390625,
+          "relative_l2_error": 6.1885629827312614e-06,
+          "cosine_similarity": 0.9999999999808507
+        }
+      ]
+    },
+    {
+      "case": "prefill-4x1k-float16",
+      "repeat": 2,
+      "seed": 4033805747,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.001953125,
+          "relative_l2_error": 0.0003072864316931216,
+          "cosine_similarity": 0.999999952788572
+        },
+        {
+          "max_abs_error": 0.00390625,
+          "relative_l2_error": 5.638220528842552e-06,
+          "cosine_similarity": 0.9999999999841052
+        }
+      ]
+    },
+    {
+      "case": "prefill-ragged-bfloat16",
+      "repeat": 0,
+      "seed": 2973875634,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.015625,
+          "relative_l2_error": 0.0023522859456097554,
+          "cosine_similarity": 0.9999972334049921
+        },
+        {
+          "max_abs_error": 1.1920928955078125e-07,
+          "relative_l2_error": 2.5865352390993107e-10,
+          "cosine_similarity": 1.0
+        }
+      ]
+    },
+    {
+      "case": "prefill-ragged-bfloat16",
+      "repeat": 1,
+      "seed": 2992149825,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.015625,
+          "relative_l2_error": 0.0023638534993783954,
+          "cosine_similarity": 0.99999720615714
+        },
+        {
+          "max_abs_error": 0.0,
+          "relative_l2_error": 0.0,
+          "cosine_similarity": 1.0
+        }
+      ]
+    },
+    {
+      "case": "prefill-ragged-bfloat16",
+      "repeat": 2,
+      "seed": 35110164,
+      "reference": "repository PyTorch workload on NPU",
+      "passed": true,
+      "outputs": [
+        {
+          "max_abs_error": 0.015625,
+          "relative_l2_error": 0.002366520246907156,
+          "cosine_similarity": 0.9999971999388929
+        },
+        {
+          "max_abs_error": 0.0,
+          "relative_l2_error": 0.0,
+          "cosine_similarity": 1.0000000000000002
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "pytest_pass": true,
+  "cases": 13,
+  "passed": 13,
+  "repository_nsa_tests_passed": 7,
+  "gpu_same_input_comparison_pass": false,
+  "formal_correctness_pass": false,
+  "records": [
+    {
+      "name": "test_manifest_outputs[normal-0]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[normal-1]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[normal-2]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[zero-q-0]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[zero-q-1]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[zero-q-2]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[strided-0]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[strided-1]",
+      "passed": true
+    },
+    {
+      "name": "test_manifest_outputs[strided-2]",
+      "passed": true
+    },
+    {
+      "name": "test_unused_ragged_chunks_do_not_propagate_nan",
+      "passed": true
+    },
+    {
+      "name": "test_runtime_boundaries_and_long_fallback[lengths0]",
+      "passed": true
+    },
+    {
+      "name": "test_runtime_boundaries_and_long_fallback[lengths1]",
+      "passed": true
+    },
+    {
+      "name": "test_runtime_boundaries_and_long_fallback[lengths2]",
+      "passed": true
+    }
+  ]
+}
