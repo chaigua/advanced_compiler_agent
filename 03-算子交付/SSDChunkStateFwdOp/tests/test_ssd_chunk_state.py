@@ -1,4 +1,4 @@
-"""Existing SSD correctness cases retained for later acceptance runs."""
+"""Existing SSD correctness cases for NPU acceptance runs."""
 
 import pytest
 import torch

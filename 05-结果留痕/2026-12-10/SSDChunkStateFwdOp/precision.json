@@ -1,7 +1,656 @@
 {
-  "status": "not_run",
-  "metric": null,
-  "threshold": null,
-  "worst": null,
-  "reason": "Numerical precision and GPU-NPU reruns are excluded from this delivery scope."
+  "op": "SSDChunkStateFwdOp",
+  "tested_commit": "ce06e05b6d647929c8f7291904a522ed36879618",
+  "measured_at": "2026-12-10T10:34:37.703671+00:00",
+  "device": "Ascend950PR_9579",
+  "torch": "2.13.0+cpu",
+  "torch_npu": "2.13.0.rc1",
+  "reservation": {
+    "pid": 3031378,
+    "start_ticks": 20129068,
+    "uid": 0,
+    "boot_id": "f59cfbc7-4db7-4300-ab69-710cc544fe4b",
+    "owner": "liqianrui/ssd-validation",
+    "device": 0,
+    "command": "python",
+    "phase": "running",
+    "allow_shared": true,
+    "requested_at": "2026-12-10T10:34:24.026981+00:00",
+    "acquired_at": "2026-12-10T10:34:24.026996+00:00",
+    "updated_at": "2026-12-10T10:34:28.702921+00:00",
+    "initial_sample": {
+      "time": "2026-12-10T10:34:28.305918+00:00",
+      "device": 0,
+      "errors": [],
+      "utilization": {
+        "aicore": {
+          "rc": 0,
+          "value": 100
+        },
+        "hbm_bw": {
+          "rc": 0,
+          "value": 0
+        },
+        "vector": {
+          "rc": 0,
+          "value": 14
+        },
+        "npu": {
+          "rc": 0,
+          "value": 100
+        },
+        "cube": {
+          "rc": 0,
+          "value": 14
+        }
+      },
+      "pid_query_rc": 0,
+      "pids": [
+        {
+          "pid": 1216658,
+          "start_ticks": null,
+          "uid": null
+        },
+        {
+          "pid": 2822191,
+          "start_ticks": null,
+          "uid": null
+        },
+        {
+          "pid": 2950970,
+          "start_ticks": null,
+          "uid": null
+        },
+        {
+          "pid": 1325478,
+          "start_ticks": null,
+          "uid": null
+        }
+      ],
+      "health": {
+        "rc": 0,
+        "value": 0
+      },
+      "memory": {
+        "rc": 0,
+        "total_mib": 131072.0,
+        "used_mib": 10000.6875
+      },
+      "core_frequency": [
+        {
+          "rc": 0,
+          "mhz": 1650
+        },
+        {
+          "rc": 0,
+          "mhz": 1650
+        }
+      ],
+      "power": {
+        "rc": 0,
+        "watts": 329.2
+      },
+      "fd_candidates": [],
+      "unreadable_proc_pids": [],
+      "state": "busy",
+      "reasons": [
+        "driver reports NPU processes",
+        "driver reports positive utilization"
+      ]
+    },
+    "child": {
+      "pid": 3031945,
+      "start_ticks": 20129538,
+      "uid": 0
+    }
+  },
+  "reference": "workloads.mamba.ssd_chunk_state_fwd_ref (FP32 PyTorch on NPU)",
+  "criterion": "repository compare_outputs; abs(error) <= atol + rtol * abs(reference)",
+  "tolerance_ratio": "max(abs(error) / (atol + rtol * abs(reference))) <= 1",
+  "relative_error_floor": 1e-12,
+  "gpu_comparison": {
+    "status": "not_run",
+    "reason": "Excluded from this validation scope"
+  },
+  "cases": [
+    {
+      "case_id": "mamba2-780m-float16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "float16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "float16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "runs": [
+        {
+          "seed": 1235,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 3.844499588012695e-06,
+          "max_relative_error": 32880.453125,
+          "max_tolerance_ratio": 0.003797052660956979
+        },
+        {
+          "seed": 1236,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 4.492700099945068e-06,
+          "max_relative_error": 1686.5792236328125,
+          "max_tolerance_ratio": 0.0044455560855567455
+        },
+        {
+          "seed": 1237,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 5.071982741355896e-06,
+          "max_relative_error": 1298.784912109375,
+          "max_tolerance_ratio": 0.005007838364690542
+        }
+      ],
+      "pass": true,
+      "worst_abs_error": 5.071982741355896e-06,
+      "worst_tolerance_ratio": 0.005007838364690542
+    },
+    {
+      "case_id": "mamba2-780m-bfloat16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "bfloat16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "bfloat16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "runs": [
+        {
+          "seed": 1235,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 3.878958523273468e-05,
+          "max_relative_error": 5871.43896484375,
+          "max_tolerance_ratio": 0.002422626595944166
+        },
+        {
+          "seed": 1236,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 3.558304160833359e-05,
+          "max_relative_error": 2727.468505859375,
+          "max_tolerance_ratio": 0.0022224681451916695
+        },
+        {
+          "seed": 1237,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 4.0383078157901764e-05,
+          "max_relative_error": 2371.5185546875,
+          "max_tolerance_ratio": 0.00252191792242229
+        }
+      ],
+      "pass": true,
+      "worst_abs_error": 4.0383078157901764e-05,
+      "worst_tolerance_ratio": 0.00252191792242229
+    },
+    {
+      "case_id": "mamba2-2p7b-bfloat16-float32",
+      "params": {
+        "x": [
+          [
+            4,
+            2048,
+            80,
+            64
+          ],
+          "bfloat16"
+        ],
+        "Bmat": [
+          [
+            4,
+            2048,
+            1,
+            128
+          ],
+          "bfloat16"
+        ],
+        "dt": [
+          [
+            4,
+            80,
+            8,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            4,
+            80,
+            8,
+            256
+          ],
+          "float32"
+        ],
+        "states": [
+          [
+            4,
+            8,
+            80,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "runs": [
+        {
+          "seed": 1235,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 4.0980055928230286e-05,
+          "max_relative_error": 5317.4130859375,
+          "max_tolerance_ratio": 0.002559414366260171
+        },
+        {
+          "seed": 1236,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 3.866851329803467e-05,
+          "max_relative_error": 14005.6328125,
+          "max_tolerance_ratio": 0.002415083348751068
+        },
+        {
+          "seed": 1237,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 4.2108818888664246e-05,
+          "max_relative_error": 358881.71875,
+          "max_tolerance_ratio": 0.0026299040764570236
+        }
+      ],
+      "pass": true,
+      "worst_abs_error": 4.2108818888664246e-05,
+      "worst_tolerance_ratio": 0.0026299040764570236
+    },
+    {
+      "case_id": "mamba2-780m-seq-idx-float16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "float16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "float16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "seq_idx": [
+          [
+            1,
+            4096
+          ],
+          "int32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "runs": [
+        {
+          "seed": 1235,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 5.4175034165382385e-06,
+          "max_relative_error": 404.09185791015625,
+          "max_tolerance_ratio": 0.005394675303250551
+        },
+        {
+          "seed": 1236,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 4.258938133716583e-06,
+          "max_relative_error": 367.72259521484375,
+          "max_tolerance_ratio": 0.00421572383493185
+        },
+        {
+          "seed": 1237,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 3.8994476199150085e-06,
+          "max_relative_error": 642.0421752929688,
+          "max_tolerance_ratio": 0.0038621004205197096
+        }
+      ],
+      "pass": true,
+      "worst_abs_error": 5.4175034165382385e-06,
+      "worst_tolerance_ratio": 0.005394675303250551
+    },
+    {
+      "case_id": "mamba2-780m-seq-idx-bfloat16-float32",
+      "params": {
+        "x": [
+          [
+            1,
+            4096,
+            48,
+            64
+          ],
+          "bfloat16"
+        ],
+        "Bmat": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "bfloat16"
+        ],
+        "dt": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            1,
+            48,
+            16,
+            256
+          ],
+          "float32"
+        ],
+        "seq_idx": [
+          [
+            1,
+            4096
+          ],
+          "int32"
+        ],
+        "states": [
+          [
+            1,
+            16,
+            48,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "runs": [
+        {
+          "seed": 1235,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 4.607159644365311e-05,
+          "max_relative_error": 11012.3291015625,
+          "max_tolerance_ratio": 0.0028772507794201374
+        },
+        {
+          "seed": 1236,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 3.538932651281357e-05,
+          "max_relative_error": 3656.635498046875,
+          "max_tolerance_ratio": 0.00221051461994648
+        },
+        {
+          "seed": 1237,
+          "status": "passed",
+          "atol": 0.016,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 2.957414835691452e-05,
+          "max_relative_error": 22984.44140625,
+          "max_tolerance_ratio": 0.0018472665688022971
+        }
+      ],
+      "pass": true,
+      "worst_abs_error": 4.607159644365311e-05,
+      "worst_tolerance_ratio": 0.0028772507794201374
+    },
+    {
+      "case_id": "mamba2-1p3b-float16-float32",
+      "params": {
+        "x": [
+          [
+            2,
+            32768,
+            64,
+            64
+          ],
+          "float16"
+        ],
+        "Bmat": [
+          [
+            2,
+            32768,
+            1,
+            128
+          ],
+          "float16"
+        ],
+        "dt": [
+          [
+            2,
+            64,
+            128,
+            256
+          ],
+          "float32"
+        ],
+        "dA_cumsum": [
+          [
+            2,
+            64,
+            128,
+            256
+          ],
+          "float32"
+        ],
+        "seq_idx": [
+          [
+            2,
+            32768
+          ],
+          "int32"
+        ],
+        "states": [
+          [
+            2,
+            128,
+            64,
+            64,
+            128
+          ],
+          "float32"
+        ]
+      },
+      "runs": [
+        {
+          "seed": 1235,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 5.533918738365173e-06,
+          "max_relative_error": 8896.6533203125,
+          "max_tolerance_ratio": 0.005464258603751659
+        },
+        {
+          "seed": 1236,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 5.634501576423645e-06,
+          "max_relative_error": 82775.25,
+          "max_tolerance_ratio": 0.005563545972108841
+        },
+        {
+          "seed": 1237,
+          "status": "passed",
+          "atol": 0.001,
+          "rtol": 0.001,
+          "finite": true,
+          "max_abs_error": 5.757436156272888e-06,
+          "max_relative_error": 5495.10546875,
+          "max_tolerance_ratio": 0.005673398729413748
+        }
+      ],
+      "pass": true,
+      "worst_abs_error": 5.757436156272888e-06,
+      "worst_tolerance_ratio": 0.005673398729413748
+    }
+  ],
+  "pass": true,
+  "status": "passed"
 }

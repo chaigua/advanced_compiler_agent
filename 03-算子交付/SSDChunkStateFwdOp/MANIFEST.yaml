@@ -4,16 +4,29 @@ category: other
 source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
 kernel_commit: 02b322daf1850bd833c6fe5583bbf47c5aa7f494
 correctness:
-  pass: false
-  status: not_run
-  cases: 0
-  detail: 本次范围未包含数值正确性验证，现有用例已保留。
+  pass: true
+  status: passed
+  cases: 13
+  executions: 25
+  reference: NPU 上运行的仓库 FP32 PyTorch 参考实现
+  detail: 已有 pytest 7/7 通过；六个正式用例各三个种子，共 18/18 通过。
 precision:
-  pass: false
-  status: not_run
+  pass: true
+  status: passed
+  cases: 6
+  runs_per_case: 3
   metric: rel_err
-  threshold: null
-  worst: null
+  threshold:
+    rule: abs(actual-reference) <= atol(dtype) + rtol * abs(reference)
+    rtol: 0.001
+    atol:
+      float16: 0.001
+      bfloat16: 0.016
+    source: workloads.mamba.SSDChunkStateFwdWorkload.verification
+  worst:
+    max_abs_error: 4.607159644365311e-05
+    max_tolerance_ratio: 0.005673398729413748
+  detail: 按仓库组合绝对/相对容差判定；三个种子取最差值，全部通过。
 perf:
   mfu: 0.23713910544004252
   mbu: 0.9183040908141908
@@ -23,5 +36,8 @@ perf:
   metric: ascend950-graph-events-cold-input-observed-clocks
   mbu_basis: 模型输入输出字节数/实测时间/1.6 TB/s
 verdict: failed
-reason: MFU 未达到 other 类 90% 目标；本次未执行正确性、精度和同输入 GPU–NPU 对跑。
+reason: NPU 本地正确性与精度通过；性能 MFU 23.71%–37.70%，未达到 other 类 90% 目标。
 report: 验收报告.md
+gpu_comparison:
+  status: not_run
+  detail: 本次范围不包含 GPU 对照，未计入测试失败。

@@ -8,4 +8,4 @@
 - 通过双缓冲组织数据搬运、Vector 处理、Cube 计算与输出写回。
 - X 采用 `NOTALLOC_KEEP`，矩阵乘与写回使用配对的 `unit_flag_ctrl=3`。
 
-特殊形状以外继续使用新仓原有通用实现。性能对照采用相同 manifest 用例和相同输入，原始样本及计时方式见 `../perf/result.json`。本次未运行数值正确性、精度或 GPU–NPU 对跑。
+特殊形状以外继续使用新仓原有通用实现。性能对照采用相同 manifest 用例和相同输入，原始样本及计时方式见 `../perf/result.json`。已有 7 项测试及六个正式用例的三次 NPU 数值验证均通过；GPU–NPU 对跑未执行。

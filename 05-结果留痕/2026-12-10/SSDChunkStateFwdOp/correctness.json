@@ -1,7 +1,105 @@
 {
   "op": "SSDChunkStateFwdOp",
-  "status": "not_run",
-  "pass": false,
-  "cases": 0,
-  "detail": "本次范围未包含数值正确性验证。"
+  "status": "passed",
+  "pass": true,
+  "scope": "NPU implementation versus repository FP32 PyTorch reference on NPU",
+  "tested_commit": "ce06e05b6d647929c8f7291904a522ed36879618",
+  "cases": 13,
+  "passed_cases": 13,
+  "executions": 25,
+  "existing_pytest": {
+    "cases": [
+      {
+        "name": "test_ssd_chunk_state_fwd[1-2-64-4-64-32-1-dtype0-False-False]",
+        "status": "passed"
+      },
+      {
+        "name": "test_ssd_chunk_state_fwd[1-2-128-4-128-32-1-dtype1-False-False]",
+        "status": "passed"
+      },
+      {
+        "name": "test_ssd_chunk_state_fwd[2-4-64-8-64-64-2-dtype2-False-False]",
+        "status": "passed"
+      },
+      {
+        "name": "test_ssd_chunk_state_fwd[2-2-64-4-64-32-2-dtype3-False-False]",
+        "status": "passed"
+      },
+      {
+        "name": "test_ssd_chunk_state_fwd[2-4-64-8-64-64-2-dtype4-False-True]",
+        "status": "passed"
+      },
+      {
+        "name": "test_ssd_chunk_state_fwd[1-2-64-4-64-24-1-dtype5-False-False]",
+        "status": "passed"
+      },
+      {
+        "name": "test_ssd_chunk_state_fwd_seq_idx_semantics",
+        "status": "passed"
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "manifest_cases": [
+    {
+      "case_id": "mamba2-780m-float16-float32",
+      "pass": true,
+      "seeds": [
+        1235,
+        1236,
+        1237
+      ]
+    },
+    {
+      "case_id": "mamba2-780m-bfloat16-float32",
+      "pass": true,
+      "seeds": [
+        1235,
+        1236,
+        1237
+      ]
+    },
+    {
+      "case_id": "mamba2-2p7b-bfloat16-float32",
+      "pass": true,
+      "seeds": [
+        1235,
+        1236,
+        1237
+      ]
+    },
+    {
+      "case_id": "mamba2-780m-seq-idx-float16-float32",
+      "pass": true,
+      "seeds": [
+        1235,
+        1236,
+        1237
+      ]
+    },
+    {
+      "case_id": "mamba2-780m-seq-idx-bfloat16-float32",
+      "pass": true,
+      "seeds": [
+        1235,
+        1236,
+        1237
+      ]
+    },
+    {
+      "case_id": "mamba2-1p3b-float16-float32",
+      "pass": true,
+      "seeds": [
+        1235,
+        1236,
+        1237
+      ]
+    }
+  ],
+  "gpu_comparison": {
+    "status": "not_run",
+    "reason": "本次范围不包含 GPU 对照。"
+  }
 }
