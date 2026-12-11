@@ -16,6 +16,18 @@ does not exist on the NPU side is adapted (T1-T4):
   ``TestBase.check`` takes the op first on the NPU side.
 """
 
+
+import pytest as _landing_pytest
+
+try:  # the fork's test harness is not vendored into the delivery tree
+    import tileops.device  # noqa: F401
+    import workloads  # noqa: F401
+except ImportError:  # pragma: no cover - delivery tree
+    _landing_pytest.skip(
+        "fork-only harness (tileops.device / workloads) absent in the delivery tree; "
+        "this test ran in the fork — see MANIFEST correctness.detail",
+        allow_module_level=True,
+    )
 from functools import partial
 
 import pytest
