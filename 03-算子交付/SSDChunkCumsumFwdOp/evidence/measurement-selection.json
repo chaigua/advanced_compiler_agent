@@ -1,0 +1,22 @@
+{
+  "retained_run": "/home/db/cumsum-newrepo-20261210/event-03",
+  "selection": "first complete run of final aligned-output fast path; all 15 full-Op samples per case retained",
+  "discarded_runs": [
+    {
+      "path": "/home/db/cumsum-newrepo-20261210/run-01",
+      "reason": "profiling channel failed before operator measurements"
+    },
+    {
+      "path": "/home/db/cumsum-newrepo-20261210/run-02",
+      "reason": "profiling channel failed before operator measurements"
+    },
+    {
+      "path": "/home/db/cumsum-newrepo-20261210/event-01",
+      "reason": "diagnostic only: raw baseline kernel vs public optimized Op had different Event boundaries"
+    },
+    {
+      "path": "/home/db/cumsum-newrepo-20261210/event-02",
+      "reason": "superseded: full-Op boundary verified; final adapter removes unnecessary slicing for aligned output"
+    }
+  ]
+}

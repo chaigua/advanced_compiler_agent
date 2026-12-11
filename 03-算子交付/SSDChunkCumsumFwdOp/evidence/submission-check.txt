@@ -1,0 +1,19 @@
+Source fingerprint and scoped AST checks: PASS
+$ python 04-一键验收/check_manifest.py SSDChunkCumsumFwdOp
+[PASS] SSDChunkCumsumFwdOp MANIFEST 与文件齐全，可提 PR。
+
+exit_code=0
+$ python -m ruff check --config TileOPs-ascend950/pyproject.toml TileOPs-ascend950/src/tileops/kernels/ascend/mamba/scans.py TileOPs-ascend950/src/tileops/kernels/ascend/mamba/ssd_chunk_cumsum.py 03-算子交付/SSDChunkCumsumFwdOp
+All checks passed!
+
+exit_code=0
+$ python -m ruff format --check --config TileOPs-ascend950/pyproject.toml TileOPs-ascend950/src/tileops/kernels/ascend/mamba/scans.py TileOPs-ascend950/src/tileops/kernels/ascend/mamba/ssd_chunk_cumsum.py 03-算子交付/SSDChunkCumsumFwdOp
+11 files already formatted
+
+exit_code=0
+$ git diff --check
+
+
+exit_code=0
+$ git diff --cached --check
+exit_code=0

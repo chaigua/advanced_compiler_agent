@@ -1,0 +1,33 @@
+op: SSDChunkCumsumFwdOp
+owner: liqianrui
+category: other
+source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
+kernel_commit: d617c29ae9517c86c65c038794adf5ab2ed66013
+correctness:
+  pass: false
+  cases: 5
+  detail: NPU benchmark 自带参考检查：基线和优化版各 5/5 用例、每例两个输出通过；按本次范围未开展独立 pytest 和同输入 GPU
+    对比。
+  npu_benchmark_reference_pass: true
+  gpu_comparison: not_run_by_request
+  pytest: not_run_by_request
+precision:
+  pass: false
+  metric: rel_err
+  threshold: null
+  worst: null
+  status: not_run_by_request
+perf:
+  mfu: 0.0005254548172075365
+  mbu: 0.010791643764780515
+  target: 0.9
+  met: false
+  summary_case: mamba2-780m-float16
+  summary_rule: MFU 最低正式用例；全量见 perf/summary.csv
+  timer: torch.npu.Event
+  clock_policy: platform-default
+  formal_locked_protocol: false
+  mbu_basis: semantic input/output bytes, not measured physical traffic
+verdict: failed
+reason: MFU 未达 >90%；GPU 精度对比按本次范围未执行，H200 使用官方发布数据；NPU Event 与 GPU CUPTI 计时范围不同，未申请豁免。
+report: 验收报告.md
