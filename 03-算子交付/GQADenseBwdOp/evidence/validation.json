@@ -1,0 +1,21 @@
+{
+  "manifest": "schema,signature,bench passed (full manifest and focused GQADenseBwdOp)",
+  "lint": "14 integration files: ruff check passed",
+  "cpu_contracts": {
+    "passed": 31,
+    "failed": 1,
+    "deselected": 2,
+    "failure": "test_consumers_do_not_override_workload_contract: pre-existing RsqrtEdgeTest/LogEdgeTest.ref_program in tests/ops/test_unary_math.py; file byte-identical to origin/main"
+  },
+  "test_node_delta": {
+    "script_output_nodes": 0,
+    "limitation": "script counts repository-relative paths; nested TileOPs-ascend950 pytest root emits shorter IDs",
+    "actual_collected_and_executed": 20,
+    "manual_collection": "20 tests collected from the TileOPs-ascend950 project root"
+  },
+  "c75_ast_identical_to_previous_integration": true,
+  "packaging_coverage": "passed",
+  "final_correctness": "20 passed",
+  "final_benchmark_verification": "16 passed; two known long-MHA FP16 repository-baseline comparisons explicitly noncomparable",
+  "kernel_commit": "d087f67fab78cf3278dde26f7d66d47cc6197a6a"
+}

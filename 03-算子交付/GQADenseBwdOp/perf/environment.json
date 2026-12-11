@@ -1,0 +1,124 @@
+{
+  "source_commit": "d087f67fab78cf3278dde26f7d66d47cc6197a6a",
+  "physical_device": 3,
+  "logical_device": "npu:0",
+  "torch": "2.13.0+cpu",
+  "torch_npu": "2.13.0rc1",
+  "tilelang": "0.1.15",
+  "runtime": {
+    "CANN": "9.2.0",
+    "RUNTIME": "9.2.0",
+    "COMPILER": "9.2.0",
+    "DRIVER": "26.2.rc1",
+    "TOOLKIT": "9.2.0",
+    "OPP": ""
+  },
+  "device": {
+    "time": "2026-12-10T09:53:54.170621+00:00",
+    "device": 3,
+    "errors": [],
+    "utilization": {
+      "aicore": {
+        "rc": 0,
+        "value": 0
+      },
+      "hbm_bw": {
+        "rc": 0,
+        "value": 0
+      },
+      "vector": {
+        "rc": 0,
+        "value": 0
+      },
+      "npu": {
+        "rc": 0,
+        "value": 0
+      },
+      "cube": {
+        "rc": 0,
+        "value": 0
+      }
+    },
+    "pid_query_rc": 0,
+    "pids": [
+      {
+        "pid": 3591058,
+        "start_ticks": null,
+        "uid": null
+      },
+      {
+        "pid": 899476,
+        "start_ticks": null,
+        "uid": null
+      },
+      {
+        "pid": 1220429,
+        "start_ticks": null,
+        "uid": null
+      },
+      {
+        "pid": 3597507,
+        "start_ticks": null,
+        "uid": null
+      },
+      {
+        "pid": 1214997,
+        "start_ticks": null,
+        "uid": null
+      },
+      {
+        "pid": 1165765,
+        "start_ticks": null,
+        "uid": null
+      },
+      {
+        "pid": 504646,
+        "start_ticks": null,
+        "uid": null
+      }
+    ],
+    "health": {
+      "rc": 0,
+      "value": 0
+    },
+    "memory": {
+      "rc": 0,
+      "total_mib": 131072.0,
+      "used_mib": 11898.671875
+    },
+    "core_frequency": [
+      {
+        "rc": 0,
+        "mhz": 1650
+      },
+      {
+        "rc": 0,
+        "mhz": 1650
+      }
+    ],
+    "power": {
+      "rc": 0,
+      "watts": 287.1
+    },
+    "fd_candidates": [],
+    "unreadable_proc_pids": [],
+    "state": "busy",
+    "reasons": [
+      "driver reports NPU processes"
+    ]
+  },
+  "peak_flops": 378470400000000.0,
+  "peak_bandwidth_bytes_per_s": 1600000000000.0,
+  "peak_basis": "950PR 28 Cube x 1650 MHz x 4096 MAC/cycle x 2; HBM 1.6 TB/s",
+  "mbu_basis": "effective minimum tensor I/O from Op.eval_roofline; not measured HBM traffic",
+  "source_sha256": {
+    "TileOPs-ascend950/src/tileops/ops/attention/gqa/dense_bwd.py": "24c8688d227d5dce5c4788e8b81db643b558d5477dd6fce35db25fe29284f5e3",
+    "TileOPs-ascend950/src/tileops/kernels/ascend/attention/gqa_dense_bwd.py": "7d05ea8873d54d9f3936daaf3f0ed29505fadf340d776ef81b8eca35c2077527",
+    "TileOPs-ascend950/src/tileops/kernels/ascend/attention/gqa_dense_bwd_impl.py": "a8330b660a8ffd50018f15c3eb90a017bcb93c6a34623eb8096c34987b39895e",
+    "TileOPs-ascend950/workloads/attention/gqa/dense_bwd.py": "5503391efab2556232e803ce964e2e93e65c9c61445da04b5075f0291d322c2c",
+    "TileOPs-ascend950/src/tileops/manifest/spec/attention.yaml": "0c948d601ffa22540ad3e54d86ba86d0d403b315d73ed1f6ce812765d13f331b",
+    "TileOPs-ascend950/benchmarks/ops/bench_gqa_dense_bwd.py": "1f19c9a133c2249911779617200e18ef6ad26d4c6a56e097d19b5a4c5ee2a343",
+    "TileOPs-ascend950/benchmarks/ascend/profile_parser.py": "f68c6dea22a4bb1b2c6998ee960edae244b1abc19dfa621f65be0206a83ba1a6",
+    "TileOPs-ascend950/benchmarks/ascend/timing.py": "77c20d3d2c26d3d5da0ab8348e23dc6277e55c84c1a7e03e2301b7a29823e7db"
+  }
+}

@@ -2,6 +2,7 @@ from tileops.ops.attention.dsa import DSADecodeWithKVCacheFwdOp, DSAPagedFwdOp
 from tileops.ops.attention.fp8_lightning_indexer import FP8LightningIndexerFwdOp
 from tileops.ops.attention.gqa.bwd import GQABwdOp
 from tileops.ops.attention.gqa.dense import GQADenseFwdOp, GQADenseWithLSEFwdOp
+from tileops.ops.attention.gqa.dense_bwd import GQADenseBwdOp
 from tileops.ops.attention.gqa.paged import GQAPagedFwdOp
 from tileops.ops.attention.gqa.prefill_paged_kv_append import (
     GQAPrefillPagedWithKVCacheFwdOp,
@@ -29,6 +30,7 @@ __all__ = [
     "DSAPagedFwdOp",
     "FP8LightningIndexerFwdOp",
     "GQABwdOp",
+    "GQADenseBwdOp",
     "GQADenseFwdOp",
     "GQADenseWithLSEFwdOp",
     "GQAPagedFwdOp",

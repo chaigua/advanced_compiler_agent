@@ -1,0 +1,30 @@
+op: GQADenseBwdOp
+owner: liqianrui
+category: other
+source_commit: 7431a58ecb83f3101344b8627e7d99bb70cca160
+kernel_commit: d087f67fab78cf3278dde26f7d66d47cc6197a6a
+correctness:
+  pass: true
+  cases: 20
+  detail: 16 个正式用例及 4 个边界用例通过 NPU FP32 数学参考校验
+precision:
+  pass: false
+  metric: rel_err
+  threshold: null
+  worst: null
+  status: not_collected
+  detail: 未采集独立 GPU–NPU 精度实验；NPU 数值验证见 correctness
+perf:
+  mfu: 0.6222096697636191
+  mbu: 0.3860530665018463
+  target: 0.9
+  met: false
+  formal: false
+  aggregation: 每例三轮中位数，再对 16 例取算术平均
+  mbu_basis: Manifest 最小输入输出字节数的有效 MBU，非 HBM 计数器实测
+  weighted_mfu: 0.7129890657843205
+  weighted_mbu: 0.2806770581093201
+  clock_locked: false
+verdict: failed
+reason: MFU 62.22% 未达 90%；H200 公开结果仅覆盖 8 个 BF16 用例，未满足全部用例持平；本轮为未锁频诊断采样。
+report: 验收报告.md

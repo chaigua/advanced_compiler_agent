@@ -13,6 +13,7 @@ from workloads.attention.gqa.dense import (
     GQADensePrefillCall,
     GQADenseWithLSECall,
 )
+from workloads.attention.gqa.dense_bwd import GQADenseBwdCall
 from workloads.attention.gqa.paged import GQAPagedCall
 from workloads.attention.gqa.prefill_paged_kv_append import (
     GQAPrefillPagedWithKVCacheFwdCall,
@@ -76,6 +77,7 @@ ENTRIES = {
     ),
     "MergeAttentionStatesFwdOp": Entry(MergeAttentionStatesCall, count_copies=True),
     "GQABwdOp": Entry(GQABwdCall),
+    "GQADenseBwdOp": Entry(GQADenseBwdCall, count_copies=True),
     "GQADenseFwdOp": Entry(_gqa_dense_workload, count_copies=True),
     "GQADenseWithLSEFwdOp": Entry(GQADenseWithLSECall),
     "GQAVarlenFwdOp": Entry(_gqa_varlen_workload),

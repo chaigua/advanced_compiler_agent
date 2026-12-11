@@ -1,0 +1,569 @@
+{
+  "aggregation": "median of three trial medians; arithmetic mean over 16 cases is the headline; weighted values shown separately",
+  "formal": false,
+  "aggregate": {
+    "repository-baseline": {
+      "mean_case_mfu": 0.039144709381262854,
+      "mean_case_effective_mbu": 0.023397716055688595,
+      "total_us": 87788.01000000001,
+      "weighted_mfu": 0.046536663024495474,
+      "weighted_effective_mbu": 0.01831973910788045
+    },
+    "tileops": {
+      "mean_case_mfu": 0.6222096697636191,
+      "mean_case_effective_mbu": 0.3860530665018463,
+      "total_us": 5729.907,
+      "weighted_mfu": 0.7129890657843205,
+      "weighted_effective_mbu": 0.2806770581093201
+    },
+    "speedup_total": 15.321018299249884,
+    "verified_case_count": 14,
+    "verified_speedup_total": 15.36646677607671
+  },
+  "cases": [
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2119.2690000000002,
+        2119.267,
+        2118.689
+      ],
+      "median_us": 2119.267,
+      "min_us": 2111.695,
+      "max_us": 2181.526,
+      "flops": 21474836480.0,
+      "io_bytes": 84148224.0,
+      "mfu": 0.026773939074748745,
+      "effective_mbu": 0.024816429454146176
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        102.54299999999999,
+        105.33800000000001,
+        103.40299999999999
+      ],
+      "median_us": 103.40299999999999,
+      "min_us": 101.26400000000001,
+      "max_us": 158.333,
+      "flops": 21474836480.0,
+      "io_bytes": 84148224.0,
+      "mfu": 0.5487377111024394,
+      "effective_mbu": 0.5086181251994623
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2118.7140000000004,
+        2117.8740000000003,
+        2113.6279999999997
+      ],
+      "median_us": 2117.8740000000003,
+      "min_us": 2113.537,
+      "max_us": 2118.7459999999996,
+      "flops": 21474836480.0,
+      "io_bytes": 84148224.0,
+      "mfu": 0.026791549233394215,
+      "effective_mbu": 0.024832752090067682
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        111.645,
+        159.473,
+        109.696
+      ],
+      "median_us": 111.645,
+      "min_us": 108.75,
+      "max_us": 164.03300000000002,
+      "flops": 21474836480.0,
+      "io_bytes": 84148224.0,
+      "mfu": 0.5082280938790411,
+      "effective_mbu": 0.4710702673653097
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-long-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        9196.203000000001,
+        9209.118,
+        9194.903
+      ],
+      "median_us": 9196.203000000001,
+      "min_us": 9192.513,
+      "max_us": 9219.45,
+      "flops": 171798691840.0,
+      "io_bytes": 168296448.0,
+      "mfu": 0.04936048109518725,
+      "effective_mbu": 0.011437903230278844
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-long-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        560.5980000000001,
+        565.821,
+        560.926
+      ],
+      "median_us": 560.926,
+      "min_us": 560.199,
+      "max_us": 668.393,
+      "flops": 171798691840.0,
+      "io_bytes": 168296448.0,
+      "mfu": 0.8092493561165008,
+      "effective_mbu": 0.18752077814185827
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-long-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        8196.322,
+        8197.16,
+        8197.060000000001
+      ],
+      "median_us": 8197.060000000001,
+      "min_us": 8167.196000000001,
+      "max_us": 8257.954,
+      "flops": 171798691840.0,
+      "io_bytes": 168296448.0,
+      "mfu": 0.055377050348418125,
+      "effective_mbu": 0.012832073938704851
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-long-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        592.734,
+        589.7099999999999,
+        589.4319999999999
+      ],
+      "median_us": 589.7099999999999,
+      "min_us": 582.394,
+      "max_us": 712.072,
+      "flops": 171798691840.0,
+      "io_bytes": 168296448.0,
+      "mfu": 0.7697495452493672,
+      "effective_mbu": 0.1783678079055807
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2031.238,
+        2035.727,
+        2031.0030000000002
+      ],
+      "median_us": 2031.238,
+      "min_us": 2028.0680000000002,
+      "max_us": 2037.242,
+      "flops": 21474836480.0,
+      "io_bytes": 75759616.0,
+      "mfu": 0.027934257601091323,
+      "effective_mbu": 0.023310788789890693
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        100.536,
+        101.12,
+        100.194
+      ],
+      "median_us": 100.536,
+      "min_us": 98.791,
+      "max_us": 148.571,
+      "flops": 21474836480.0,
+      "io_bytes": 75759616.0,
+      "mfu": 0.5643861456704617,
+      "effective_mbu": 0.47097318373517943
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2037.5200000000002,
+        2037.6120000000003,
+        2039.3319999999999
+      ],
+      "median_us": 2037.6120000000003,
+      "min_us": 2035.0839999999998,
+      "max_us": 2040.7320000000002,
+      "flops": 21474836480.0,
+      "io_bytes": 75759616.0,
+      "mfu": 0.02784687444966242,
+      "effective_mbu": 0.023237868642312663
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        105.604,
+        107.482,
+        105.191
+      ],
+      "median_us": 105.604,
+      "min_us": 104.65,
+      "max_us": 110.33,
+      "flops": 21474836480.0,
+      "io_bytes": 75759616.0,
+      "mfu": 0.5373009122867083,
+      "effective_mbu": 0.44837089504185446
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-long-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        9039.033,
+        9034.744999999999,
+        9036.118999999999
+      ],
+      "median_us": 9036.118999999999,
+      "min_us": 9011.0,
+      "max_us": 9045.004,
+      "flops": 171798691840.0,
+      "io_bytes": 151519232.0,
+      "mfu": 0.050234952010813974,
+      "effective_mbu": 0.010480109879031032
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-long-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        528.223,
+        527.7239999999999,
+        530.237
+      ],
+      "median_us": 528.223,
+      "min_us": 526.7180000000001,
+      "max_us": 533.926,
+      "flops": 171798691840.0,
+      "io_bytes": 151519232.0,
+      "mfu": 0.859351077724757,
+      "effective_mbu": 0.17927943311820954
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-long-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        8365.567000000001,
+        8366.414999999999,
+        8377.519
+      ],
+      "median_us": 8366.414999999999,
+      "min_us": 8350.005,
+      "max_us": 8403.833,
+      "flops": 171798691840.0,
+      "io_bytes": 151519232.0,
+      "mfu": 0.05425609467484034,
+      "effective_mbu": 0.011319008201242707
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-long-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        591.47,
+        592.9250000000001,
+        591.212
+      ],
+      "median_us": 591.47,
+      "min_us": 590.277,
+      "max_us": 593.7900000000001,
+      "flops": 171798691840.0,
+      "io_bytes": 151519232.0,
+      "mfu": 0.7674590500431201,
+      "effective_mbu": 0.16010874600571456
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-mha-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2137.2870000000003,
+        2134.809,
+        2142.645
+      ],
+      "median_us": 2137.2870000000003,
+      "min_us": 2130.161,
+      "max_us": 2143.57,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.026548201313686712,
+      "effective_mbu": 0.039325518753447704
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-mha-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        133.98,
+        140.209,
+        134.516
+      ],
+      "median_us": 134.516,
+      "min_us": 133.67000000000002,
+      "max_us": 141.72899999999998,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.42181692542987853,
+      "effective_mbu": 0.6248321389277112
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-mha-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2147.64,
+        2133.768,
+        2146.2279999999996
+      ],
+      "median_us": 2146.2279999999996,
+      "min_us": 2131.772,
+      "max_us": 2262.6879999999996,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.02643760380589832,
+      "effective_mbu": 0.03916169204762961
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-short-mha-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        133.79399999999998,
+        135.797,
+        132.679
+      ],
+      "median_us": 133.79399999999998,
+      "min_us": 132.58100000000002,
+      "max_us": 137.084,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.42409319955398256,
+      "effective_mbu": 0.62820395533432
+    },
+    {
+      "correctness_backed": false,
+      "case": "llama-8b-long-mha-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        9527.491,
+        9486.106,
+        9530.86
+      ],
+      "median_us": 9527.491,
+      "min_us": 9484.027,
+      "max_us": 9551.196,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.047644128378500114,
+      "effective_mbu": 0.017643662953866872
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-long-mha-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        622.7049999999999,
+        625.559,
+        623.3610000000001
+      ],
+      "median_us": 623.3610000000001,
+      "min_us": 621.795,
+      "max_us": 625.952,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.7281960281907341,
+      "effective_mbu": 0.2696669185271455
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-long-mha-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        8504.772,
+        8507.11,
+        8511.937
+      ],
+      "median_us": 8507.11,
+      "min_us": 8498.898000000001,
+      "max_us": 8530.466,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.05335877922455502,
+      "effective_mbu": 0.019759923170148262
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-8b-long-mha-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        623.316,
+        623.771,
+        625.725
+      ],
+      "median_us": 623.771,
+      "min_us": 622.432,
+      "max_us": 626.505,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.7277173904028952,
+      "effective_mbu": 0.26948966848410716
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-mha-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2129.6719999999996,
+        2126.062,
+        2127.084
+      ],
+      "median_us": 2127.084,
+      "min_us": 2122.577,
+      "max_us": 2157.727,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.026675545272836214,
+      "effective_mbu": 0.03951415176833637
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-mha-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        133.554,
+        135.786,
+        135.435
+      ],
+      "median_us": 135.435,
+      "min_us": 133.09,
+      "max_us": 195.03799999999998,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.4189546685947173,
+      "effective_mbu": 0.6205923136559973
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-mha-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        2127.301,
+        2125.1259999999997,
+        2132.656
+      ],
+      "median_us": 2127.301,
+      "min_us": 2121.929,
+      "max_us": 2212.4139999999998,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.02667282417538728,
+      "effective_mbu": 0.03951012104069898
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-short-mha-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        134.92299999999997,
+        195.923,
+        133.539
+      ],
+      "median_us": 134.92299999999997,
+      "min_us": 132.607,
+      "max_us": 206.38799999999998,
+      "flops": 21474836480.0,
+      "io_bytes": 134479872.0,
+      "mfu": 0.42054449976005237,
+      "effective_mbu": 0.6229473106883187
+    },
+    {
+      "correctness_backed": false,
+      "case": "llama-70b-long-mha-float16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        9380.687,
+        9422.067000000001,
+        9426.75
+      ],
+      "median_us": 9422.067000000001,
+      "min_us": 9366.577,
+      "max_us": 9450.707,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.04817722102050477,
+      "effective_mbu": 0.01784107882060274
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-long-mha-float16",
+      "implementation": "tileops",
+      "trial_us": [
+        624.9169999999999,
+        628.919,
+        626.7620000000001
+      ],
+      "median_us": 626.7620000000001,
+      "min_us": 624.565,
+      "max_us": 703.4789999999999,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.7242446165035601,
+      "effective_mbu": 0.2682036243422543
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-long-mha-bfloat16",
+      "implementation": "repository-baseline",
+      "trial_us": [
+        8690.11,
+        8706.861,
+        8691.654
+      ],
+      "median_us": 8691.654,
+      "min_us": 8686.101,
+      "max_us": 8753.536,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.05222584842068084,
+      "effective_mbu": 0.01934037411061232
+    },
+    {
+      "correctness_backed": true,
+      "case": "llama-70b-long-mha-bfloat16",
+      "implementation": "tileops",
+      "trial_us": [
+        625.8280000000001,
+        623.6800000000001,
+        626.955
+      ],
+      "median_us": 625.8280000000001,
+      "min_us": 623.51,
+      "max_us": 693.203,
+      "flops": 171798691840.0,
+      "io_bytes": 268959744.0,
+      "mfu": 0.7253254957096907,
+      "effective_mbu": 0.2686038975565171
+    }
+  ]
+}

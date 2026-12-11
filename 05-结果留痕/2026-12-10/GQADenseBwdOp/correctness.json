@@ -1,0 +1,132 @@
+{
+  "operator": "GQADenseBwdOp",
+  "kernel_commit": "d087f67fab78cf3278dde26f7d66d47cc6197a6a",
+  "reference": "FP32 dense attention autograd, rounded once to output dtype; computed on NPU",
+  "formal_cases": 16,
+  "additional_cases": 4,
+  "passed": 20,
+  "cases": [
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-short-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00781
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-short-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0625
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-long-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00391
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-long-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0625
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-short-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00781
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-short-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0625
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-long-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00781
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-long-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0625
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-short-mha-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00391
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-short-mha-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0312
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-long-mha-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00195
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-8b-long-mha-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0312
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-short-mha-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00391
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-short-mha-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0312
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-long-mha-float16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00391
+    },
+    {
+      "name": "test_gqa_dense_bwd[llama-70b-long-mha-bfloat16]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0312
+    },
+    {
+      "name": "test_gqa_dense_bwd_irregular[64-dtype0-True-None--1]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0312
+    },
+    {
+      "name": "test_gqa_dense_bwd_irregular[24-dtype1-False-2.0-11]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.000977
+    },
+    {
+      "name": "test_gqa_dense_bwd_irregular[64-dtype2-True-None-32]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.0312
+    },
+    {
+      "name": "test_gqa_dense_bwd_irregular[64-dtype3-True-3.0--1]",
+      "passed": true,
+      "checked_outputs": 3,
+      "max_abs_error": 0.00391
+    }
+  ],
+  "policy": "FP16 atol=0.005, rtol=0.001; BF16 atol=rtol=0.016; irregular/capped/windowed path atol=max(0.012,dtype floor), rtol=0.03; elementwise atol+rtol*abs(reference)",
+  "gpu_npu_precision": "not collected"
+}

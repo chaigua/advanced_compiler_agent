@@ -1,0 +1,73 @@
+{
+  "excluded_from_verified_ratios": [
+    "llama-8b-long-mha-float16",
+    "llama-70b-long-mha-float16"
+  ],
+  "observed_failures": [
+    {
+      "case": "llama-8b-long-mha-float16",
+      "trial": 0,
+      "detail": "repository-baseline: Tensor-likes are not close!\n\nMismatched elements: 1 / 16777216 (0.0%)\nGreatest absolute difference: 0.00574493408203125 at index (1, 0, 26, 97) (up to 0.005 allowed)\nGreatest relative difference: inf at index (1, 0, 26, 97) (up to 0.001 allowed)"
+    },
+    {
+      "case": "llama-8b-long-mha-float16",
+      "trial": 1,
+      "detail": "repository-baseline: Tensor-likes are not close!\n\nMismatched elements: 1 / 16777216 (0.0%)\nGreatest absolute difference: 0.00574493408203125 at index (1, 0, 26, 97) (up to 0.005 allowed)\nGreatest relative difference: inf at index (1, 0, 26, 97) (up to 0.001 allowed)"
+    },
+    {
+      "case": "llama-8b-long-mha-float16",
+      "trial": 2,
+      "detail": "repository-baseline: Tensor-likes are not close!\n\nMismatched elements: 1 / 16777216 (0.0%)\nGreatest absolute difference: 0.00574493408203125 at index (1, 0, 26, 97) (up to 0.005 allowed)\nGreatest relative difference: inf at index (1, 0, 26, 97) (up to 0.001 allowed)"
+    }
+  ],
+  "diagnostic_trial_status": [
+    {
+      "case": "llama-8b-long-mha-float16",
+      "trial": 0,
+      "correctness": {
+        "status": "failed",
+        "detail": "repository-baseline: Tensor-likes are not close!\n\nMismatched elements: 1 / 16777216 (0.0%)\nGreatest absolute difference: 0.00574493408203125 at index (1, 0, 26, 97) (up to 0.005 allowed)\nGreatest relative difference: inf at index (1, 0, 26, 97) (up to 0.001 allowed)"
+      }
+    },
+    {
+      "case": "llama-8b-long-mha-float16",
+      "trial": 1,
+      "correctness": {
+        "status": "failed",
+        "detail": "repository-baseline: Tensor-likes are not close!\n\nMismatched elements: 1 / 16777216 (0.0%)\nGreatest absolute difference: 0.00574493408203125 at index (1, 0, 26, 97) (up to 0.005 allowed)\nGreatest relative difference: inf at index (1, 0, 26, 97) (up to 0.001 allowed)"
+      }
+    },
+    {
+      "case": "llama-8b-long-mha-float16",
+      "trial": 2,
+      "correctness": {
+        "status": "failed",
+        "detail": "repository-baseline: Tensor-likes are not close!\n\nMismatched elements: 1 / 16777216 (0.0%)\nGreatest absolute difference: 0.00574493408203125 at index (1, 0, 26, 97) (up to 0.005 allowed)\nGreatest relative difference: inf at index (1, 0, 26, 97) (up to 0.001 allowed)"
+      }
+    },
+    {
+      "case": "llama-70b-long-mha-float16",
+      "trial": 0,
+      "correctness": {
+        "status": "passed-this-trial",
+        "max_abs_err": 0.0048828125
+      }
+    },
+    {
+      "case": "llama-70b-long-mha-float16",
+      "trial": 1,
+      "correctness": {
+        "status": "passed-this-trial",
+        "max_abs_err": 0.0048828125
+      }
+    },
+    {
+      "case": "llama-70b-long-mha-float16",
+      "trial": 2,
+      "correctness": {
+        "status": "passed-this-trial",
+        "max_abs_err": 0.0048828125
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ from workloads.attention.gqa.dense import (
     dense_gqa_logits,
     dense_gqa_ref,
 )
+from workloads.attention.gqa.dense_bwd import GQADenseBwdCall, GQADenseBwdWorkload
 from workloads.attention.gqa.paged import (
     GQAPagedCall,
     GQAPagedFwdWorkload,
@@ -33,6 +34,8 @@ from workloads.sequence_metadata import make_cu_seqlens
 __all__ = [
     "GQABwdCall",
     "GQABwdWorkload",
+    "GQADenseBwdCall",
+    "GQADenseBwdWorkload",
     "GQADenseDecodeCall",
     "GQADenseDecodeWorkload",
     "GQADensePrefillCall",

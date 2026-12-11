@@ -1,0 +1,42 @@
+GQADenseBwdOp:
+  family: attention
+  status: implemented
+  ref_api: flash_attn_interface._flash_attn_backward
+  # The backward of GQADenseWithLSEFwdOp over a square call. lse is the forward's natural-log
+  # log-sum-exp; a row with lse -inf saw no key and gets zero gradients.
+  signature:
+    forall: {B: Dim, S: Dim, H: Dim, H_kv: Dim, D: Dim, T: "DType[float16 | bfloat16]"}
+    params:
+      is_causal: {type: bool, default: false}
+      window_size_left: {type: int, default: -1}
+      window_size_right: {type: int, default: -1}
+      sm_scale: {type: "float | None", default: null}
+      softcap: {type: "float | None", default: null}
+    inputs:
+      do: {dtype: T, shape: "[B, S, H, D]"}
+      q: {dtype: T, shape: "[B, S, H, D]"}
+      k: {dtype: T, shape: "[B, S, H_kv, D]"}
+      v: {dtype: T, shape: "[B, S, H_kv, D]"}
+      o: {dtype: T, shape: "[B, S, H, D]"}
+      lse: {dtype: float32, shape: "[B, H, S]"}
+    outputs:
+      dq: {dtype: T, shape: "[B, S, H, D]"}
+      dk: {dtype: T, shape: "[B, S, H_kv, D]"}
+      dv: {dtype: T, shape: "[B, S, H_kv, D]"}
+    shape_rules:
+    - "H_kv > 0 and H % H_kv == 0"
+    - "S > 0"
+    - "window_size_left >= -1 and window_size_right >= -1"
+    - "not present(sm_scale) or 0 < sm_scale < inf"
+  workloads:
+  - {B: 4, S: 512, H: 32, D: 128, H_kv: 8, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-8b-short}
+  - {B: 2, S: 2048, H: 32, D: 128, H_kv: 8, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-8b-long}
+  - {B: 2, S: 512, H: 64, D: 128, H_kv: 8, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-70b-short}
+  - {B: 1, S: 2048, H: 64, D: 128, H_kv: 8, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-70b-long}
+  - {B: 4, S: 512, H: 32, D: 128, H_kv: 32, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-8b-short-mha}
+  - {B: 2, S: 2048, H: 32, D: 128, H_kv: 32, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-8b-long-mha}
+  - {B: 2, S: 512, H: 64, D: 128, H_kv: 64, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-70b-short-mha}
+  - {B: 1, S: 2048, H: 64, D: 128, H_kv: 64, is_causal: true, dtype_cases: [{T: float16}, {T: bfloat16}], label: llama-70b-long-mha}
+  roofline:
+    # Five contractions per score; causal halves the scores.
+    flops: "10 * B * H * S * S * D // 2 if is_causal else 10 * B * H * S * S * D"
