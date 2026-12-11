@@ -1,0 +1,73 @@
+{
+  "source_url": "https://github.com/tile-ai/TileOPs-nightly/blob/29dd6aee1a1c925b2345e80f738db2555f8ea984/bench_results.xml",
+  "snapshot_commit": "29dd6aee1a1c925b2345e80f738db2555f8ea984",
+  "source_commit": "34d165d82822d370f329b82c41bd3d33e7bf10cb",
+  "date": "2026-12-09",
+  "environment": {
+    "cuda": "13.2",
+    "driver": "610.57.04",
+    "gpu": "NVIDIA H200",
+    "image": "ghcr.io/tile-ai/tileops-ci-runner:cuda13.2-torch2.14-tilelang0.1.16",
+    "memory_clock_mhz": 3201.0,
+    "mig": "Disabled",
+    "power_limit_w": 700.0,
+    "repeat_ms": 100.0,
+    "sm_clock_max_mhz": 1980.0,
+    "sm_clock_mhz": 1500.0,
+    "tilelang": "0.1.16",
+    "tileops": "0.1.1.dev432+g34d165d82",
+    "torch": "2.14.0+cu132",
+    "warmup_ms": 25.0
+  },
+  "comparison": "published shape/dtype-matched reference; identical input tensors were not verified",
+  "cases": [
+    {
+      "case_id": "mamba2-780m-bfloat16-float32",
+      "implementation": "tileops",
+      "device_busy_ms": 0.018017,
+      "flops": 3234594816.0,
+      "bytes": 52953088.0,
+      "samples": 200,
+      "p10_ms": 0.017729,
+      "p90_ms": 0.018625,
+      "timing": "cupti",
+      "l2_flush": "triton-read-evict-last-2x-l2-held"
+    },
+    {
+      "case_id": "mamba2-2p7b-bfloat16-float32",
+      "implementation": "tileops",
+      "device_busy_ms": 0.051042,
+      "flops": 10781982720.0,
+      "bytes": 175112192.0,
+      "samples": 200,
+      "p10_ms": 0.05053,
+      "p90_ms": 0.052194,
+      "timing": "cupti",
+      "l2_flush": "triton-read-evict-last-2x-l2-held"
+    },
+    {
+      "case_id": "mamba2-780m-seq-idx-bfloat16-float32",
+      "implementation": "tileops",
+      "device_busy_ms": 0.017504,
+      "flops": 3234594816.0,
+      "bytes": 52969472.0,
+      "samples": 200,
+      "p10_ms": 0.017281,
+      "p90_ms": 0.018336,
+      "timing": "cupti",
+      "l2_flush": "triton-read-evict-last-2x-l2-held"
+    },
+    {
+      "case_id": "mamba2-1p3b-float16-float32",
+      "implementation": "tileops",
+      "device_busy_ms": 0.299162,
+      "flops": 69004689408.0,
+      "bytes": 1124335616.0,
+      "samples": 200,
+      "p10_ms": 0.298123,
+      "p90_ms": 0.300107,
+      "timing": "cupti",
+      "l2_flush": "triton-read-evict-last-2x-l2-held"
+    }
+  ]
+}
