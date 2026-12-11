@@ -1,0 +1,41 @@
+{
+  "case_id": "llama-8b-b256-bfloat16",
+  "sample": 0,
+  "round": 0,
+  "version": "optimized",
+  "exporter": "CANN 9.2 msprof",
+  "rows": [
+    {
+      "csv": "/home/db/min-p-mask-newrepo-20261210/paired/profiles/llama-8b-b256-bfloat16/optimized-round-0/sample-0/l00970450_2286913_20261210174427970_ascend_pt/PROF_000126_20261210174427989_02286913LIOAGKED/mindstudio_profiler_output/op_summary_20261210174711.csv",
+      "metrics": {
+        "Op Name": "main_kernel",
+        "Task Type": "AI_VECTOR_CORE",
+        "Task Start Time(us)": "1796895868164392.020\t",
+        "Task Duration(us)": "49.800",
+        "Task Wait Time(us)": "0",
+        "aicore_time(us)": "0.0",
+        "aic_mac_time(us)": "0.0",
+        "aic_mac_ratio": "0.0",
+        "aic_scalar_time(us)": "0.0",
+        "aic_scalar_ratio": "0.0",
+        "aic_mte1_time(us)": "0.0",
+        "aic_mte1_ratio": "0.0",
+        "aic_mte2_time(us)": "0.0",
+        "aic_mte2_ratio": "0.0",
+        "aic_mte3_time(us)": "0.0",
+        "aic_mte3_ratio": "0.0",
+        "aic_fixpipe_time(us)": "0.0",
+        "aic_fixpipe_ratio": "0.0",
+        "aiv_time(us)": "49.5",
+        "aiv_vec_time(us)": "7.991",
+        "aiv_vec_ratio": "0.161",
+        "aiv_scalar_time(us)": "1.808",
+        "aiv_scalar_ratio": "0.037",
+        "aiv_mte2_time(us)": "42.303",
+        "aiv_mte2_ratio": "0.855",
+        "aiv_mte3_time(us)": "13.092",
+        "aiv_mte3_ratio": "0.264"
+      }
+    }
+  ]
+}

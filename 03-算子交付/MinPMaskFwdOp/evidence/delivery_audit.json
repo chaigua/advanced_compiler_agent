@@ -1,0 +1,11 @@
+{
+  "benchmark_command_exit_code": 0,
+  "correctness_command_exit_code": 0,
+  "cases": 8,
+  "samples": 240,
+  "npu_correctness_tests": 29,
+  "submitted_kernel_matches_measured_sha256": true,
+  "snapshot_matches_active_kernel": true,
+  "dispatcher_and_compute_asts_match_optimized_source": true,
+  "gpu_npu_precision": "not_requested"
+}

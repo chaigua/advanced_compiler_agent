@@ -1,0 +1,262 @@
+{
+  "statistic": "sum of case medians; utilization = sum(work) / sum(case median time) / peak",
+  "mfu_basis": "semantic operations / FP32 Vector reference peak (23.6544e12 ops/s)",
+  "mbu_basis": "repository interface bytes / 1.6e12 bytes/s; effective estimate, not physical HBM utilization",
+  "cases": [
+    {
+      "case_id": "llama-8b-b1-bfloat16",
+      "batch": 1,
+      "vocab": 128256,
+      "dtype": "bfloat16",
+      "flops": 256514,
+      "bytes": 513028,
+      "speedup": 3.6104981611501166,
+      "baseline": {
+        "median_us": 10.799,
+        "mean_us": 10.702866666666667,
+        "min_us": 9.344999999999999,
+        "max_us": 12.085,
+        "samples": 15,
+        "mfu": 0.0010041893133643526,
+        "mbu": 0.02969186961755718
+      },
+      "optimized": {
+        "median_us": 2.991,
+        "mean_us": 2.9792666666666667,
+        "min_us": 2.6710000000000003,
+        "max_us": 3.4090000000000003,
+        "samples": 15,
+        "mfu": 0.0036256236693485936,
+        "mbu": 0.10720244065529923
+      },
+      "h200_us": 3.712,
+      "h200_over_npu": 1.241056502841859
+    },
+    {
+      "case_id": "llama-8b-b1-float32",
+      "batch": 1,
+      "vocab": 128256,
+      "dtype": "float32",
+      "flops": 256514,
+      "bytes": 1026052,
+      "speedup": 2.941496598639456,
+      "baseline": {
+        "median_us": 10.81,
+        "mean_us": 10.629533333333333,
+        "min_us": 9.376000000000001,
+        "max_us": 11.767,
+        "samples": 15,
+        "mfu": 0.0010031674741000597,
+        "mbu": 0.05932308048103608
+      },
+      "optimized": {
+        "median_us": 3.675,
+        "mean_us": 3.819466666666667,
+        "min_us": 3.3579999999999997,
+        "max_us": 4.717,
+        "samples": 15,
+        "mfu": 0.0029508137129310597,
+        "mbu": 0.1744986394557823
+      },
+      "h200_us": 3.776,
+      "h200_over_npu": 1.0274829931972789
+    },
+    {
+      "case_id": "llama-8b-b64-bfloat16",
+      "batch": 64,
+      "vocab": 128256,
+      "dtype": "bfloat16",
+      "flops": 16416896,
+      "bytes": 32833792,
+      "speedup": 2.646694429984383,
+      "baseline": {
+        "median_us": 50.842999999999996,
+        "mean_us": 50.93053333333334,
+        "min_us": 49.998,
+        "max_us": 52.328,
+        "samples": 15,
+        "mfu": 0.013650480602666744,
+        "mbu": 0.40361741045965027
+      },
+      "optimized": {
+        "median_us": 19.21,
+        "mean_us": 19.079800000000002,
+        "min_us": 17.855,
+        "max_us": 19.509,
+        "samples": 15,
+        "mfu": 0.036128650977687936,
+        "mbu": 1.068251952108277
+      },
+      "h200_us": 13.088000000000001,
+      "h200_over_npu": 0.6813118167621031
+    },
+    {
+      "case_id": "llama-8b-b256-float16",
+      "batch": 256,
+      "vocab": 128256,
+      "dtype": "float16",
+      "flops": 65667584,
+      "bytes": 131335168,
+      "speedup": 3.844821047168493,
+      "baseline": {
+        "median_us": 192.614,
+        "mean_us": 192.8654,
+        "min_us": 191.388,
+        "max_us": 196.05100000000002,
+        "samples": 15,
+        "mfu": 0.014412895953178594,
+        "mbu": 0.4261605075435846
+      },
+      "optimized": {
+        "median_us": 50.097,
+        "mean_us": 50.02826666666667,
+        "min_us": 49.499,
+        "max_us": 50.547000000000004,
+        "samples": 15,
+        "mfu": 0.05541500571143064,
+        "mbu": 1.638510888875581
+      },
+      "h200_us": null,
+      "h200_over_npu": null
+    },
+    {
+      "case_id": "llama-8b-b256-bfloat16",
+      "batch": 256,
+      "vocab": 128256,
+      "dtype": "bfloat16",
+      "flops": 65667584,
+      "bytes": 131335168,
+      "speedup": 3.910720448224762,
+      "baseline": {
+        "median_us": 192.64600000000002,
+        "mean_us": 192.719,
+        "min_us": 190.799,
+        "max_us": 194.866,
+        "samples": 15,
+        "mfu": 0.01441050185898249,
+        "mbu": 0.4260897189663943
+      },
+      "optimized": {
+        "median_us": 49.260999999999996,
+        "mean_us": 49.25833333333333,
+        "min_us": 48.727,
+        "max_us": 49.705,
+        "samples": 15,
+        "mfu": 0.05635544428910377,
+        "mbu": 1.6663177767402204
+      },
+      "h200_us": 36.769000000000005,
+      "h200_over_npu": 0.7464119689003473
+    },
+    {
+      "case_id": "qwen3-235b-b128-bfloat16",
+      "batch": 128,
+      "vocab": 151936,
+      "dtype": "bfloat16",
+      "flops": 38895872,
+      "bytes": 77791744,
+      "speedup": 3.652032925916687,
+      "baseline": {
+        "median_us": 117.128,
+        "mean_us": 116.87926666666667,
+        "min_us": 115.10900000000001,
+        "max_us": 118.25,
+        "samples": 15,
+        "mfu": 0.014038827836553403,
+        "mbu": 0.415100061471211
+      },
+      "optimized": {
+        "median_us": 32.072,
+        "mean_us": 32.031000000000006,
+        "min_us": 31.645,
+        "max_us": 32.330999999999996,
+        "samples": 15,
+        "mfu": 0.05127026150036875,
+        "mbu": 1.5159590920429036
+      },
+      "h200_us": 22.512500000000003,
+      "h200_over_npu": 0.7019362683961088
+    },
+    {
+      "case_id": "deepseek-v3-b17-bfloat16",
+      "batch": 17,
+      "vocab": 129280,
+      "dtype": "bfloat16",
+      "flops": 4395554,
+      "bytes": 8791108,
+      "speedup": 3.342411812961444,
+      "baseline": {
+        "median_us": 20.372,
+        "mean_us": 20.105266666666665,
+        "min_us": 18.971999999999998,
+        "max_us": 21.174,
+        "samples": 15,
+        "mfu": 0.009121536824427127,
+        "mbu": 0.2697056008246613
+      },
+      "optimized": {
+        "median_us": 6.095,
+        "mean_us": 6.186266666666667,
+        "min_us": 5.917999999999999,
+        "max_us": 6.8580000000000005,
+        "samples": 15,
+        "mfu": 0.030487932434328045,
+        "mbu": 0.9014671862182116
+      },
+      "h200_us": 6.848,
+      "h200_over_npu": 1.123543888433142
+    },
+    {
+      "case_id": "llama2-7b-b100-float16",
+      "batch": 100,
+      "vocab": 32000,
+      "dtype": "float16",
+      "flops": 6400200,
+      "bytes": 12800400,
+      "speedup": 3.977185705169113,
+      "baseline": {
+        "median_us": 24.929,
+        "mean_us": 24.966133333333335,
+        "min_us": 24.410999999999998,
+        "max_us": 25.755,
+        "samples": 15,
+        "mfu": 0.01085367345859644,
+        "mbu": 0.32092141682377956
+      },
+      "optimized": {
+        "median_us": 6.268,
+        "mean_us": 6.854733333333333,
+        "min_us": 6.0200000000000005,
+        "max_us": 14.985,
+        "samples": 15,
+        "mfu": 0.04316707492810317,
+        "mbu": 1.2763640714741544
+      },
+      "h200_us": 5.824,
+      "h200_over_npu": 0.9291640076579452
+    }
+  ],
+  "aggregate": {
+    "baseline": {
+      "sum_median_us": 620.141,
+      "mfu": 0.01349484383228801,
+      "mbu": 0.39953258613766873
+    },
+    "optimized": {
+      "sum_median_us": 169.66899999999998,
+      "mfu": 0.04932371823373108,
+      "mbu": 1.4602934979283195
+    },
+    "speedup": 3.655004744532001,
+    "latency_reduction": 0.7264025439375884
+  },
+  "h200_reference_only": {
+    "source_commit": "34d165d82822d370f329b82c41bd3d33e7bf10cb",
+    "matched_cases": 7,
+    "missing_cases": [
+      "llama-8b-b256-float16"
+    ],
+    "same_input_replay": false,
+    "npu_no_slower_count": 3
+  }
+}

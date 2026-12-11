@@ -1,0 +1,125 @@
+{
+  "scope": "NPU versus same-device independent PyTorch reference; GPU comparison excluded by user",
+  "cases": 29,
+  "passed": 29,
+  "failed": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "name": "test_min_p_mask_fwd[1-128256-dtype0]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[1-128256-dtype1]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[64-128256-dtype2]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[256-128256-dtype3]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[256-128256-dtype4]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[128-151936-dtype5]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[17-129280-dtype6]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[100-32000-dtype7]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[4-513-dtype8]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[4-513-dtype9]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_fwd[4-513-dtype10]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_original_rows[dtype0]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_original_rows[dtype1]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_original_rows[dtype2]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_nonfinite[32000]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_nonfinite[512]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_nonfinite[4099]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_retained_bits[dtype0-storage0-31745-15360--32768]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_retained_bits[dtype1-storage1-32641-16256--32768]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_retained_bits[dtype2-storage2-2141266757-1065353216--2147483648]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dispatch_tails_and_thresholds[8-4099-dtype0]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dispatch_tails_and_thresholds[17-8193-dtype1]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dispatch_tails_and_thresholds[64-128257-dtype2]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dispatch_tails_and_thresholds[65-98305-dtype3]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dispatch_tails_and_thresholds[65-131073-dtype4]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dispatch_tails_and_thresholds[65-513-dtype5]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dynamic_empty_and_strided[dtype0]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dynamic_empty_and_strided[dtype1]",
+      "status": "passed"
+    },
+    {
+      "name": "test_min_p_mask_dynamic_empty_and_strided[dtype2]",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "status": "not_requested",
+  "gpu_npu_comparison_performed": false,
+  "reason": "User requested published official H200 performance references and excluded a fresh GPU-NPU correctness/precision comparison.",
+  "npu_correctness_evidence": "../tests/ and ../evidence/correctness.json",
+  "official_h200_reference": "../perf/h200_reference.json"
+}

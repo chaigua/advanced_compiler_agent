@@ -1,0 +1,114 @@
+{
+  "source": "https://github.com/tile-ai/TileOPs-nightly/blob/29dd6aee1a1c925b2345e80f738db2555f8ea984/bench_results.xml",
+  "snapshot_commit": "29dd6aee1a1c925b2345e80f738db2555f8ea984",
+  "source_commit": "34d165d82822d370f329b82c41bd3d33e7bf10cb",
+  "run_date": "2026-12-09",
+  "environment": {
+    "cuda": "13.2",
+    "driver": "610.57.04",
+    "gpu": "NVIDIA H200",
+    "image": "ghcr.io/tile-ai/tileops-ci-runner:cuda13.2-torch2.14-tilelang0.1.16",
+    "memory_clock_mhz": 3201.0,
+    "mig": "Disabled",
+    "power_limit_w": 700.0,
+    "repeat_ms": 100.0,
+    "sm_clock_max_mhz": 1980.0,
+    "sm_clock_mhz": 1500.0,
+    "tilelang": "0.1.16",
+    "tileops": "0.1.1.dev432+g34d165d82",
+    "torch": "2.14.0+cu132",
+    "warmup_ms": 25.0
+  },
+  "bench_results_sha256": "139be4115e1f219f9ba6134b3bcfd9018302b263ae5364f1a9cd9bbe177f4fa0",
+  "matched_case_count": 7,
+  "comparison_scope": "Published H200 same shape/dtype reference; inputs were not replayed on NPU. GPU-NPU precision excluded by user.",
+  "missing_cases": [
+    "llama-8b-b256-float16"
+  ],
+  "cases": [
+    {
+      "case_id": "llama-8b-b1-bfloat16",
+      "device_busy_ms": 0.003712,
+      "p10_ms": 0.003648,
+      "p90_ms": 0.003936,
+      "n_samples": 200,
+      "flops": 256514,
+      "bytes": 513028,
+      "timer": "cupti",
+      "cache_policy": "triton-read-evict-last-2x-l2-held",
+      "sm_clock_mhz": 1499.14
+    },
+    {
+      "case_id": "llama-8b-b1-float32",
+      "device_busy_ms": 0.003776,
+      "p10_ms": 0.003712,
+      "p90_ms": 0.004,
+      "n_samples": 200,
+      "flops": 256514,
+      "bytes": 1026052,
+      "timer": "cupti",
+      "cache_policy": "triton-read-evict-last-2x-l2-held",
+      "sm_clock_mhz": 1499.13
+    },
+    {
+      "case_id": "llama-8b-b64-bfloat16",
+      "device_busy_ms": 0.013088,
+      "p10_ms": 0.012961,
+      "p90_ms": 0.013281,
+      "n_samples": 200,
+      "flops": 16416896,
+      "bytes": 32833792,
+      "timer": "cupti",
+      "cache_policy": "triton-read-evict-last-2x-l2-held",
+      "sm_clock_mhz": 1493.91
+    },
+    {
+      "case_id": "llama-8b-b256-bfloat16",
+      "device_busy_ms": 0.036769,
+      "p10_ms": 0.03648,
+      "p90_ms": 0.038081,
+      "n_samples": 200,
+      "flops": 65667584,
+      "bytes": 131335168,
+      "timer": "cupti",
+      "cache_policy": "triton-read-evict-last-2x-l2-held",
+      "sm_clock_mhz": 1490.08
+    },
+    {
+      "case_id": "qwen3-235b-b128-bfloat16",
+      "device_busy_ms": 0.0225125,
+      "p10_ms": 0.022337,
+      "p90_ms": 0.023713,
+      "n_samples": 200,
+      "flops": 38895872,
+      "bytes": 77791744,
+      "timer": "cupti",
+      "cache_policy": "triton-read-evict-last-2x-l2-held",
+      "sm_clock_mhz": 1493.0
+    },
+    {
+      "case_id": "deepseek-v3-b17-bfloat16",
+      "device_busy_ms": 0.006848,
+      "p10_ms": 0.006752,
+      "p90_ms": 0.00704,
+      "n_samples": 200,
+      "flops": 4395554,
+      "bytes": 8791108,
+      "timer": "cupti",
+      "cache_policy": "triton-read-evict-last-2x-l2-held",
+      "sm_clock_mhz": 1495.04
+    },
+    {
+      "case_id": "llama2-7b-b100-float16",
+      "device_busy_ms": 0.005824,
+      "p10_ms": 0.005728,
+      "p90_ms": 0.005952,
+      "n_samples": 200,
+      "flops": 6400200,
+      "bytes": 12800400,
+      "timer": "cupti",
+      "cache_policy": "triton-read-evict-last-2x-l2-held",
+      "sm_clock_mhz": 1495.97
+    }
+  ]
+}

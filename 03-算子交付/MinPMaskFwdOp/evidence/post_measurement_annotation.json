@@ -1,0 +1,7 @@
+{
+  "path": "min_p_delivery.py",
+  "change": "Added explanatory F401 noqa for required torch_npu registration import; AST unchanged.",
+  "measured_sha256": "2d0a5ddbf8a000163845af82168b1cdda32facf13c11f4e6fcf9d2a571c769f4",
+  "submitted_sha256": "790323a80842937b38593051500a3155cf1b3fb554d72004bdf95c6aef83a6e6",
+  "ast_identical": true
+}
