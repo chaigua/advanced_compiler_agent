@@ -3,8 +3,8 @@ op: IndexedExpertMLPFwdOp
 owner: lihang
 category: other                 # 非卷积类：Attention / GEMM / Elementwise 均属"其余"，达标线 >90%
 source_commit: "b319e4b20fa124bd8c4123c64fa12df41d820652"  # 迁移源 GPU 参考实现（fork HEAD）
-kernel_commit: "PROVISIONAL"
-kernel_note: "交付仓 src/tileops/kernels/ascend/ 下无该算子实现；本批 kernel 快照需单独移植批次"
+kernel_commit: "d5ec59a"
+kernel_note: "交付仓已有 ascend 实现 src/tileops/kernels/ascend/moe/indexed_expert.py，本 PR 未改动"
 
 correctness:
   pass: true

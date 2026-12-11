@@ -3,8 +3,8 @@ op: DeltaNetFwdOp
 owner: lihang
 category: other                 # 非卷积类：Attention / GEMM / Elementwise 均属"其余"，达标线 >90%
 source_commit: "b319e4b20fa124bd8c4123c64fa12df41d820652"  # 迁移源 GPU 参考实现（fork HEAD）
-kernel_commit: "PROVISIONAL"
-kernel_note: "交付仓 src/tileops/kernels/ascend/ 下无该算子实现；本批 kernel 快照需单独移植批次"
+kernel_commit: "d5ec59a"
+kernel_note: "本 PR 新增 ascend 实现 src/tileops/kernels/ascend/linear_attention/deltanet_fwd.py；四项验收 4/4（import+注册 / 单次正确 / 10 次稳定且与首次逐位相同 / 输入不变）"
 
 correctness:
   pass: true
