@@ -1,0 +1,32 @@
+op: NSACompressedVarlenFwdOp
+owner: liqianrui
+category: other
+source_commit: 87f8e3083a45ade99362a95e4112e4a9c12e2421
+kernel_commit: 737e24fdea148b4584165ceb254ce7ffafc49343
+correctness:
+  pass: false
+  cases: 20
+  detail: 交付测试 13/13、新仓 NSA 专项 7/7 通过；缺 GPU 同输入逐 case 比对。
+  npu_pytest_pass: true
+precision:
+  pass: false
+  metric: cos_sim
+  threshold: null
+  worst: null
+  detail: GPU 张量未公开，正式阈值待确认；NPU 对 PyTorch 参考三轮通过。
+  npu_reference_min_cosine: 0.9999971999388929
+perf:
+  mfu: 0.03501715395323453
+  mbu: 0.8468802664312656
+  target: 0.9
+  met: false
+  summary_case: prefill-ragged-bfloat16
+  summary_policy: minimum case MFU; MBU from the same case
+  mbu_basis: repository logical bytes / median device time / 1.6 TB/s reference
+  rounds: 3
+  samples_per_round: 15
+  clock_policy: platform-default
+  formal_locked_protocol: false
+verdict: failed
+reason: MFU 未达到 other 90%；缺同输入 GPU 输出精度证据，公开 GPU 性能参考也快于当前 NPU。
+report: 验收报告.md

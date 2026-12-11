@@ -1,0 +1,302 @@
+[npu-guard] device busy: driver reports NPU processes; driver reports positive utilization
+[npu-guard] device busy: driver reports NPU processes
+[npu-guard] acquired device 3 for liqianrui/nsa-delivery; allow_shared=True
+[W1210 18:00:37.430456460 ToKernelNpu.cpp:40] Warning: Device do not support double dtype now, dtype cast replace with float. (function operator())
+[2026-12-10 18:00:38] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:38] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:39] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:40] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:40] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:41] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:41] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:42] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:42] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:43] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:44] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:44] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:45] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:45] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:46] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:46] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:47] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:48] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:48] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:49] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:49] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:50] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:50] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:51] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:52] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:52] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:53] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:54] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:54] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:00:55] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-8x1k-float16 baseline us 628.6779999999999 MFU 0.008983359832284083 MBU 0.13427955964738705
+prefill-8x1k-float16 optimized us 79.677 MFU 0.07088169349549672 MBU 1.0595103354794984
+[18:01:00] : Warning: Iteration buffer versioning for storage scores uses a non-affine loop nest.
+[18:01:00] : Warning: Iteration buffer versioning for storage v_l0 uses a non-affine loop nest.
+2026-12-10 18:00:55  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:137): TileLang begins to compile kernel `main` with `out_idx=[-2, -1]`
+2026-12-10 18:01:05  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:145): TileLang completes to compile kernel `main`
+[2026-12-10 18:01:05] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:06] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:06] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:07] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:08] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:08] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:09] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:09] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:10] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:10] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:11] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:11] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:12] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:13] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:13] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:14] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:14] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:15] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:16] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:16] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:17] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:17] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:18] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:18] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:19] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:20] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:20] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:21] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:22] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:22] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-4x1k-float16 baseline us 317.41799999999995 MFU 0.008896219957029364 MBU 0.1329770365889773
+prefill-4x1k-float16 optimized us 40.54 MFU 0.06965516394475446 MBU 1.041176739023187
+[2026-12-10 18:01:23] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:24] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:24] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:25] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:25] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:26] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:27] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:27] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:28] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:28] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:29] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:29] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:30] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:30] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:31] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:32] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:32] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:33] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:33] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:34] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:35] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:35] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:36] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:36] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:37] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:38] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:38] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:39] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:39] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:40] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-ragged-bfloat16 baseline us 81.607 MFU 0.00534695253362157 MBU 0.12931458085703434
+prefill-ragged-bfloat16 optimized us 12.504 MFU 0.03489673347818741 MBU 0.8439679302623161
+2026-12-10 18:01:41  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[2026-12-10 18:01:41] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:41] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:42] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:42] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:43] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:43] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:44] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:45] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:45] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:46] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:46] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:47] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:47] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:48] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:49] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:49] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:50] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:50] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:51] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:52] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:52] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:53] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:53] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:54] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:55] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:55] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:56] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:56] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:57] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:57] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-8x1k-float16 baseline us 629.024 MFU 0.008978418458819842 MBU 0.1342056980337793
+prefill-8x1k-float16 optimized us 79.944 MFU 0.07064496013009973 MBU 1.0559717427199038
+2026-12-10 18:01:58  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[2026-12-10 18:01:58] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:59] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:01:59] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:00] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:00] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:01] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:01] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:02] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:03] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:03] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:04] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:05] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:05] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:06] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:06] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:07] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:08] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:08] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:09] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:09] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:10] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:11] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:11] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:12] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:12] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:13] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:13] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:14] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:15] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:15] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-4x1k-float16 baseline us 316.529 MFU 0.008921205786263963 MBU 0.13335051448682425
+prefill-4x1k-float16 optimized us 40.425 MFU 0.06985331716315019 MBU 1.044138651824366
+2026-12-10 18:02:16  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[2026-12-10 18:02:16] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:17] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:17] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:18] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:19] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:19] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:20] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:20] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:21] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:21] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:22] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:23] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:23] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:24] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:24] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:25] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:25] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:26] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:27] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:27] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:28] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:28] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:29] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:29] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:30] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:31] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:31] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:32] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:32] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:33] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-ragged-bfloat16 baseline us 81.64 MFU 0.005344791222577847 MBU 0.12926231014208722
+prefill-ragged-bfloat16 optimized us 12.461 MFU 0.03501715395323453 MBU 0.8468802664312656
+2026-12-10 18:02:34  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[2026-12-10 18:02:34] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:34] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:35] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:35] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:36] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:37] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:37] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:38] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:39] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:39] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:40] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:40] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:41] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:42] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:42] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:43] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:43] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:44] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:45] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:45] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:46] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:46] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:47] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:48] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:48] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:49] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:49] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:50] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:51] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:51] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-8x1k-float16 baseline us 629.178 MFU 0.008976220866973564 MBU 0.13417284933675366
+prefill-8x1k-float16 optimized us 79.751 MFU 0.07081592321902788 MBU 1.0585272284987022
+2026-12-10 18:02:52  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[2026-12-10 18:02:52] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:52] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:53] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:54] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:54] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:55] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:55] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:56] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:56] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:57] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:58] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:58] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:59] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:02:59] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:00] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:00] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:01] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:02] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:02] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:03] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:03] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:04] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:04] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:05] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:05] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:06] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:06] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:07] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:08] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:08] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-4x1k-float16 baseline us 316.82800000000003 MFU 0.008912786579217577 MBU 0.13322466764301133
+prefill-4x1k-float16 optimized us 40.377 MFU 0.06993635847934086 MBU 1.0453799192609652
+2026-12-10 18:03:09  [TileLang:tilelang.cache.kernel_cache:WARNING] (kernel_cache.py:379): Found kernel 'main' in memory cache. For better performance, consider using `@tilelang.jit` instead of direct kernel caching.
+[2026-12-10 18:03:09] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:09] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:10] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:11] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:11] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:12] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:12] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:13] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:14] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:14] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:15] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:15] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:16] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:17] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:17] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:18] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:18] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:19] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:19] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:20] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:21] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:21] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:22] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:23] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:23] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:24] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:24] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:25] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:25] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+[2026-12-10 18:03:26] [WARNING] [2603267] profiler.py: Profiler won't be using warmup, this can skew profiler results
+prefill-ragged-bfloat16 baseline us 81.316 MFU 0.005366087306449597 MBU 0.129777350091003
+prefill-ragged-bfloat16 optimized us 12.263 MFU 0.03558254549549502 MBU 0.8605541058468564

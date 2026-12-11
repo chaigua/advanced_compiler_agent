@@ -1,0 +1,4 @@
+[ERROR] DRV(2482301,python):2026-12-10-17:53:56.444.328 [prof_hdc_comm.c:330][ascend][curpid:2482301,2486152][drv][prof][prof_per_session_connect]Failed to invoke function [drvHdcSessionConnect]. (ret=35)
+[ERROR] DRV(2482301,python):2026-12-10-17:53:56.444.337 [prof_hdc_comm.c:493][ascend][curpid:2482301,2486152][drv][prof][prof_hdc_msg_send]Failed to connect the prof session. (ret=35, dev_id=0, chan_id=0)
+[ERROR] PROFILING(2482301,python):2026-12-10-17:53:56.444.351 [job_device_soc.cpp:158] (tid:2486152) [JobDeviceSoc::StartProf]Failed to GetAllChannels, devIndexId: 0
+[ERROR] PROFILING(2482301,python):2026-12-10-17:53:56.444.360 [device.cpp:166] (tid:2486152) Device(0) ctrl thread status failed
