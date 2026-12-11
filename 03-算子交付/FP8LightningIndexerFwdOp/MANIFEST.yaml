@@ -1,0 +1,32 @@
+op: FP8LightningIndexerFwdOp
+owner: liqianrui
+category: other
+source_commit: 7431a58ecb83f3101344b8627e7d99bb70cca160
+source_gpu_path: TileOPs/src/tileops/_kernels/attention/fp8_lightning_indexer.py
+optimized_source_commit: 55b2cf106533b95ba1d8bf8c82426415a918196d
+gpu_benchmark_source_commit: 34d165d82822d370f329b82c41bd3d33e7bf10cb
+kernel_commit: ce25c5427f318fb6909c5eca00bb5c724a9c9523
+correctness:
+  pass: true
+  cases: 32
+  detail: 30 项 NPU 回归及 2 项公共校验器 CPU 回归通过；另有 18 个 workload 的 baseline/C18 全输出验证；未执行
+    GPU–NPU 正确性对比
+precision:
+  pass: false
+  status: not_run_user_waived
+  metric: rel_err
+  threshold: null
+  worst: null
+  detail: GPU–NPU 同输入精度对比按用户要求未运行
+perf:
+  mfu: 0.5944405086054443
+  mbu: 0.11272062296025802
+  target: 0.9
+  met: false
+  repeats: 15
+  statistic: per-case median; aggregate = sum FLOPs/bytes divided by sum medians
+  formal_locked_protocol: false
+  mbu_basis: logical bytes / median device-busy time / 1.6 TB/s
+verdict: failed
+reason: C18 聚合 MFU 59.44%，未全部达到 other 类 90%；GPU 精度按用户要求未运行，平台默认频率采样不作正式锁频验收。
+report: 验收报告.md

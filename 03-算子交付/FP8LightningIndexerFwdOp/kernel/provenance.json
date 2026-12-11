@@ -1,0 +1,28 @@
+{
+  "source_commit": "55b2cf106533b95ba1d8bf8c82426415a918196d",
+  "base_commit": "7431a58ecb83f3101344b8627e7d99bb70cca160",
+  "checks": [
+    {
+      "source": "/home/db/tilelang-ascend-npu-ops-fp8-lightning-indexer-liqianrui/examples/TileOPs/tileops/kernels/attention_indexing/fp8_lightning_indexer/fp8_lightning_indexer_kernel/perf_opt/_fp8_lightning_indexer_950.py",
+      "destination": "TileOPs-ascend950/src/tileops/kernels/ascend/attention/fp8_lightning_indexer.py",
+      "source_sha256": "3b23a22765c319f291cfda75fbaef1312d86395c0cee6e970e46dd7e16f977c6",
+      "destination_sha256": "61b7e060aacc90181640b01b260dcc070742c34d664d569aca97d01e5379b224",
+      "ast_equal": {
+        "_scores": true,
+        "_scores_queries": true,
+        "forward": true
+      }
+    },
+    {
+      "source": "/home/db/tilelang-ascend-npu-ops-fp8-lightning-indexer-liqianrui/examples/TileOPs/tileops/kernels/attention_indexing/fp8_lightning_indexer/fp8_lightning_indexer_kernel/_fp8_lightning_indexer_950.py",
+      "destination": "03-算子交付/FP8LightningIndexerFwdOp/kernel/baseline.py",
+      "source_sha256": "ec27fe67980b1a71b547b2002243e83ef2defb9f64f37bc938fa03627d1ac2fd",
+      "destination_sha256": "dced7e18c33c065f8bc432616361380532f1a3409761802c5ec4cb83d95e24ac",
+      "ast_equal": {
+        "_scores": true,
+        "forward": true
+      }
+    }
+  ],
+  "integration_commit": "ce25c5427f318fb6909c5eca00bb5c724a9c9523"
+}

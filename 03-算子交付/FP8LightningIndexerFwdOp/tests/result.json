@@ -1,0 +1,199 @@
+{
+  "pass": true,
+  "cases": 32,
+  "scope": "30 NPU tests and 2 CPU common-check regressions; no GPU correctness comparison",
+  "results": [
+    {
+      "name": "test_manifest[chunk-prefill-bfloat16]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 1.272,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[chunk-prefill-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.7,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[chunk-prefill-kscale-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.764,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[short-prefill-bfloat16]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.085,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[context-chunk-bfloat16]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.134,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q2048-ctx4096-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 8.883,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q2048-ctx8192-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.041,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q2048-ctx16384-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.084,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q2048-ctx32768-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.219,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q2048-ctx65536-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.49,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q2048-ctx131072-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 13.199,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q4096-ctx4096-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.288,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q4096-ctx8192-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 8.948,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q4096-ctx16384-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.272,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q4096-ctx32768-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.47,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q4096-ctx65536-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.898,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[index-q4096-ctx131072-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 11.051,
+      "status": "passed"
+    },
+    {
+      "name": "test_manifest[ds-v32-decode-b1-float8_e4m3fn]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 9.743,
+      "status": "passed"
+    },
+    {
+      "name": "test_small_normal_weights_and_mutable_windows[1-137-10-2-64]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.04,
+      "status": "passed"
+    },
+    {
+      "name": "test_small_normal_weights_and_mutable_windows[1-137-32-1-64]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.046,
+      "status": "passed"
+    },
+    {
+      "name": "test_small_normal_weights_and_mutable_windows[1-137-64-1-128]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.048,
+      "status": "passed"
+    },
+    {
+      "name": "test_small_normal_weights_and_mutable_windows[2-385-32-1-64]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.044,
+      "status": "passed"
+    },
+    {
+      "name": "test_small_normal_weights_and_mutable_windows[2-385-64-1-128]",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.042,
+      "status": "passed"
+    },
+    {
+      "name": "test_fp8_input_preservation_check",
+      "class": "test_fp8_lightning_indexer",
+      "time_s": 0.018,
+      "status": "passed"
+    },
+    {
+      "name": "test_indexer[1-4096-32-64-8192-1-True-False]",
+      "class": "tests.ops.test_fp8_lightning_indexer",
+      "time_s": 0.427,
+      "status": "passed"
+    },
+    {
+      "name": "test_indexer[1-4096-32-64-8192-1-True-True]",
+      "class": "tests.ops.test_fp8_lightning_indexer",
+      "time_s": 0.085,
+      "status": "passed"
+    },
+    {
+      "name": "test_indexer[1-1024-128-256-2048-1-True-False]",
+      "class": "tests.ops.test_fp8_lightning_indexer",
+      "time_s": 0.087,
+      "status": "passed"
+    },
+    {
+      "name": "test_indexer[1-1024-128-256-2048-2-True-False]",
+      "class": "tests.ops.test_fp8_lightning_indexer",
+      "time_s": 0.052,
+      "status": "passed"
+    },
+    {
+      "name": "test_indexer[1-1024-128-512-2048-1-True-True]",
+      "class": "tests.ops.test_fp8_lightning_indexer",
+      "time_s": 0.054,
+      "status": "passed"
+    },
+    {
+      "name": "test_indexer_rejects_bf16_inputs_with_external_scale",
+      "class": "tests.ops.test_fp8_lightning_indexer",
+      "time_s": 0.017,
+      "status": "passed"
+    },
+    {
+      "name": "test_complex_input_guard_detects_imaginary_mutation[dtype0]",
+      "class": "",
+      "time_s": 1.389,
+      "status": "passed"
+    },
+    {
+      "name": "test_complex_input_guard_detects_imaginary_mutation[dtype1]",
+      "class": "",
+      "time_s": 0.02,
+      "status": "passed"
+    }
+  ]
+}

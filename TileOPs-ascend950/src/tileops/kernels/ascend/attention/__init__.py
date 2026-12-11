@@ -1,6 +1,7 @@
 """Ascend implementations of attention kernel interfaces."""
 
 from tileops.kernels.ascend.attention.dsa_decode import AscendDSADecodeKernel
+from tileops.kernels.ascend.attention.fp8_lightning_indexer import AscendFP8LightningIndexerKernel
 from tileops.kernels.ascend.attention.gqa_bwd import (
     AscendGQABwdKernel,
     AscendGQAPreprocessKernel,
@@ -15,6 +16,7 @@ from tileops.kernels.ascend.attention.paged_cache_write import AscendPagedKVCach
 
 __all__ = [
     "AscendDSADecodeKernel",
+    "AscendFP8LightningIndexerKernel",
     "AscendGQABwdKernel",
     "AscendGQADenseWithLSEKernel",
     "AscendGQAPreprocessKernel",

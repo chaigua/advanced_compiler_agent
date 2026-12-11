@@ -1,0 +1,1418 @@
+{
+  "cases": [
+    {
+      "case": "chunk-prefill-bfloat16",
+      "flops": 8808431616,
+      "logical_bytes": 1112604672,
+      "params": {
+        "index_q": [
+          [
+            1,
+            8192,
+            32,
+            64
+          ],
+          "bfloat16"
+        ],
+        "index_k": [
+          [
+            1,
+            32768,
+            1,
+            64
+          ],
+          "bfloat16"
+        ],
+        "weights": [
+          [
+            8192,
+            32
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            8192
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            8192
+          ],
+          "int32"
+        ],
+        "logits": [
+          [
+            1,
+            8192,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.69537792,
+      "mfu_upper": 0.016734616935900292,
+      "mbu_upper": 1.0,
+      "h200_ms": 0.345407,
+      "baseline": {
+        "ms": 1.380278,
+        "mfu": 0.008430825614030737,
+        "mbu": 0.5037955542289307
+      },
+      "optimized": {
+        "ms": 0.819627,
+        "mfu": 0.014197779132316428,
+        "mbu": 0.8484077757321318
+      },
+      "speedup": 1.6840318827954666,
+      "h200_over_npu": 0.42141974337107,
+      "ideal_bound_fraction": 0.8484077757321318
+    },
+    {
+      "case": "chunk-prefill-float8_e4m3fn",
+      "flops": 8808431616,
+      "logical_bytes": 1093730304,
+      "params": {
+        "index_q": [
+          [
+            1,
+            8192,
+            32,
+            64
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            32768,
+            1,
+            64
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            8192,
+            32
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            8192
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            8192
+          ],
+          "int32"
+        ],
+        "logits": [
+          [
+            1,
+            8192,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.68358144,
+      "mfu_upper": 0.01702340414169688,
+      "mbu_upper": 1.0,
+      "h200_ms": 0.333662,
+      "baseline": {
+        "ms": 1.348059,
+        "mfu": 0.008632324784659364,
+        "mbu": 0.5070856987713446
+      },
+      "optimized": {
+        "ms": 0.793259,
+        "mfu": 0.014669714578571585,
+        "mbu": 0.8617380199909487
+      },
+      "speedup": 1.6993932624779546,
+      "h200_over_npu": 0.4206217641400854,
+      "ideal_bound_fraction": 0.8617380199909487
+    },
+    {
+      "case": "chunk-prefill-kscale-float8_e4m3fn",
+      "flops": 8808431616,
+      "logical_bytes": 1093861376,
+      "params": {
+        "index_q": [
+          [
+            1,
+            8192,
+            32,
+            64
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            32768,
+            1,
+            64
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            8192,
+            32
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            8192
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            8192
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            8192,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.68366336,
+      "mfu_upper": 0.017021364311352177,
+      "mbu_upper": 1.0,
+      "h200_ms": 0.289103,
+      "baseline": {
+        "ms": 1.300236,
+        "mfu": 0.008949823814202281,
+        "mbu": 0.5257994394863702
+      },
+      "optimized": {
+        "ms": 0.743513,
+        "mfu": 0.015651216746557377,
+        "mbu": 0.9195042453864289
+      },
+      "speedup": 1.7487737268884336,
+      "h200_over_npu": 0.3888338199870076,
+      "ideal_bound_fraction": 0.9195042453864292
+    },
+    {
+      "case": "short-prefill-bfloat16",
+      "flops": 8795553792,
+      "logical_bytes": 25706496,
+      "params": {
+        "index_q": [
+          [
+            1,
+            2048,
+            32,
+            64
+          ],
+          "bfloat16"
+        ],
+        "index_k": [
+          [
+            1,
+            2048,
+            1,
+            64
+          ],
+          "bfloat16"
+        ],
+        "weights": [
+          [
+            2048,
+            32
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "logits": [
+          [
+            1,
+            2048,
+            2048,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.01606656,
+      "mfu_upper": 0.7232332328681517,
+      "mbu_upper": 1.0,
+      "h200_ms": 0.052992,
+      "baseline": {
+        "ms": 0.527628,
+        "mfu": 0.022022845887386813,
+        "mbu": 0.0304505447019491
+      },
+      "optimized": {
+        "ms": 0.102729,
+        "mfu": 0.11311187814414751,
+        "mbu": 0.1563975119002424
+      },
+      "speedup": 5.136115410448851,
+      "h200_over_npu": 0.5158426539730747,
+      "ideal_bound_fraction": 0.1563975119002424
+    },
+    {
+      "case": "context-chunk-bfloat16",
+      "flops": 85721235456,
+      "logical_bytes": 114712576,
+      "params": {
+        "index_q": [
+          [
+            1,
+            3072,
+            32,
+            64
+          ],
+          "bfloat16"
+        ],
+        "index_k": [
+          [
+            1,
+            8192,
+            1,
+            64
+          ],
+          "bfloat16"
+        ],
+        "weights": [
+          [
+            3072,
+            32
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            3072
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            3072
+          ],
+          "int32"
+        ],
+        "logits": [
+          [
+            1,
+            3072,
+            8192,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.11324694805194806,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.6330886724392102,
+      "h200_ms": 0.20611,
+      "baseline": {
+        "ms": 4.244774,
+        "mfu": 0.026679146652318367,
+        "mbu": 0.016890265535927238
+      },
+      "optimized": {
+        "ms": 0.476313,
+        "mfu": 0.2377574159259732,
+        "mbu": 0.1505215268111515
+      },
+      "speedup": 8.911732411250584,
+      "h200_over_npu": 0.43271966123116523,
+      "ideal_bound_fraction": 0.2377574159259732
+    },
+    {
+      "case": "index-q2048-ctx4096-float8_e4m3fn",
+      "flops": 104304148480,
+      "logical_bytes": 51412992,
+      "params": {
+        "index_q": [
+          [
+            1,
+            2048,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            2048,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            4096,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            2048,
+            4096,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.1377969696969697,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.2331917753392123,
+      "h200_ms": 0.122912,
+      "baseline": {
+        "ms": 1.502933,
+        "mfu": 0.09168537100254615,
+        "mbu": 0.02138027443671807
+      },
+      "optimized": {
+        "ms": 0.226807,
+        "mfu": 0.6075516615314769,
+        "mbu": 0.1416760505628133
+      },
+      "speedup": 6.626484191405027,
+      "h200_over_npu": 0.5419233092453054,
+      "ideal_bound_fraction": 0.607551661531477
+    },
+    {
+      "case": "index-q2048-ctx8192-float8_e4m3fn",
+      "flops": 243353714688,
+      "logical_bytes": 85508096,
+      "params": {
+        "index_q": [
+          [
+            1,
+            2048,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            8192,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            2048,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            8192,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            2048,
+            8192,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.32149636363636364,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.1662306826600612,
+      "h200_ms": 0.266383,
+      "baseline": {
+        "ms": 3.347006,
+        "mfu": 0.09605491105673655,
+        "mbu": 0.01596727343781278
+      },
+      "optimized": {
+        "ms": 0.489035,
+        "mfu": 0.6574097224868642,
+        "mbu": 0.10928166695635283
+      },
+      "speedup": 6.8441031827987775,
+      "h200_over_npu": 0.5447115237150715,
+      "ideal_bound_fraction": 0.6574097224868642
+    },
+    {
+      "case": "index-q2048-ctx16384-float8_e4m3fn",
+      "flops": 521452847104,
+      "logical_bytes": 153698304,
+      "params": {
+        "index_q": [
+          [
+            1,
+            2048,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            16384,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            2048,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            16384,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            2048,
+            16384,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.6888951515151515,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.13944275814501395,
+      "h200_ms": 0.551775,
+      "baseline": {
+        "ms": 6.981956,
+        "mfu": 0.0986679308083797,
+        "mbu": 0.013758528412381859
+      },
+      "optimized": {
+        "ms": 1.017123,
+        "mfu": 0.677297781600801,
+        "mbu": 0.09444427075191496
+      },
+      "speedup": 6.8644165946498115,
+      "h200_over_npu": 0.5424860120162458,
+      "ideal_bound_fraction": 0.6772977816008009
+    },
+    {
+      "case": "index-q2048-ctx32768-float8_e4m3fn",
+      "flops": 1077651111936,
+      "logical_bytes": 290078720,
+      "params": {
+        "index_q": [
+          [
+            1,
+            2048,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            32768,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            2048,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            2048,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 1.4236927272727273,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.12734433247214988,
+      "h200_ms": 1.1119,
+      "baseline": {
+        "ms": 14.132488,
+        "mfu": 0.10073900131899828,
+        "mbu": 0.012828540876878862
+      },
+      "optimized": {
+        "ms": 2.174395,
+        "mfu": 0.6547534956954588,
+        "mbu": 0.08337914684314487
+      },
+      "speedup": 6.4995035400651675,
+      "h200_over_npu": 0.5113606313480302,
+      "ideal_bound_fraction": 0.6547534956954588
+    },
+    {
+      "case": "index-q2048-ctx65536-float8_e4m3fn",
+      "flops": 2190047641600,
+      "logical_bytes": 562839552,
+      "params": {
+        "index_q": [
+          [
+            1,
+            2048,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            65536,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            2048,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            65536,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            2048,
+            65536,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 2.893287878787879,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.12158303450515037,
+      "h200_ms": 2.2284,
+      "baseline": {
+        "ms": 28.176302,
+        "mfu": 0.10268515289152845,
+        "mbu": 0.012484772487177345
+      },
+      "optimized": {
+        "ms": 4.75383,
+        "mfu": 0.6086224957114325,
+        "mbu": 0.07399816989669383
+      },
+      "speedup": 5.927073959312807,
+      "h200_over_npu": 0.46875887442335973,
+      "ideal_bound_fraction": 0.6086224957114325
+    },
+    {
+      "case": "index-q2048-ctx131072-float8_e4m3fn",
+      "flops": 4414840700928,
+      "logical_bytes": 1108361216,
+      "params": {
+        "index_q": [
+          [
+            1,
+            2048,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            131072,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            2048,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            2048
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            131072,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            2048,
+            131072,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 5.832478181818182,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.11877039886054985,
+      "h200_ms": 4.46275,
+      "baseline": {
+        "ms": 55.905772,
+        "mfu": 0.10432694108612224,
+        "mbu": 0.01239095240469982
+      },
+      "optimized": {
+        "ms": 9.361911,
+        "mfu": 0.6230008148783066,
+        "mbu": 0.07399405527354405
+      },
+      "speedup": 5.971619683203569,
+      "h200_over_npu": 0.47669220525595685,
+      "ideal_bound_fraction": 0.6230008148783066
+    },
+    {
+      "case": "index-q4096-ctx4096-float8_e4m3fn",
+      "flops": 139083513856,
+      "logical_bytes": 102285312,
+      "params": {
+        "index_q": [
+          [
+            1,
+            4096,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            4096,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            4096,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            4096,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            4096,
+            4096,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.18374424242424242,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.347920126130524,
+      "h200_ms": 0.169728,
+      "baseline": {
+        "ms": 2.06578,
+        "mfu": 0.08894666538752549,
+        "mbu": 0.030946335040517383
+      },
+      "optimized": {
+        "ms": 0.316032,
+        "mfu": 0.5814102446089081,
+        "mbu": 0.20228432563791007
+      },
+      "speedup": 6.536616545159985,
+      "h200_over_npu": 0.5370595382746051,
+      "ideal_bound_fraction": 0.5814102446089081
+    },
+    {
+      "case": "index-q4096-ctx8192-float8_e4m3fn",
+      "flops": 417182646272,
+      "logical_bytes": 169934848,
+      "params": {
+        "index_q": [
+          [
+            1,
+            4096,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            8192,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            4096,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            8192,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            4096,
+            8192,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.5511430303030302,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.19270729041353177,
+      "h200_ms": 0.455551,
+      "baseline": {
+        "ms": 5.72804,
+        "mfu": 0.09621843253591635,
+        "mbu": 0.018541993421833648
+      },
+      "optimized": {
+        "ms": 0.841055,
+        "mfu": 0.6552996299921293,
+        "mbu": 0.12628101610477319
+      },
+      "speedup": 6.810541522254788,
+      "h200_over_npu": 0.541642342058486,
+      "ideal_bound_fraction": 0.6552996299921292
+    },
+    {
+      "case": "index-q4096-ctx16384-float8_e4m3fn",
+      "flops": 973380911104,
+      "logical_bytes": 305233920,
+      "params": {
+        "index_q": [
+          [
+            1,
+            4096,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            16384,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            4096,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            16384,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            4096,
+            16384,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 1.285940606060606,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.14835148614243931,
+      "h200_ms": 1.02467,
+      "baseline": {
+        "ms": 12.778669,
+        "mfu": 0.10063181118946003,
+        "mbu": 0.014928878743161747
+      },
+      "optimized": {
+        "ms": 2.033694,
+        "mfu": 0.6323176476208349,
+        "mbu": 0.0938052627386421
+      },
+      "speedup": 6.283476766907903,
+      "h200_over_npu": 0.5038466947338193,
+      "ideal_bound_fraction": 0.6323176476208348
+    },
+    {
+      "case": "index-q4096-ctx32768-float8_e4m3fn",
+      "flops": 2085777440768,
+      "logical_bytes": 575832064,
+      "params": {
+        "index_q": [
+          [
+            1,
+            4096,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            32768,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            4096,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            4096,
+            32768,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 2.7555357575757577,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.13060800935373287,
+      "h200_ms": 2.13216,
+      "baseline": {
+        "ms": 27.047645,
+        "mfu": 0.10187710455293826,
+        "mbu": 0.013305965824381386
+      },
+      "optimized": {
+        "ms": 4.57216,
+        "mfu": 0.6026770186467134,
+        "mbu": 0.07871444568868981
+      },
+      "speedup": 5.915725827617581,
+      "h200_over_npu": 0.46633538633818583,
+      "ideal_bound_fraction": 0.6026770186467135
+    },
+    {
+      "case": "index-q4096-ctx65536-float8_e4m3fn",
+      "flops": 4310570500096,
+      "logical_bytes": 1117028352,
+      "params": {
+        "index_q": [
+          [
+            1,
+            4096,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            65536,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            4096,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            65536,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            4096,
+            65536,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 5.694726060606061,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.12259460991977904,
+      "h200_ms": 4.34946,
+      "baseline": {
+        "ms": 55.012172,
+        "mfu": 0.10351756445111931,
+        "mbu": 0.012690695433730557
+      },
+      "optimized": {
+        "ms": 9.149844,
+        "mfu": 0.62238504400797,
+        "mbu": 0.0763010516900616
+      },
+      "speedup": 6.012361740812193,
+      "h200_over_npu": 0.4753589241521495,
+      "ideal_bound_fraction": 0.6223850440079701
+    },
+    {
+      "case": "index-q4096-ctx131072-float8_e4m3fn",
+      "flops": 8760156618752,
+      "logical_bytes": 2199420928,
+      "params": {
+        "index_q": [
+          [
+            1,
+            4096,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            131072,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            4096,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            4096
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            131072,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            4096,
+            131072,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 11.573106666666666,
+      "mfu_upper": 1.0,
+      "mbu_upper": 0.11877865810735926,
+      "h200_ms": 8.76215,
+      "baseline": {
+        "ms": 110.569335,
+        "mfu": 0.1046683211639707,
+        "mbu": 0.01243236273420655
+      },
+      "optimized": {
+        "ms": 18.477383,
+        "mfu": 0.6263390582241363,
+        "mbu": 0.07439571285609006
+      },
+      "speedup": 5.984036538074683,
+      "h200_over_npu": 0.47420947003155156,
+      "ideal_bound_fraction": 0.6263390582241363
+    },
+    {
+      "case": "ds-v32-decode-b1-float8_e4m3fn",
+      "flops": 271581184,
+      "logical_bytes": 2236680,
+      "params": {
+        "index_q": [
+          [
+            1,
+            1,
+            64,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "index_k": [
+          [
+            1,
+            16384,
+            1,
+            128
+          ],
+          "float8_e4m3fn"
+        ],
+        "weights": [
+          [
+            1,
+            64
+          ],
+          "float32"
+        ],
+        "cu_seqlen_ks": [
+          [
+            1
+          ],
+          "int32"
+        ],
+        "cu_seqlen_ke": [
+          [
+            1
+          ],
+          "int32"
+        ],
+        "index_k_scale": [
+          [
+            1,
+            16384,
+            1
+          ],
+          "float32"
+        ],
+        "logits": [
+          [
+            1,
+            1,
+            16384,
+            1
+          ],
+          "float32"
+        ],
+        "clean_logits": true
+      },
+      "ideal_lower_bound_ms": 0.001397925,
+      "mfu_upper": 0.2566574592970859,
+      "mbu_upper": 1.0,
+      "h200_ms": 0.005344,
+      "baseline": {
+        "ms": 0.011622,
+        "mfu": 0.03087144026741342,
+        "mbu": 0.1202826535880227
+      },
+      "optimized": {
+        "ms": 0.010134,
+        "mfu": 0.035404369329768974,
+        "mbu": 0.13794404973357016
+      },
+      "speedup": 1.146832445233866,
+      "h200_over_npu": 0.5273337280442075,
+      "ideal_bound_fraction": 0.13794404973357013
+    }
+  ],
+  "aggregate_basis": "sum of FLOPs/bytes divided by sum of case medians",
+  "aggregate": {
+    "flops": 25359015460864,
+    "logical_bytes": 10164486408,
+    "compute_peak_flops": 756940800000000.0,
+    "bandwidth_reference_bytes_s": 1600000000000.0,
+    "baseline": {
+      "total_ms": 332.060695,
+      "mfu": 0.10089113344707927,
+      "mbu": 0.019131454281272282
+    },
+    "optimized": {
+      "total_ms": 56.358844,
+      "mfu": 0.5944405086054443,
+      "mbu": 0.11272062296025802
+    },
+    "h200_total_ms": 26.870457,
+    "speedup": 5.8919003910016325,
+    "h200_over_npu": 0.47677445264846097,
+    "ideal_lower_bound_ms": 35.535177789415584,
+    "mfu_upper": 0.9427835169507357,
+    "mbu_upper": 0.17877507304584894,
+    "ideal_bound_fraction": 0.6305164419166508
+  }
+}

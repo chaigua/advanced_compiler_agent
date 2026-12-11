@@ -448,6 +448,12 @@ def _unchanged(tensors: list, snapshot: list) -> bool:
                 if tensor.device != source.device:
                     return False
                 tensor, source = tensor.cpu(), source.cpu()
+            if tensor.device.type == "npu" and tensor.dtype == torch.float8_e4m3fn:
+                # Ascend IsClose does not accept FP8. FP32 represents every FP8
+                # value exactly, preserving this zero-tolerance input check.
+                if tensor.device != source.device or tensor.dtype != source.dtype:
+                    return False
+                tensor, source = tensor.float(), source.float()
             torch.testing.assert_close(tensor, source, rtol=0, atol=0, equal_nan=True)
     except AssertionError:
         return False
