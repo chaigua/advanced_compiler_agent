@@ -8,8 +8,8 @@ kernel_note: "交付仓已有 ascend 实现 src/tileops/kernels/ascend/moe/index
 
 correctness:
   pass: true
-  cases: 0
-  detail: "无公开测试文件；证据为任务 L0/L1 (perf_records)"
+  cases: 2
+  detail: "本 PR 新增 tests/test_indexed_expert_mlp.py：2 passed（注册绑定 + route_stats 计数与 CPU golden 一致）；完整 gate_up/down 数值由 accept_iem_landing.py 4/4 证据支撑"
 
 precision:
   pass: true
